@@ -1919,21 +1919,28 @@ body {
   z-index: 60;
 }
 
-/* Lồng đèn đỏ đung đưa */
+/* Lồng đèn đỏ đung đưa trang trí gọn bên lề (không che nút top-bar) */
 .lantern {
   position: absolute;
-  top: -2px;
+  top: 52px;
   display: flex;
   flex-direction: column;
   align-items: center;
   pointer-events: none;
-  z-index: 3;
+  z-index: 1;
   transform-origin: top center;
   animation: lanternSway 3.6s ease-in-out infinite;
+  opacity: 0.92;
 }
 
-.lantern-left { left: 10px; animation-delay: 0s; }
-.lantern-right { right: 10px; animation-delay: -1.8s; }
+.lantern-left { left: -2px; animation-delay: 0s; }
+.lantern-right { right: -2px; animation-delay: -1.8s; }
+
+@media (min-width: 520px) {
+  .lantern { top: 14px; }
+  .lantern-left { left: -22px; }
+  .lantern-right { right: -22px; }
+}
 
 .lantern-string {
   width: 2px;
@@ -2205,6 +2212,12 @@ body {
 
 .btn-missions-res {
   margin-bottom: 14px;
+  font-size: 12.5px;
+}
+
+.btn-missions span {
+  text-align: left;
+  line-height: 1.25;
 }
 
 /* Missions Modal */
