@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,500;1,600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/styles.css?v=2" />
+  <link rel="stylesheet" href="css/styles.css?v=3" />
 </head>
 <body>
   <!-- Cánh hoa mai / hoa đào rơi nhẹ -->
@@ -22,8 +22,12 @@
         <span>HOÀNG MY · TẾT 2027</span>
       </div>
       <div class="top-actions">
-        <button id="btn-mute" class="icon-btn" type="button" title="Bật/tắt âm thanh" aria-label="Bật tắt âm thanh">🔊</button>
-        <button id="btn-test-panel" class="icon-btn test-btn" type="button" title="Mở bảng Test nội bộ">⚙ Test</button>
+        <button id="btn-mute" class="icon-btn music-btn" type="button" title="Bật/tắt Nhạc Xuân" aria-label="Bật tắt nhạc xuân">🔇 Bật nhạc</button>
+        <button id="btn-open-cart" class="icon-btn cart-top-btn" type="button" title="Mở giỏ hàng" aria-label="Mở giỏ hàng">
+          🛒 <span id="header-cart-count" class="cart-badge">0</span>
+        </button>
+        <!-- Ẩn mặc định với khách thật. Chỉ hiện khi thêm ?test=1 vào URL -->
+        <button id="btn-test-panel" class="icon-btn test-btn" type="button" title="Mở bảng Test nội bộ" hidden>⚙ Test</button>
       </div>
     </header>
 
@@ -136,14 +140,17 @@
           <span>LẮC ỐNG XĂM · GIEO QUẺ NGAY</span>
         </button>
 
-        <div class="prize-preview-strip">
-          <div class="preview-item"><strong>0đ</strong><span>Set LX88 / HPNY</span></div>
+        <!-- Preview đúng 5 phần quà chính thức -->
+        <div class="prize-preview-strip prize-five">
+          <div class="preview-item"><strong>-50k</strong><span>Từ 1,5tr</span></div>
           <div class="preview-divider"></div>
-          <div class="preview-item"><strong>-150k</strong><span>Đơn từ 1.29tr</span></div>
+          <div class="preview-item"><strong>-30k</strong><span>Từ 1tr</span></div>
           <div class="preview-divider"></div>
-          <div class="preview-item"><strong>-50k</strong><span>Đơn từ 690k</span></div>
+          <div class="preview-item"><strong>-10k</strong><span>Mọi đơn</span></div>
           <div class="preview-divider"></div>
-          <div class="preview-item"><strong>Freeship</strong><span>Đơn từ 550k</span></div>
+          <div class="preview-item"><strong>Freeship</strong><span>Hà Nội</span></div>
+          <div class="preview-divider"></div>
+          <div class="preview-item"><strong>Thiệp Tết</strong><span>Lời chúc</span></div>
         </div>
 
         <div class="home-showcase">
@@ -156,7 +163,7 @@
       </div>
     </main>
 
-    <!-- ============ MÀN HÌNH 2: KẾT QUẢ QUẺ + QUÀ + GỢI Ý + FORM ============ -->
+    <!-- ============ MÀN HÌNH 2: KẾT QUẢ QUẺ + QUÀ + GIỎ HÀNG + FORM ============ -->
     <main id="screen-result" class="screen">
       <!-- Thẻ Quẻ -->
       <section class="fortune-card" id="fortune-card">
@@ -192,13 +199,20 @@
 
       <!-- Hộp Lộc Thưởng / Voucher -->
       <section class="prize-box" id="prize-box">
-        <div class="prize-badge" id="res-prize-badge">ƯU ĐÃI CHỦ LỰC</div>
-        <div class="prize-headline" id="res-prize-headline">GIẢM NGAY 50.000Đ</div>
+        <div class="prize-badge" id="res-prize-badge">GIẢM 10K</div>
+        <div class="prize-headline" id="res-prize-headline">GIẢM NGAY 10.000Đ</div>
         <p class="prize-desc" id="res-prize-desc"></p>
+
+        <!-- Lời chúc đặc biệt khi trúng Thiệp mừng năm mới -->
+        <div class="gift-greeting-box" id="res-greeting-box" hidden>
+          <span class="gift-greeting-label">💌 Câu chúc in trên thiệp của bạn</span>
+          <p id="res-greeting-text"></p>
+        </div>
+
         <div class="voucher-row">
           <span class="voucher-label">Mã lộc của bạn</span>
           <div class="voucher-code-wrap">
-            <code id="res-voucher-code">HM27-AK-0000</code>
+            <code id="res-voucher-code">HM27-10K-0000</code>
             <button id="btn-copy-voucher" class="copy-mini-btn" type="button">Sao chép</button>
           </div>
         </div>
@@ -217,16 +231,29 @@
         <div class="product-list" id="recommended-products"></div>
       </section>
 
-      <!-- Form nhận thưởng (Không OTP / Không SMS) -->
+      <!-- GIỎ HÀNG INLINE (tính tổng & tự trừ quà) -->
+      <section class="cart-section" id="cart-summary-section">
+        <div class="cart-section-head">
+          <div>
+            <h3>🛒 Giỏ Quà Đã Chọn (<span id="inline-cart-count">0</span>)</h3>
+            <small>Chọn nhiều mẫu thoải mái · Tự trừ ưu đãi quà trúng</small>
+          </div>
+          <button id="btn-add-more-inline" class="text-action-btn dark" type="button">+ Thêm mẫu</button>
+        </div>
+
+        <div id="inline-cart-body"></div>
+      </section>
+
+      <!-- Form nhận thưởng & thông tin ship hàng -->
       <section class="claim-section" id="claim-section">
         <div class="claim-head">
-          <h3>Nhận Mã Lộc Ngay</h3>
-          <p>Không cần OTP · Chỉ 10 giây để giữ ưu đãi 72 giờ</p>
+          <h3>Thông Tin Nhận Quà &amp; Ship Hàng</h3>
+          <p>Không cần OTP · Dữ liệu gửi trực tiếp tới Hoàng My</p>
         </div>
 
         <form id="lead-form" novalidate>
           <div class="field-group">
-            <label for="input-name">Tên của bạn *</label>
+            <label for="input-name">Họ và tên *</label>
             <input id="input-name" type="text" placeholder="VD: Minh Anh" required />
           </div>
 
@@ -236,22 +263,24 @@
           </div>
 
           <div class="field-group">
+            <label for="input-address">Địa chỉ nhận hàng (nếu đặt ship)</label>
+            <input id="input-address" type="text" placeholder="VD: Số 12 ngõ 45 Cầu Giấy, Hà Nội" />
+          </div>
+
+          <div class="field-group">
             <label>Bạn dự định mua quà Tết biếu ai? *</label>
             <div class="need-chips" id="need-chips"></div>
           </div>
 
-          <div class="field-group" id="selected-basket-wrap" hidden>
-            <label>Mẫu giỏ quà bạn đang thích</label>
-            <div class="selected-basket-pill">
-              <span id="selected-basket-text"></span>
-              <button id="btn-clear-basket" type="button" aria-label="Bỏ chọn">✕</button>
-            </div>
+          <div class="field-group">
+            <label for="input-note">Ghi chú (giờ giao / lời chúc in thiệp...)</label>
+            <input id="input-note" type="text" placeholder="VD: Giao giờ hành chính, viết thiệp gửi anh Hùng" />
           </div>
 
           <div id="form-error" class="form-error" role="alert" hidden></div>
 
           <button id="btn-submit-lead" class="btn-primary shimmer-btn" type="submit">
-            <span>XÁC NHẬN NHẬN MÃ ƯU ĐÃI</span>
+            <span>XÁC NHẬN NHẬN QUÀ NGAY</span>
           </button>
         </form>
       </section>
@@ -262,16 +291,18 @@
         <h3>Giữ Lộc Thành Công!</h3>
         <p id="confirm-summary"></p>
 
+        <div class="confirm-order-box" id="confirm-order-box" hidden></div>
+
         <div class="confirm-voucher-box">
           <span>MÃ LỘC CỦA BẠN</span>
-          <strong id="confirm-voucher-code">HM27-AK-0000</strong>
+          <strong id="confirm-voucher-code">HM27-10K-0000</strong>
           <small>Hiệu lực trong 72 giờ · Hoàng My xác nhận qua Zalo</small>
         </div>
 
         <button id="btn-zalo-order" class="btn-zalo" type="button">
           💬 Nhắn Zalo em My (0988845493) để chốt đơn
         </button>
-        <p class="zalo-note">Khi bấm, nội dung tin nhắn kèm mã lộc sẽ tự sao chép để bạn dán gửi ngay.</p>
+        <p class="zalo-note">Khi bấm, toàn bộ đơn hàng &amp; mã lộc sẽ tự sao chép để bạn dán gửi ngay.</p>
 
         <div class="confirm-actions-grid">
           <button id="btn-share-bonus" class="btn-outline" type="button">
@@ -285,6 +316,27 @@
 
       <div class="result-bottom-spacer"></div>
     </main>
+  </div>
+
+  <!-- ============ MODAL GIỎ HÀNG ============ -->
+  <div id="modal-cart" class="modal-backdrop" hidden>
+    <div class="modal-sheet modal-sheet-tall">
+      <div class="modal-header">
+        <div>
+          <h3>🛒 Giỏ Hàng Của Bạn</h3>
+          <small id="modal-cart-sub">Chọn nhiều mẫu · Tự trừ ưu đãi khi gieo quẻ</small>
+        </div>
+        <button class="modal-close static" data-close="modal-cart" type="button" aria-label="Đóng">✕</button>
+      </div>
+      <div class="modal-cart-scroll" id="modal-cart-body"></div>
+      <div class="modal-cart-footer">
+        <div id="modal-cart-totals"></div>
+        <div class="modal-cart-actions">
+          <button id="btn-cart-browse" class="btn-outline btn-dark-outline" type="button">+ Chọn thêm mẫu</button>
+          <button id="btn-cart-checkout" class="btn-primary btn-sm" type="button">Điền thông tin ship →</button>
+        </div>
+      </div>
+    </div>
   </div>
 
   <!-- ============ MODAL CHI TIẾT GIỎ QUÀ ============ -->
@@ -326,27 +378,28 @@
     </div>
   </div>
 
-  <!-- ============ MODAL TEST NỘI BỘ ============ -->
+  <!-- ============ MODAL TEST NỘI BỘ (Chỉ truy cập khi URL có ?test=1) ============ -->
   <div id="modal-test" class="modal-backdrop" hidden>
     <div class="modal-sheet modal-sheet-tall">
       <div class="modal-header">
         <div>
           <h3>⚙ Bảng Test Nội Bộ</h3>
-          <small>Chế độ QA · Không gửi OTP/SMS</small>
+          <small>Chế độ QA (?test=1)</small>
         </div>
         <button class="modal-close static" data-close="modal-test" type="button" aria-label="Đóng">✕</button>
       </div>
 
       <div class="test-section">
-        <h4>1. Ép kết quả quẻ &amp; hạng giải để kiểm tra giao diện</h4>
+        <h4>1. Ép kết quả quẻ &amp; hạng giải để kiểm tra</h4>
         <div class="test-grid">
-          <label>Hạng giải
+          <label>Phần quà
             <select id="test-force-tier">
               <option value="random">Ngẫu nhiên theo tỷ lệ thật</option>
-              <option value="dai-cat">Quẻ Đại Cát (2% · Set 0đ)</option>
-              <option value="phu-quy">Quẻ Phú Quý (15% · -150k)</option>
-              <option value="an-khang">Quẻ An Khang (35% · -50k)</option>
-              <option value="cat-tuong">Quẻ Cát Tường (48% · Freeship)</option>
+              <option value="giam-50k">Giảm 50k (đơn từ 1.5tr)</option>
+              <option value="giam-30k">Giảm 30k (đơn từ 1tr)</option>
+              <option value="freeship-hn">Freeship Hà Nội</option>
+              <option value="giam-10k">Giảm 10k (mọi đơn)</option>
+              <option value="thiep-chuc-tet">Thiệp mừng năm mới</option>
             </select>
           </label>
           <label>Màu hợp vía
@@ -382,11 +435,11 @@
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <!-- Scripts (plain globals, no bundler/ESM required) -->
-  <script src="js/config.js?v=2"></script>
-  <script src="js/products-data.js?v=2"></script>
-  <script src="js/fortunes-data.js?v=2"></script>
-  <script src="js/sound.js?v=2"></script>
-  <script src="js/card-generator.js?v=2"></script>
-  <script src="js/app.js?v=2"></script>
+  <script src="js/config.js?v=3"></script>
+  <script src="js/products-data.js?v=3"></script>
+  <script src="js/fortunes-data.js?v=3"></script>
+  <script src="js/sound.js?v=3"></script>
+  <script src="js/card-generator.js?v=3"></script>
+  <script src="js/app.js?v=3"></script>
 </body>
 </html>

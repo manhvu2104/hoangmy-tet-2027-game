@@ -1,10 +1,45 @@
-// Hiệu ứng âm thanh Web Audio API (không cần file MP3 ngoài)
+// Hiệu ứng âm thanh + Nhạc Xuân vui tai (100% Web Audio API, không cần file MP3 ngoài)
 window.HOANGMY_SOUND = (function () {
   let ctx = null;
-  let muted = false;
+  let muted = true; // Sẽ tự bật khi khách bấm nút loa hoặc bấm Lắc ống xăm lần đầu
+  let userExplicitlyMuted = false;
+  let musicTimer = null;
+  let musicPlaying = false;
+  let stepIndex = 0;
 
-  function ensureCtx() {
-    if (muted) return null;
+  // Nhịp ~128 BPM (mỗi bước 1 nốt móc đơn ~ 0.23s)
+  const STEP_MS = 230;
+
+  // Giai điệu ngũ cung xuân rộn ràng (C5, D5, E5, G5, A5, C6) — vui tươi, hào hứng
+  // 0 = nghỉ
+  const MELODY = [
+    // Câu 1: Khai xuân rộn rã
+    659.25, 783.99, 880.00, 1046.50,  880.00, 783.99, 659.25, 587.33,
+    523.25, 659.25, 783.99, 783.99,   659.25, 587.33, 523.25, 0,
+    // Câu 2: Đón lộc ríu rít
+    587.33, 659.25, 783.99, 880.00,   1046.50, 880.00, 783.99, 0,
+    880.00, 1046.50, 1174.66, 1046.50, 880.00, 783.99, 659.25, 0,
+    // Câu 3: Rộn ràng trống phách
+    1046.50, 0, 880.00, 783.99,       880.00, 1046.50, 783.99, 659.25,
+    587.33, 783.99, 659.25, 587.33,   523.25, 0, 659.25, 783.99,
+    // Câu 4: Kết vui đón Tết
+    880.00, 880.00, 783.99, 659.25,   587.33, 659.25, 783.99, 0,
+    659.25, 587.33, 523.25, 659.25,   523.25, 0, 0, 0
+  ];
+
+  // Bè bass ấm (mỗi 4 bước)
+  const BASS = [
+    130.81, 0, 196.00, 0,  164.81, 0, 196.00, 0,
+    130.81, 0, 196.00, 0,  146.83, 0, 196.00, 0,
+    146.83, 0, 220.00, 0,  130.81, 0, 196.00, 0,
+    174.61, 0, 220.00, 0,  196.00, 0, 196.00, 0,
+    130.81, 0, 196.00, 0,  174.61, 0, 220.00, 0,
+    146.83, 0, 196.00, 0,  130.81, 0, 196.00, 0,
+    174.61, 0, 220.00, 0,  146.83, 0, 196.00, 0,
+    130.81, 0, 196.00, 0,  130.81, 0, 0, 0
+  ];
+
+  function getCtx() {
     const AudioCtx = window.AudioContext || window.webkitAudioContext;
     if (!AudioCtx) return null;
     if (!ctx) ctx = new AudioCtx();
@@ -14,8 +49,140 @@ window.HOANGMY_SOUND = (function () {
     return ctx;
   }
 
+  // Tiếng đàn tranh / chuông xuân trong trẻo
+  function playLeadNote(audio, freq, now) {
+    const osc = audio.createOscillator();
+    const osc2 = audio.createOscillator();
+    const gain = audio.createGain();
+
+    osc.type = "triangle";
+    osc.frequency.setValueAtTime(freq, now);
+    osc2.type = "sine";
+    osc2.frequency.setValueAtTime(freq * 2, now);
+
+    const g2 = audio.createGain();
+    g2.gain.setValueAtTime(0.22, now);
+
+    gain.gain.setValueAtTime(0.0001, now);
+    gain.gain.exponentialRampToValueAtTime(0.068, now + 0.012);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.28);
+
+    osc.connect(gain);
+    osc2.connect(g2);
+    g2.connect(gain);
+    gain.connect(audio.destination);
+
+    osc.start(now);
+    osc2.start(now);
+    osc.stop(now + 0.3);
+    osc2.stop(now + 0.3);
+  }
+
+  // Bè trầm nhẹ giữ nhịp
+  function playBassNote(audio, freq, now) {
+    const osc = audio.createOscillator();
+    const gain = audio.createGain();
+    osc.type = "sine";
+    osc.frequency.setValueAtTime(freq, now);
+
+    gain.gain.setValueAtTime(0.0001, now);
+    gain.gain.exponentialRampToValueAtTime(0.055, now + 0.018);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.36);
+
+    osc.connect(gain);
+    gain.connect(audio.destination);
+    osc.start(now);
+    osc.stop(now + 0.38);
+  }
+
+  // Tiếng mõ / phách Tết giòn giã
+  function playWoodblock(audio, accent, now) {
+    const osc = audio.createOscillator();
+    const filter = audio.createBiquadFilter();
+    const gain = audio.createGain();
+
+    osc.type = "square";
+    osc.frequency.setValueAtTime(accent ? 920 : 680, now);
+    osc.frequency.exponentialRampToValueAtTime(accent ? 520 : 410, now + 0.032);
+
+    filter.type = "bandpass";
+    filter.frequency.setValueAtTime(accent ? 1200 : 880, now);
+    filter.Q.setValueAtTime(5, now);
+
+    gain.gain.setValueAtTime(0.0001, now);
+    gain.gain.exponentialRampToValueAtTime(accent ? 0.022 : 0.012, now + 0.004);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.045);
+
+    osc.connect(filter);
+    filter.connect(gain);
+    gain.connect(audio.destination);
+    osc.start(now);
+    osc.stop(now + 0.05);
+  }
+
+  function tickMusic() {
+    if (!musicPlaying || muted) return;
+    const audio = getCtx();
+    if (!audio) return;
+    const now = audio.currentTime;
+
+    const mel = MELODY[stepIndex % MELODY.length];
+    const bas = BASS[stepIndex % BASS.length];
+
+    if (mel > 0) playLeadNote(audio, mel, now);
+    if (bas > 0) playBassNote(audio, bas, now);
+
+    // Gõ phách mỗi nhịp chẵn, nhấn nhẹ đầu ô nhịp
+    if (stepIndex % 2 === 0) {
+      playWoodblock(audio, stepIndex % 4 === 0, now);
+    }
+
+    stepIndex = (stepIndex + 1) % MELODY.length;
+  }
+
+  function startMusic() {
+    muted = false;
+    userExplicitlyMuted = false;
+    const audio = getCtx();
+    if (!audio) return false;
+    if (musicPlaying) return true;
+    musicPlaying = true;
+    tickMusic();
+    musicTimer = setInterval(tickMusic, STEP_MS);
+    return true;
+  }
+
+  function stopMusic(manual) {
+    musicPlaying = false;
+    if (manual) {
+      muted = true;
+      userExplicitlyMuted = true;
+    }
+    if (musicTimer) {
+      clearInterval(musicTimer);
+      musicTimer = null;
+    }
+  }
+
+  function autoStartIfAllowed() {
+    if (!userExplicitlyMuted && !musicPlaying) {
+      startMusic();
+    }
+    return musicPlaying;
+  }
+
+  function toggleAudio() {
+    if (musicPlaying) {
+      stopMusic(true);
+      return false;
+    }
+    return startMusic();
+  }
+
+  // ===== SFX =====
   function playBambooClick(delaySec, pitchHz, gainLevel) {
-    const audio = ensureCtx();
+    if (muted) return;
+    const audio = getCtx();
     if (!audio) return;
     const now = audio.currentTime + delaySec;
 
@@ -45,7 +212,6 @@ window.HOANGMY_SOUND = (function () {
 
   function playShake() {
     if (muted) return;
-    // Chuỗi tiếng lắc thẻ tre trong ống xăm ~1.3s
     const pattern = [
       [0.0, 420, 0.14],
       [0.09, 510, 0.1],
@@ -64,9 +230,9 @@ window.HOANGMY_SOUND = (function () {
   }
 
   function playReveal(isJackpot) {
-    const audio = ensureCtx();
+    if (muted) return;
+    const audio = getCtx();
     if (!audio) return;
-    // Ngũ cung đầu xuân ấm áp (C5 - D5 - E5 - G5 - A5 - C6)
     const notes = isJackpot
       ? [523.25, 659.25, 783.99, 1046.5, 1174.66, 1567.98]
       : [523.25, 659.25, 783.99, 1046.5];
@@ -79,7 +245,7 @@ window.HOANGMY_SOUND = (function () {
       osc.frequency.setValueAtTime(freq, now);
 
       gain.gain.setValueAtTime(0.0001, now);
-      gain.gain.exponentialRampToValueAtTime(isJackpot ? 0.14 : 0.1, now + 0.02);
+      gain.gain.exponentialRampToValueAtTime(isJackpot ? 0.16 : 0.11, now + 0.02);
       gain.gain.exponentialRampToValueAtTime(0.0001, now + (isJackpot ? 0.9 : 0.65));
 
       osc.connect(gain);
@@ -90,7 +256,8 @@ window.HOANGMY_SOUND = (function () {
   }
 
   function playSuccess() {
-    const audio = ensureCtx();
+    if (muted) return;
+    const audio = getCtx();
     if (!audio) return;
     [587.33, 880, 1174.66].forEach((freq, i) => {
       const now = audio.currentTime + i * 0.07;
@@ -109,13 +276,14 @@ window.HOANGMY_SOUND = (function () {
   }
 
   return {
+    startMusic,
+    stopMusic,
+    autoStartIfAllowed,
+    toggleAudio,
     playShake,
     playReveal,
     playSuccess,
-    isMuted: () => muted,
-    toggleMute: () => {
-      muted = !muted;
-      return muted;
-    }
+    isMusicPlaying: () => musicPlaying,
+    isMuted: () => muted
   };
 })();

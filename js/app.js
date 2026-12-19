@@ -6,6 +6,8 @@
   const SOUND = window.HOANGMY_SOUND;
   const CARD_GEN = window.HOANGMY_CARD_GEN;
 
+  const isTestMode = new URLSearchParams(window.location.search).get("test") === "1";
+
   // ====== STATE ======
   const state = {
     turnsLeft: CFG.defaultTurns,
@@ -13,8 +15,9 @@
     currentFortune: null,
     currentPrize: null,
     currentVoucherCode: "",
+    currentGreeting: "",
     selectedNeed: CFG.needOptions[0],
-    selectedBasketCode: null,
+    cart: [], // [{ code: "LX01", qty: 1 }, ...]
     sharedBonusGranted: false,
     catalogColor: "all",
     catalogTier: "all",
@@ -23,12 +26,19 @@
     forceColor: "random"
   };
 
-  // Load persisted turns & bonus flag
+  // Load persisted state & cart
   try {
     const saved = JSON.parse(localStorage.getItem(CFG.storageKeyState) || "null");
     if (saved && typeof saved.turnsLeft === "number") {
       state.turnsLeft = saved.turnsLeft;
       state.sharedBonusGranted = Boolean(saved.sharedBonusGranted);
+    }
+  } catch (_) {}
+
+  try {
+    const savedCart = JSON.parse(localStorage.getItem(CFG.storageKeyCart) || "[]");
+    if (Array.isArray(savedCart)) {
+      state.cart = savedCart.filter((it) => it && it.code && it.qty > 0 && findProduct(it.code));
     }
   } catch (_) {}
 
@@ -44,6 +54,12 @@
     } catch (_) {}
   }
 
+  function saveCart() {
+    try {
+      localStorage.setItem(CFG.storageKeyCart, JSON.stringify(state.cart));
+    } catch (_) {}
+  }
+
   function loadLeads() {
     try {
       return JSON.parse(localStorage.getItem(CFG.storageKeyLeads) || "[]");
@@ -56,6 +72,15 @@
     try {
       localStorage.setItem(CFG.storageKeyLeads, JSON.stringify(leads));
     } catch (_) {}
+  }
+
+  function findProduct(code) {
+    return PRODUCTS.find((p) => p.code === code) || null;
+  }
+
+  function formatVnd(amount) {
+    const n = Math.max(0, Math.round(Number(amount) || 0));
+    return n.toLocaleString("vi-VN") + "đ";
   }
 
   // ====== DOM HELPERS ======
@@ -110,6 +135,17 @@
     $(id).hidden = true;
   }
 
+  function updateMusicButtonUI() {
+    const btn = $("btn-mute");
+    if (SOUND.isMusicPlaying()) {
+      btn.textContent = "🔊 Nhạc Xuân";
+      btn.classList.add("playing");
+    } else {
+      btn.textContent = "🔇 Bật nhạc";
+      btn.classList.remove("playing");
+    }
+  }
+
   // ====== FALLING PETALS ======
   function initPetals() {
     const layer = $("petals-layer");
@@ -125,6 +161,230 @@
       p.style.animationDelay = -Math.random() * 12 + "s";
       layer.appendChild(p);
     }
+  }
+
+  // ====== CART LOGIC & TOTALS ======
+  function getCartCount() {
+    return state.cart.reduce((sum, it) => sum + it.qty, 0);
+  }
+
+  function getQtyInCart(code) {
+    const found = state.cart.find((it) => it.code === code);
+    return found ? found.qty : 0;
+  }
+
+  function calculateCartTotals() {
+    let subtotal = 0;
+    const detailedItems = [];
+    for (const entry of state.cart) {
+      const prod = findProduct(entry.code);
+      if (!prod) continue;
+      const lineTotal = prod.price * entry.qty;
+      subtotal += lineTotal;
+      detailedItems.push({ ...entry, product: prod, lineTotal });
+    }
+
+    let discount = 0;
+    let discountLabel = "";
+    let statusType = "none"; // applied | pending | freeship | gift | none
+    let statusNote = "";
+
+    const prize = state.currentPrize;
+    if (prize) {
+      if (prize.type === "discount") {
+        if (subtotal >= prize.minOrder && subtotal > 0) {
+          discount = Math.min(prize.discountAmount, subtotal);
+          discountLabel = `-${formatVnd(discount)}`;
+          statusType = "applied";
+          statusNote = `Đã áp dụng mã ${state.currentVoucherCode} (${prize.headline})`;
+        } else if (subtotal > 0) {
+          const remain = prize.minOrder - subtotal;
+          discount = 0;
+          discountLabel = `Chưa đủ điều kiện`;
+          statusType = "pending";
+          statusNote = `Thêm ${formatVnd(remain)} nữa để được trừ ${formatVnd(prize.discountAmount)}!`;
+        } else {
+          statusType = "pending";
+          statusNote = `${prize.condition}`;
+        }
+      } else if (prize.type === "freeship") {
+        statusType = "freeship";
+        discountLabel = "Miễn phí ship (Hà Nội)";
+        statusNote = `Hoàng My hỗ trợ Freeship nội/ngoại thành Hà Nội khi xác nhận đơn.`;
+      } else if (prize.type === "gift") {
+        statusType = "gift";
+        discountLabel = "Tặng Thiệp mừng năm mới";
+        statusNote = `Tặng kèm 01 thiệp chúc Tết in sẵn lời chúc may mắn.`;
+      }
+    }
+
+    const total = Math.max(0, subtotal - discount);
+    const cartSummaryText = detailedItems
+      .map((d) => `${d.product.code} x${d.qty} (${formatVnd(d.lineTotal)})`)
+      .join(" | ");
+
+    return {
+      detailedItems,
+      itemCount: detailedItems.reduce((s, d) => s + d.qty, 0),
+      subtotal,
+      discount,
+      total,
+      discountLabel,
+      statusType,
+      statusNote,
+      cartSummaryText
+    };
+  }
+
+  function addToCart(code) {
+    const prod = findProduct(code);
+    if (!prod) return;
+    const existing = state.cart.find((it) => it.code === code);
+    if (existing) {
+      existing.qty += 1;
+    } else {
+      state.cart.push({ code, qty: 1 });
+    }
+    saveCart();
+    syncAllCartUI();
+    showToast(`🛒 Đã thêm ${prod.code} vào giỏ hàng!`);
+  }
+
+  function updateCartQty(code, delta) {
+    const idx = state.cart.findIndex((it) => it.code === code);
+    if (idx === -1) return;
+    state.cart[idx].qty += delta;
+    if (state.cart[idx].qty <= 0) {
+      state.cart.splice(idx, 1);
+    }
+    saveCart();
+    syncAllCartUI();
+  }
+
+  function removeFromCart(code) {
+    state.cart = state.cart.filter((it) => it.code !== code);
+    saveCart();
+    syncAllCartUI();
+  }
+
+  function renderCartTotalsHtml(totals) {
+    let prizeRow = "";
+    if (state.currentPrize) {
+      const cls = totals.statusType === "applied" || totals.statusType === "freeship" || totals.statusType === "gift"
+        ? "discount"
+        : "pending";
+      prizeRow = `
+        <div class="totals-line ${cls}">
+          <span>Ưu đãi (${state.currentPrize.badge})</span>
+          <strong>${totals.discountLabel}</strong>
+        </div>
+      `;
+    }
+    const shipNote = totals.statusType === "freeship"
+      ? "Đã gồm ưu đãi Freeship khu vực Hà Nội."
+      : "Giá dự kiến chưa gồm phí ship (nếu ngoài ưu đãi) & VAT.";
+
+    return `
+      <div class="cart-totals-box">
+        <div class="totals-line">
+          <span>Tạm tính (${totals.itemCount} giỏ)</span>
+          <strong>${formatVnd(totals.subtotal)}</strong>
+        </div>
+        ${prizeRow}
+        <div class="totals-line grand">
+          <span>Tổng tiền dự kiến</span>
+          <strong>${formatVnd(totals.total)}</strong>
+        </div>
+        ${totals.statusNote ? `<p class="totals-note">✦ ${totals.statusNote}</p>` : ""}
+        <p class="totals-note">${shipNote}</p>
+      </div>
+    `;
+  }
+
+  function renderCartItemsContainer(container, totals, showTotalsInside) {
+    if (!totals.detailedItems.length) {
+      container.innerHTML = `
+        <div class="cart-empty-box">
+          <div>Chưa có giỏ quà nào trong giỏ hàng.</div>
+          <button type="button" class="mini-btn primary" data-open-catalog="1">Chọn giỏ quà ngay (112 mẫu)</button>
+        </div>
+      `;
+      const btn = container.querySelector("[data-open-catalog]");
+      if (btn) {
+        btn.addEventListener("click", () => {
+          closeModal("modal-cart");
+          renderCatalog();
+          openModal("modal-catalog");
+        });
+      }
+      return;
+    }
+
+    const listEl = document.createElement("div");
+    listEl.className = "cart-items-list";
+
+    totals.detailedItems.forEach((entry) => {
+      const p = entry.product;
+      const row = document.createElement("div");
+      row.className = "cart-item-row";
+      row.innerHTML = `
+        <div class="cart-item-thumb">
+          <img src="${p.image}" alt="${p.title}" />
+        </div>
+        <div class="cart-item-info">
+          <div class="cart-item-title">${p.code} · ${p.title}</div>
+          <div class="cart-item-meta">${p.priceFormatted} × ${entry.qty} = <strong>${formatVnd(entry.lineTotal)}</strong></div>
+        </div>
+        <div class="cart-item-controls">
+          <div class="qty-stepper">
+            <button type="button" data-dec="${p.code}" aria-label="Giảm">−</button>
+            <span>${entry.qty}</span>
+            <button type="button" data-inc="${p.code}" aria-label="Tăng">+</button>
+          </div>
+          <button type="button" class="cart-remove-btn" data-rm="${p.code}">Xóa</button>
+        </div>
+      `;
+      row.querySelector(".cart-item-thumb").addEventListener("click", () => openProductDetail(p));
+      row.querySelector("[data-dec]").addEventListener("click", () => updateCartQty(p.code, -1));
+      row.querySelector("[data-inc]").addEventListener("click", () => updateCartQty(p.code, 1));
+      row.querySelector("[data-rm]").addEventListener("click", () => removeFromCart(p.code));
+      listEl.appendChild(row);
+    });
+
+    container.innerHTML = "";
+    container.appendChild(listEl);
+    if (showTotalsInside) {
+      container.insertAdjacentHTML("beforeend", renderCartTotalsHtml(totals));
+    }
+  }
+
+  function syncAllCartUI() {
+    const totals = calculateCartTotals();
+    $("header-cart-count").textContent = totals.itemCount;
+    $("inline-cart-count").textContent = totals.itemCount;
+
+    // Inline cart on Result screen
+    renderCartItemsContainer($("inline-cart-body"), totals, true);
+
+    // Modal cart
+    $("modal-cart-sub").textContent = totals.itemCount
+      ? `${totals.itemCount} sản phẩm · Tự trừ ưu đãi quà trúng`
+      : "Chọn nhiều mẫu thoải mái từ 112 giỏ quà";
+    renderCartItemsContainer($("modal-cart-body"), totals, false);
+    $("modal-cart-totals").innerHTML = totals.detailedItems.length ? renderCartTotalsHtml(totals) : "";
+
+    // Dynamic submit button label
+    const submitSpan = $("btn-submit-lead").querySelector("span");
+    if (submitSpan) {
+      submitSpan.textContent = totals.itemCount > 0
+        ? `GỬI ĐƠN (${formatVnd(totals.total)}) & NHẬN QUÀ`
+        : "XÁC NHẬN NHẬN QUÀ NGAY";
+    }
+
+    // Re-render visible product button states
+    renderHomeShowcase();
+    renderRecommended();
+    if (!$("modal-catalog").hidden) renderCatalog();
   }
 
   // ====== RANDOM DRAW LOGIC ======
@@ -151,13 +411,18 @@
     return pool[Math.floor(Math.random() * pool.length)];
   }
 
+  function pickGreeting() {
+    const msgs = CFG.greetingMessages || [];
+    if (!msgs.length) return "Chúc mừng năm mới Đinh Mùi 2027 An Khang Thịnh Vượng!";
+    return msgs[Math.floor(Math.random() * msgs.length)];
+  }
+
   function generateVoucherCode(prefix) {
     const num = Math.floor(1000 + Math.random() * 9000);
     return `HM27-${prefix}-${num}`;
   }
 
   function getRecommendedProducts(color, prizeTier) {
-    // Ưu tiên cùng màu & cùng phân khúc giá của giải thưởng
     const sameColorSameTier = PRODUCTS.filter(
       (p) => p.color === color && p.tier === prizeTier.recommendedTier
     );
@@ -168,7 +433,6 @@
     const seen = new Set();
 
     function addFrom(arr, max) {
-      // Đa dạng hóa theo nhóm dòng sản phẩm (tránh 3 set giống hệt nhau)
       const shuffled = [...arr].sort(() => Math.random() - 0.5);
       for (const item of shuffled) {
         if (picks.length >= max) break;
@@ -185,7 +449,7 @@
     return picks;
   }
 
-  // ====== RENDER PRODUCT CARD ======
+  // ====== RENDER PRODUCT CARDS & SHOWCASE ======
   function getThumbGradient(color) {
     switch (color) {
       case "do":
@@ -203,7 +467,6 @@
     }
   }
 
-  // ====== HOME SHOWCASE ======
   const FEATURED_CODES = [
     "LX01", "LX03", "LX07", "LX11", "LX15", "LX26",
     "LX45", "LX51", "LX78", "LX88", "LX92", "LX109"
@@ -213,12 +476,12 @@
     const strip = $("home-showcase-strip");
     if (!strip) return;
     const featured = FEATURED_CODES
-      .map((code) => PRODUCTS.find((p) => p.code === code))
+      .map((code) => findProduct(code))
       .filter(Boolean);
     strip.innerHTML = "";
     featured.forEach((product) => {
-      const card = document.createElement("button");
-      card.type = "button";
+      const qty = getQtyInCart(product.code);
+      const card = document.createElement("div");
       card.className = "showcase-card";
       card.innerHTML = `
         <div class="showcase-photo">
@@ -226,16 +489,25 @@
           <span class="showcase-badge">${product.code}</span>
         </div>
         <div class="showcase-name">${product.title}</div>
-        <div class="showcase-price">${product.priceFormatted}</div>
+        <div class="showcase-add-row">
+          <span class="showcase-price">${product.priceFormatted}</span>
+          <button type="button" class="showcase-add-btn" data-add="${product.code}">${qty > 0 ? `+1 (${qty})` : "+ Giỏ"}</button>
+        </div>
       `;
-      card.addEventListener("click", () => openProductDetail(product));
+      card.querySelector(".showcase-photo").addEventListener("click", () => openProductDetail(product));
+      card.querySelector(".showcase-name").addEventListener("click", () => openProductDetail(product));
+      card.querySelector("[data-add]").addEventListener("click", (e) => {
+        e.stopPropagation();
+        addToCart(product.code);
+      });
       strip.appendChild(card);
     });
   }
 
   function createProductCard(product, compact) {
+    const qty = getQtyInCart(product.code);
     const card = document.createElement("div");
-    card.className = "product-card" + (state.selectedBasketCode === product.code ? " selected" : "");
+    card.className = "product-card" + (qty > 0 ? " selected" : "");
 
     const thumb = document.createElement("div");
     thumb.className = "product-thumb" + (product.image ? " has-photo" : "");
@@ -268,8 +540,8 @@
         <span class="product-price">${product.priceFormatted}</span>
         <div class="product-actions">
           <button type="button" class="mini-btn" data-detail="${product.code}">Chi tiết</button>
-          <button type="button" class="mini-btn primary" data-select="${product.code}">
-            ${state.selectedBasketCode === product.code ? "Đã chọn ✓" : "Chọn giỏ"}
+          <button type="button" class="mini-btn primary" data-add="${product.code}">
+            ${qty > 0 ? `+ Thêm (${qty})` : "+ Thêm giỏ"}
           </button>
         </div>
       </div>
@@ -280,15 +552,7 @@
 
     thumb.addEventListener("click", () => openProductDetail(product));
     card.querySelector("[data-detail]").addEventListener("click", () => openProductDetail(product));
-    card.querySelector("[data-select]").addEventListener("click", () => {
-      selectBasket(product);
-      if (!$("modal-catalog").hidden) closeModal("modal-catalog");
-      if (!$("screen-result").classList.contains("active")) {
-        showToast(`Đã ghi nhớ mẫu ${product.code}. Gieo quẻ để nhận mã giảm giá nhé!`);
-      } else {
-        $("claim-section").scrollIntoView({ behavior: "smooth", block: "center" });
-      }
-    });
+    card.querySelector("[data-add]").addEventListener("click", () => addToCart(product.code));
 
     return card;
   }
@@ -297,6 +561,7 @@
     const meta = CFG.colorMeta[product.color] || CFG.colorMeta["da-sac"];
     const itemsHtml = product.items.map((it) => `<li>${it}</li>`).join("");
     const bagNote = product.hasBag ? "✓ Đã bao gồm túi giấy sang trọng" : "Lưu ý: Chưa gồm phí ship & VAT";
+    const qty = getQtyInCart(product.code);
 
     $("modal-product-body").innerHTML = `
       <div class="detail-photo-frame" style="${product.image ? "" : `background:${getThumbGradient(product.color)}; color:#fff;`}">
@@ -316,26 +581,17 @@
       <div style="font-size:11.5px; color:#6b4e3d; background:#f7ebd2; padding:8px 10px; border-radius:9px; margin-bottom:12px;">
         ${bagNote}<br/>Hỗ trợ giá CTV/Sỉ khi lấy từ 5 set (có thể ghép nhiều mã).
       </div>
-      <button id="btn-detail-select" class="btn-primary" type="button">CHỌN MẪU ${product.code} NÀY</button>
+      <button id="btn-detail-add" class="btn-primary" type="button">
+        ${qty > 0 ? `THÊM 1 SET NỮA (ĐANG CÓ ${qty} TRONG GIỎ)` : `THÊM ${product.code} VÀO GIỎ HÀNG`}
+      </button>
     `;
 
-    $("btn-detail-select").addEventListener("click", () => {
-      selectBasket(product);
+    $("btn-detail-add").addEventListener("click", () => {
+      addToCart(product.code);
       closeModal("modal-product");
-      if ($("screen-result").classList.contains("active")) {
-        $("claim-section").scrollIntoView({ behavior: "smooth", block: "center" });
-      }
     });
 
     openModal("modal-product");
-  }
-
-  function selectBasket(product) {
-    state.selectedBasketCode = product.code;
-    $("selected-basket-wrap").hidden = false;
-    $("selected-basket-text").textContent = `${product.code} · ${product.priceFormatted} — ${product.title}`;
-    renderRecommended();
-    showToast(`Đã chọn mẫu ${product.code} (${product.priceFormatted})`);
   }
 
   // ====== RENDER RESULT SCREEN ======
@@ -343,6 +599,7 @@
 
   function renderRecommended() {
     const container = $("recommended-products");
+    if (!container) return;
     container.innerHTML = "";
     currentRecommended.forEach((p) => {
       container.appendChild(createProductCard(p, false));
@@ -353,6 +610,7 @@
     state.currentFortune = fortune;
     state.currentPrize = prize;
     state.currentVoucherCode = generateVoucherCode(prize.prefix);
+    state.currentGreeting = prize.type === "gift" ? pickGreeting() : "";
 
     const meta = CFG.colorMeta[fortune.color] || CFG.colorMeta["do"];
 
@@ -381,10 +639,21 @@
     $("res-voucher-code").textContent = state.currentVoucherCode;
     $("res-prize-condition").textContent = `⏳ ${prize.condition}`;
 
+    // Greeting message when prize is "Thiệp mừng năm mới"
+    if (prize.type === "gift" && state.currentGreeting) {
+      $("res-greeting-box").hidden = false;
+      $("res-greeting-text").textContent = `“${state.currentGreeting}”`;
+    } else {
+      $("res-greeting-box").hidden = true;
+    }
+
     // Recommended products
     $("res-recommend-sub").textContent = `Ưu tiên tông ${meta.shortLabel} hợp vía · Từ 112 mẫu Hoàng My`;
     currentRecommended = getRecommendedProducts(fortune.color, prize);
     renderRecommended();
+
+    // Update cart totals with new prize
+    syncAllCartUI();
 
     // Reset form/confirm visibility
     $("claim-section").hidden = false;
@@ -399,7 +668,7 @@
     $("turns-count").textContent = Math.max(0, state.turnsLeft);
     const btn = $("btn-shake");
     if (state.turnsLeft <= 0) {
-      btn.querySelector("span").textContent = "ĐÃ HẾT LƯỢT · XEM LẠI QUẺ / TEST";
+      btn.querySelector("span").textContent = "ĐÃ HẾT LƯỢT · XEM LẠI QUẺ & QUÀ";
     } else {
       btn.querySelector("span").textContent = "LẮC ỐNG XĂM · GIEO QUẺ NGAY";
     }
@@ -409,13 +678,17 @@
   function triggerShake(overrideTier, overrideColor) {
     if (state.isShaking) return;
 
+    // Tự bật nhạc xuân ở tương tác đầu tiên (nếu khách chưa chủ động tắt)
+    SOUND.autoStartIfAllowed();
+    updateMusicButtonUI();
+
     const isForced = Boolean(overrideTier || overrideColor);
     if (!isForced && state.turnsLeft <= 0) {
       if (state.currentFortune && state.currentPrize) {
         switchScreen("screen-result");
-        showToast("Bạn đã dùng hết lượt miễn phí. Chia sẻ hoặc vào ⚙ Test để gieo thêm!");
+        showToast("Bạn đã hết lượt gieo miễn phí. Chia sẻ để nhận thêm +1 lượt nhé!");
       } else {
-        openModal("modal-test");
+        showToast("Bạn đã hết lượt gieo miễn phí.");
       }
       return;
     }
@@ -442,7 +715,7 @@
     setTimeout(() => {
       stage.classList.remove("shaking");
       stage.classList.add("revealing");
-      SOUND.playReveal(tier.id === "dai-cat");
+      SOUND.playReveal(tier.id === "giam-50k");
     }, 1250);
 
     setTimeout(() => {
@@ -471,16 +744,18 @@
     });
   }
 
-  // ====== LEAD FORM SUBMIT (NO OTP) ======
+  // ====== LEAD & ORDER FORM SUBMIT (Google Sheet Webhook) ======
   function handleLeadSubmit(e) {
     e.preventDefault();
     const errEl = $("form-error");
     const name = $("input-name").value.trim();
     const phoneRaw = $("input-phone").value.trim();
     const phoneDigits = phoneRaw.replace(/\D/g, "");
+    const address = $("input-address").value.trim();
+    const note = $("input-note").value.trim();
 
     if (name.length < 2) {
-      errEl.textContent = "Vui lòng nhập tên của bạn (ít nhất 2 ký tự).";
+      errEl.textContent = "Vui lòng nhập họ và tên của bạn (ít nhất 2 ký tự).";
       errEl.hidden = false;
       return;
     }
@@ -491,31 +766,46 @@
     }
     errEl.hidden = true;
 
+    const totals = calculateCartTotals();
+    const prize = state.currentPrize || { rankName: "", headline: "Chưa gieo quẻ" };
+    const prizeSummary = state.currentGreeting
+      ? `${prize.headline} (Lời chúc: ${state.currentGreeting})`
+      : prize.headline;
+
     const lead = {
       id: Date.now(),
       createdAt: new Date().toLocaleString("vi-VN"),
       name,
       phone: phoneDigits,
+      address,
       need: state.selectedNeed,
-      selectedBasket: state.selectedBasketCode || "",
+      note,
       fortuneNumber: state.currentFortune ? state.currentFortune.number : "",
       fortuneTitle: state.currentFortune ? state.currentFortune.title : "",
-      luckyColor: state.currentFortune ? state.currentFortune.color : "",
-      prizeRank: state.currentPrize ? state.currentPrize.rankName : "",
-      prizeHeadline: state.currentPrize ? state.currentPrize.headline : "",
-      voucherCode: state.currentVoucherCode
+      luckyColor: state.currentFortune ? (CFG.colorMeta[state.currentFortune.color]?.label || state.currentFortune.color) : "",
+      prizeRank: prize.rankName,
+      prizeHeadline: prize.headline,
+      prizeSummary,
+      voucherCode: state.currentVoucherCode || "CHƯA-GIEO-QUẺ",
+      cartSummary: totals.cartSummaryText,
+      subtotal: totals.subtotal,
+      discount: totals.discount,
+      total: totals.total,
+      subtotalFormatted: formatVnd(totals.subtotal),
+      discountFormatted: formatVnd(totals.discount),
+      totalFormatted: formatVnd(totals.total)
     };
 
     const leads = loadLeads();
     leads.unshift(lead);
     saveLeads(leads);
 
-    // Optional Google Sheet Apps Script webhook
+    // Gửi thẳng lên Google Sheet qua Google Apps Script Web App
     if (CFG.webhookUrl) {
       fetch(CFG.webhookUrl, {
         method: "POST",
         mode: "no-cors",
-        headers: { "Content-Type": "application/json" },
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
         body: JSON.stringify(lead)
       }).catch(() => {});
     }
@@ -524,13 +814,27 @@
 
     $("claim-section").hidden = true;
     $("confirm-section").hidden = false;
-    $("confirm-voucher-code").textContent = state.currentVoucherCode;
-    $("confirm-summary").innerHTML = `Cảm ơn <strong>${name}</strong> (${phoneDigits})!<br/>Ưu đãi <strong>${state.currentPrize.headline}</strong> đã được giữ cho bạn${
-      state.selectedBasketCode ? ` với mẫu <strong>${state.selectedBasketCode}</strong>` : ""
+    $("confirm-voucher-code").textContent = lead.voucherCode;
+    $("confirm-summary").innerHTML = `Cảm ơn <strong>${name}</strong> (${phoneDigits})!<br/>Ưu đãi <strong>${prize.headline}</strong> đã được giữ cho bạn${
+      address ? `<br/>Địa chỉ ship: <strong>${address}</strong>` : ""
     }.`;
 
+    const orderBox = $("confirm-order-box");
+    if (totals.itemCount > 0) {
+      orderBox.hidden = false;
+      orderBox.innerHTML = `
+        <strong>Đơn dự kiến (${totals.itemCount} giỏ):</strong><br/>
+        ${totals.detailedItems.map((d) => `• ${d.product.code} × ${d.qty}: ${formatVnd(d.lineTotal)}`).join("<br/>")}<br/>
+        Tạm tính: <strong>${formatVnd(totals.subtotal)}</strong><br/>
+        Ưu đãi: <strong>${totals.discountLabel || "Không"}</strong><br/>
+        Tổng dự kiến: <strong style="color:#8C1216;font-size:14px;">${formatVnd(totals.total)}</strong>
+      `;
+    } else {
+      orderBox.hidden = true;
+    }
+
     $("confirm-section").scrollIntoView({ behavior: "smooth", block: "center" });
-    showToast("🎉 Đã giữ mã lộc thành công (không cần OTP)!");
+    showToast("🎉 Đã giữ lộc & lưu thông tin thành công!");
   }
 
   // ====== CATALOG MODAL ======
@@ -556,7 +860,7 @@
     filtered.forEach((p) => list.appendChild(createProductCard(p, true)));
   }
 
-  // ====== TEST PANEL ======
+  // ====== TEST PANEL (chỉ hiện khi ?test=1) ======
   function renderTestLeads() {
     const leads = loadLeads();
     $("test-leads-count").textContent = leads.length;
@@ -570,14 +874,14 @@
         (l) => `
       <tr>
         <td><strong>${l.name}</strong><br/><span style="color:#6b4e3d;">${l.phone}</span></td>
-        <td><code>${l.voucherCode}</code><br/>${l.prizeRank}</td>
-        <td>${l.selectedBasket || "—"}<br/><span style="color:#6b4e3d;">${l.need}</span></td>
+        <td><code>${l.voucherCode}</code><br/>${l.prizeHeadline}</td>
+        <td>${l.cartSummary || "—"}<br/><span style="color:#6b4e3d;">Tổng: ${l.totalFormatted || "0đ"}</span></td>
       </tr>`
       )
       .join("");
     wrap.innerHTML = `
       <table class="leads-table">
-        <thead><tr><th>Khách</th><th>Mã lộc</th><th>Nhu cầu / Mẫu</th></tr></thead>
+        <thead><tr><th>Khách</th><th>Quà</th><th>Giỏ / Tổng</th></tr></thead>
         <tbody>${rows}</tbody>
       </table>
     `;
@@ -590,37 +894,20 @@
       return;
     }
     const headers = [
-      "Thoi gian",
-      "Ten",
-      "SDT",
-      "Nhu cau",
-      "Ma gio qua",
-      "So que",
-      "Ten que",
-      "Mau hop via",
-      "Hang giai",
-      "Uu dai",
-      "Ma voucher"
+      "Thoi gian", "Ten", "SDT", "Dia chi", "Nhu cau",
+      "So que", "Ten que", "Mau hop via", "Qua trung",
+      "Ma uu dai", "Gio qua", "Tam tinh", "Giam gia", "Tong du kien", "Ghi chu"
     ];
     const esc = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`;
     const lines = [
       headers.join(","),
       ...leads.map((l) =>
         [
-          l.createdAt,
-          l.name,
-          l.phone,
-          l.need,
-          l.selectedBasket,
-          l.fortuneNumber,
-          l.fortuneTitle,
-          l.luckyColor,
-          l.prizeRank,
-          l.prizeHeadline,
-          l.voucherCode
-        ]
-          .map(esc)
-          .join(",")
+          l.createdAt, l.name, l.phone, l.address, l.need,
+          l.fortuneNumber, l.fortuneTitle, l.luckyColor, l.prizeSummary,
+          l.voucherCode, l.cartSummary, l.subtotalFormatted, l.discountFormatted,
+          l.totalFormatted, l.note
+        ].map(esc).join(",")
       )
     ];
     const blob = new Blob(["\uFEFF" + lines.join("\n")], { type: "text/csv;charset=utf-8;" });
@@ -646,14 +933,50 @@
       }
     });
 
-    // Mute toggle
+    // Nút bật/tắt Nhạc Xuân
     $("btn-mute").addEventListener("click", () => {
-      const m = SOUND.toggleMute();
-      $("btn-mute").textContent = m ? "🔇" : "🔊";
-      showToast(m ? "Đã tắt âm thanh" : "Đã bật âm thanh");
+      const playing = SOUND.toggleAudio();
+      updateMusicButtonUI();
+      showToast(playing ? "🎶 Đang phát Nhạc Xuân rộn ràng!" : "Đã tắt nhạc xuân");
     });
 
-    // Test panel
+    // Nút mở giỏ hàng từ thanh trên
+    $("btn-open-cart").addEventListener("click", () => {
+      syncAllCartUI();
+      openModal("modal-cart");
+    });
+
+    $("btn-cart-browse").addEventListener("click", () => {
+      closeModal("modal-cart");
+      renderCatalog();
+      openModal("modal-catalog");
+    });
+
+    $("btn-cart-checkout").addEventListener("click", () => {
+      closeModal("modal-cart");
+      if (!$("screen-result").classList.contains("active")) {
+        // Nếu chưa gieo quẻ thì chuyển thẳng sang màn kết quả (hoặc nhắc gieo trước)
+        switchScreen("screen-result");
+        if (!state.currentPrize) {
+          $("fortune-card").hidden = true;
+          $("prize-box").hidden = true;
+        }
+      }
+      $("claim-section").hidden = false;
+      $("confirm-section").hidden = true;
+      $("claim-section").scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+
+    $("btn-add-more-inline").addEventListener("click", () => {
+      renderCatalog();
+      openModal("modal-catalog");
+    });
+
+    // Test panel — chỉ hiện khi URL có ?test=1
+    if (isTestMode) {
+      $("btn-test-panel").hidden = false;
+    }
+
     $("btn-test-panel").addEventListener("click", () => {
       renderTestLeads();
       openModal("modal-test");
@@ -670,6 +993,8 @@
       const tier = $("test-force-tier").value;
       const color = $("test-force-color").value;
       closeModal("modal-test");
+      $("fortune-card").hidden = false;
+      $("prize-box").hidden = false;
       triggerShake(tier, color);
     });
 
@@ -678,14 +1003,14 @@
       state.sharedBonusGranted = false;
       saveState();
       updateTurnsUI();
-      showToast("Đã reset lên 3 lượt chơi để test!");
+      showToast("Đã reset lên 3 lượt chơi!");
     });
 
     $("btn-export-csv").addEventListener("click", exportLeadsCsv);
     $("btn-clear-leads").addEventListener("click", () => {
       saveLeads([]);
       renderTestLeads();
-      showToast("Đã xóa toàn bộ lead test.");
+      showToast("Đã xóa toàn bộ lead cục bộ.");
     });
 
     // Download fortune card PNG
@@ -701,22 +1026,21 @@
       copyText(state.currentVoucherCode, `Đã sao chép mã: ${state.currentVoucherCode}`);
     });
 
-    // Clear selected basket
-    $("btn-clear-basket").addEventListener("click", () => {
-      state.selectedBasketCode = null;
-      $("selected-basket-wrap").hidden = true;
-      renderRecommended();
-    });
-
     // Lead form
     $("lead-form").addEventListener("submit", handleLeadSubmit);
 
     // Zalo order CTA
     $("btn-zalo-order").addEventListener("click", () => {
       const name = $("input-name").value.trim() || "Mình";
-      const basket = state.selectedBasketCode ? `, quan tâm mẫu ${state.selectedBasketCode}` : "";
-      const msg = `Chào ${CFG.zaloDisplayName}, ${name} vừa gieo quẻ Tết 2027 trúng mã ${state.currentVoucherCode} (${state.currentPrize.headline})${basket}. Tư vấn giúp mình nhé!`;
-      copyText(msg, "Đã copy tin nhắn mẫu! Đang mở Zalo em My...");
+      const address = $("input-address").value.trim();
+      const totals = calculateCartTotals();
+      const cartText = totals.itemCount > 0
+        ? `\nGiỏ hàng (${totals.itemCount} set): ${totals.cartSummaryText}\nTạm tính: ${formatVnd(totals.subtotal)}\nƯu đãi: ${totals.discountLabel || "Không"}\nTổng dự kiến: ${formatVnd(totals.total)}`
+        : "";
+      const addrText = address ? `\nĐịa chỉ ship: ${address}` : "";
+      const prizeText = state.currentPrize ? state.currentPrize.headline : "";
+      const msg = `Chào ${CFG.zaloDisplayName}, ${name} vừa gieo quẻ Tết 2027 trúng mã ${state.currentVoucherCode} (${prizeText}).${cartText}${addrText}\nTư vấn giúp mình nhé!`;
+      copyText(msg, "Đã copy tin nhắn đơn hàng! Đang mở Zalo em My...");
       setTimeout(() => {
         window.open(CFG.zaloUrl, "_blank", "noopener,noreferrer");
       }, 450);
@@ -724,7 +1048,9 @@
 
     // Share bonus +1 turn
     $("btn-share-bonus").addEventListener("click", () => {
-      const caption = `Vừa gieo quẻ Đinh Mùi 2027 của Hoàng My trúng "${state.currentFortune.title}" & ${state.currentPrize.headline}! Ai rảnh lắc thử xem năm nay hợp màu gì nha ${CFG.hashtag}`;
+      const prizeHeadline = state.currentPrize ? state.currentPrize.headline : "quà Tết Hoàng My";
+      const fortuneTitle = state.currentFortune ? state.currentFortune.title : "quẻ đầu năm";
+      const caption = `Vừa gieo quẻ Đinh Mùi 2027 của Hoàng My trúng "${fortuneTitle}" & ${prizeHeadline}! Ai rảnh lắc thử xem năm nay hợp màu gì nha ${CFG.hashtag}`;
       copyText(caption, "Đã copy caption chia sẻ!");
       if (!state.sharedBonusGranted) {
         state.sharedBonusGranted = true;
@@ -804,7 +1130,8 @@
   // ====== INIT ======
   initPetals();
   initNeedChips();
-  renderHomeShowcase();
+  updateMusicButtonUI();
+  syncAllCartUI();
   updateTurnsUI();
   bindEvents();
 })();

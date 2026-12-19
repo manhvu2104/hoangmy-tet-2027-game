@@ -11,7 +11,9 @@ window.HOANGMY_CONFIG = {
   voucherValidityHours: 72,
   storageKeyLeads: "hoangmy_tet2027_leads",
   storageKeyState: "hoangmy_tet2027_state",
-  // Để trống khi test nội bộ. Khi chạy thật, dán URL Web App của Google Apps Script vào đây để tự đổ data về Google Sheet.
+  storageKeyCart: "hoangmy_tet2027_cart",
+  // Google Sheet lưu Lead & Đơn hàng: https://docs.google.com/spreadsheets/d/1YirZYS2tArQYr8HRDQT_rMBideRSwCH1FKvarhaWckk/edit
+  // Dán URL Web App từ Google Apps Script (file google-apps-script.gs) vào đây để tự động ghi dòng mới:
   webhookUrl: "",
   defaultTurns: 1,
   needOptions: [
@@ -69,59 +71,91 @@ window.HOANGMY_CONFIG = {
       meaning: "Trọn vẹn · Sang trọng"
     }
   },
-  // Tỷ lệ tổng = 100
+  // 5 phần quà chính thức khi lắc ống xăm (Tổng tỷ lệ = 100%)
   prizeTiers: [
     {
-      id: "dai-cat",
-      prefix: "DC",
+      id: "giam-50k",
+      prefix: "50K",
       rankName: "Quẻ Đại Cát",
-      badge: "GIẢI ĐẶC BIỆT · 0Đ",
-      probability: 2,
-      headline: "TẶNG 01 SET QUÀ TẾT 0Đ",
-      description: "Tặng miễn phí Set 5 món LX88 (450.000đ) hoặc Xách Mica HPNY LX92–94 (490.000đ)",
-      condition: "Áp dụng cho khách xác nhận thông tin trong 72 giờ",
-      minOrder: 0,
-      recommendedTier: "chu-luc",
+      badge: "GIẢM 50K",
+      type: "discount",
+      probability: 10,
+      discountAmount: 50000,
+      minOrder: 1500000,
+      headline: "GIẢM NGAY 50.000Đ",
+      description: "Giảm trực tiếp 50.000đ vào tổng đơn hàng từ 1.500.000đ (nhóm Hộp VIP, Vali gỗ, Giỏ cao cấp hoặc mua nhiều set).",
+      condition: "Áp dụng cho đơn hàng từ 1.500.000đ · Hiệu lực 72 giờ",
+      recommendedTier: "cao-cap",
       accentColor: "#F5C451"
     },
     {
-      id: "phu-quy",
-      prefix: "PQ",
+      id: "giam-30k",
+      prefix: "30K",
       rankName: "Quẻ Phú Quý",
-      badge: "VOUCHER VIP",
-      probability: 15,
-      headline: "GIẢM NGAY 150.000Đ",
-      description: "Voucher giảm 150.000đ cho đơn từ 1.290.000đ (nhóm Giỏ mica cao cấp, Hộp Chivas/Ballantine's, Vali VIP)",
-      condition: "Hiệu lực 72 giờ · Áp dụng 01 mã/đơn",
-      minOrder: 1290000,
+      badge: "GIẢM 30K",
+      type: "discount",
+      probability: 20,
+      discountAmount: 30000,
+      minOrder: 1000000,
+      headline: "GIẢM NGAY 30.000Đ",
+      description: "Giảm trực tiếp 30.000đ vào tổng đơn hàng từ 1.000.000đ (ghép nhiều set hoặc chọn dòng cao cấp đều được tính).",
+      condition: "Áp dụng cho đơn hàng từ 1.000.000đ · Hiệu lực 72 giờ",
       recommendedTier: "cao-cap",
       accentColor: "#E5B94E"
     },
     {
-      id: "an-khang",
-      prefix: "AK",
-      rankName: "Quẻ An Khang",
-      badge: "ƯU ĐÃI CHỦ LỰC",
-      probability: 35,
-      headline: "GIẢM NGAY 50.000Đ",
-      description: "Voucher giảm 50.000đ cho đơn từ 690.000đ (Set Thuyền, Vali gỗ, Giỏ Hạc, Trụ Hồ Lô, Set Quạt)",
-      condition: "Hiệu lực 72 giờ · Áp dụng 01 mã/đơn",
-      minOrder: 690000,
+      id: "freeship-hn",
+      prefix: "FS",
+      rankName: "Quẻ Hanh Thông",
+      badge: "FREESHIP HÀ NỘI",
+      type: "freeship",
+      probability: 20,
+      discountAmount: 0,
+      minOrder: 0,
+      headline: "FREESHIP TẠI HÀ NỘI",
+      description: "Miễn phí giao hàng tận nơi cho mọi đơn hàng giỏ quà Tết trong khu vực Hà Nội.",
+      condition: "Áp dụng tại Hà Nội · Hiệu lực 72 giờ",
       recommendedTier: "chu-luc",
+      accentColor: "#F2D17A"
+    },
+    {
+      id: "giam-10k",
+      prefix: "10K",
+      rankName: "Quẻ An Khang",
+      badge: "GIẢM 10K",
+      type: "discount",
+      probability: 30,
+      discountAmount: 10000,
+      minOrder: 0,
+      headline: "GIẢM NGAY 10.000Đ",
+      description: "Giảm trực tiếp 10.000đ cho tất cả các đơn hàng giỏ quà Tết Hoàng My (không yêu cầu giá trị tối thiểu).",
+      condition: "Áp dụng cho mọi đơn hàng · Hiệu lực 72 giờ",
+      recommendedTier: "pho-thong",
       accentColor: "#E5B94E"
     },
     {
-      id: "cat-tuong",
-      prefix: "CT",
+      id: "thiep-chuc-tet",
+      prefix: "TM",
       rankName: "Quẻ Cát Tường",
-      badge: "MIỄN PHÍ SHIP",
-      probability: 48,
-      headline: "FREESHIP TOÀN QUỐC",
-      description: "Miễn phí vận chuyển cho đơn từ 550.000đ (+ ưu đãi giá Sỉ/CTV khi lấy từ 5 set)",
-      condition: "Hiệu lực 72 giờ · Không cộng dồn phí ship",
-      minOrder: 550000,
-      recommendedTier: "pho-thong",
-      accentColor: "#F2D17A"
+      badge: "QUÀ TẶNG TẾT",
+      type: "gift",
+      probability: 20,
+      discountAmount: 0,
+      minOrder: 0,
+      headline: "THIỆP MỪNG NĂM MỚI",
+      description: "Tặng kèm 01 Thiệp Mừng Năm Mới Đinh Mùi 2027 thiết kế đẹp, in sẵn câu chúc hay gửi kèm giỏ quà.",
+      condition: "Tặng kèm mọi đơn hàng · Có thể đổi lời chúc trong ô Ghi chú",
+      recommendedTier: "chu-luc",
+      accentColor: "#F7DC88"
     }
+  ],
+  // Bộ câu chúc hay đi kèm phần quà "Thiệp mừng năm mới"
+  greetingMessages: [
+    "Chúc năm mới Đinh Mùi 2027: Vạn sự hanh thông, tài lộc đầy nhà, gia đạo bình an, tiếng cười rộn rã quanh năm!",
+    "Xuân sang phúc lộc gõ cửa: Chúc bạn và gia đình một năm dồi dào sức khỏe, công thành danh toại, trăm điều như ý!",
+    "Cung chúc Tân Xuân 2027: Tiền vào như nước, hạnh phúc đong đầy, đi đâu cũng gặp quý nhân, làm gì cũng thuận buồm xuôi gió!",
+    "Năm mới Đinh Mùi an khang thịnh vượng: Chúc mọi dự định đều đơm hoa kết trái, mỗi ngày đều rạng rỡ niềm vui!",
+    "Kính chúc một năm mới Sức khỏe dẻo dai – Tài lộc ngập tràn – Sum vầy ấm áp bên những người thương yêu!",
+    "Đón xuân 2027 bình an: Chúc nhà nhà sung túc, người người vui khỏe, chốt đơn thuận lợi, vạn điều tốt lành!"
   ]
 };
