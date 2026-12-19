@@ -1,11 +1,13 @@
-// Hiệu ứng âm thanh + Nhạc Xuân vui tai (100% Web Audio API, không cần file MP3 ngoài)
+// Hiệu ứng âm thanh (SFX) + Nhạc Nền Game Xuân vui tai (100% Web Audio API, không cần file MP3 ngoài)
 window.HOANGMY_SOUND = (function () {
   let ctx = null;
-  let muted = true; // Sẽ tự bật khi khách bấm nút loa hoặc bấm Lắc ống xăm lần đầu
+  let muted = true; // Giữ tương thích ngược cho minigame.html
   let userExplicitlyMuted = false;
   let musicTimer = null;
   let musicPlaying = false;
+  let sfxEnabled = true;
   let stepIndex = 0;
+  let listeners = [];
 
   // Nhịp ~128 BPM (mỗi bước 1 nốt móc đơn ~ 0.23s)
   const STEP_MS = 230;
@@ -38,6 +40,21 @@ window.HOANGMY_SOUND = (function () {
     174.61, 0, 220.00, 0,  146.83, 0, 196.00, 0,
     130.81, 0, 196.00, 0,  130.81, 0, 0, 0
   ];
+
+  function notifyMusicState() {
+    const snap = {
+      musicPlaying,
+      sfxEnabled,
+      muted
+    };
+    listeners.forEach((fn) => {
+      try { fn(snap); } catch (_) {}
+    });
+  }
+
+  function onMusicStateChange(fn) {
+    if (typeof fn === "function") listeners.push(fn);
+  }
 
   function getCtx() {
     const AudioCtx = window.AudioContext || window.webkitAudioContext;
@@ -145,15 +162,35 @@ window.HOANGMY_SOUND = (function () {
     userExplicitlyMuted = false;
     const audio = getCtx();
     if (!audio) return false;
-    if (musicPlaying) return true;
+    if (musicPlaying) {
+      notifyMusicState();
+      return true;
+    }
     musicPlaying = true;
     tickMusic();
     musicTimer = setInterval(tickMusic, STEP_MS);
+    notifyMusicState();
     return true;
+  }
+
+  // Tạm dừng nhạc nền game mà giữ nguyên vị trí nhịp (stepIndex)
+  function pauseMusic() {
+    const wasPlaying = musicPlaying;
+    musicPlaying = false;
+    if (musicTimer) {
+      clearInterval(musicTimer);
+      musicTimer = null;
+    }
+    if (wasPlaying) {
+      notifyMusicState();
+    } else {
+      notifyMusicState();
+    }
   }
 
   function stopMusic(manual) {
     musicPlaying = false;
+    stepIndex = 0;
     if (manual) {
       muted = true;
       userExplicitlyMuted = true;
@@ -162,6 +199,7 @@ window.HOANGMY_SOUND = (function () {
       clearInterval(musicTimer);
       musicTimer = null;
     }
+    notifyMusicState();
   }
 
   function autoStartIfAllowed() {
@@ -179,9 +217,14 @@ window.HOANGMY_SOUND = (function () {
     return startMusic();
   }
 
-  // ===== SFX =====
+  function setSfxEnabled(enabled) {
+    sfxEnabled = Boolean(enabled);
+    notifyMusicState();
+  }
+
+  // ===== SFX (độc lập với nhạc nền game) =====
   function playBambooClick(delaySec, pitchHz, gainLevel) {
-    if (muted) return;
+    if (!sfxEnabled) return;
     const audio = getCtx();
     if (!audio) return;
     const now = audio.currentTime + delaySec;
@@ -211,7 +254,7 @@ window.HOANGMY_SOUND = (function () {
   }
 
   function playShake() {
-    if (muted) return;
+    if (!sfxEnabled) return;
     const pattern = [
       [0.0, 420, 0.14],
       [0.09, 510, 0.1],
@@ -230,7 +273,7 @@ window.HOANGMY_SOUND = (function () {
   }
 
   function playReveal(isJackpot) {
-    if (muted) return;
+    if (!sfxEnabled) return;
     const audio = getCtx();
     if (!audio) return;
     const notes = isJackpot
@@ -256,7 +299,7 @@ window.HOANGMY_SOUND = (function () {
   }
 
   function playSuccess() {
-    if (muted) return;
+    if (!sfxEnabled) return;
     const audio = getCtx();
     if (!audio) return;
     [587.33, 880, 1174.66].forEach((freq, i) => {
@@ -277,13 +320,17 @@ window.HOANGMY_SOUND = (function () {
 
   return {
     startMusic,
+    pauseMusic,
     stopMusic,
     autoStartIfAllowed,
     toggleAudio,
+    setSfxEnabled,
+    onMusicStateChange,
     playShake,
     playReveal,
     playSuccess,
     isMusicPlaying: () => musicPlaying,
+    isSfxEnabled: () => sfxEnabled,
     isMuted: () => muted
   };
 })();

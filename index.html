@@ -2,13 +2,16 @@
 <html lang="vi">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Gieo Quẻ Đinh Mùi 2027 · Giỏ Quà Tết Hoàng My</title>
-  <meta name="description" content="Lắc ống xăm gieo quẻ đầu năm Đinh Mùi 2027 – 100% nhận lộc từ Giỏ Quà Tết Hoàng My, gợi ý giỏ quà hợp màu may mắn." />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Giỏ Quà Tết Hoàng My · Xuân Đinh Mùi 2027 · Gieo Quẻ Nhận Lộc</title>
+  <meta name="description" content="112 mẫu Giỏ Quà Tết Hoàng My 2027 ảnh chụp thực tế từ 450K – 2.290K. Chơi minigame Gieo Quẻ Đinh Mùi 2027 ngay trên trang — 100% có quà (-50K, -30K, -10K, Freeship Hà Nội, Thiệp Tết)." />
+  <meta property="og:title" content="Giỏ Quà Tết Hoàng My · Xuân Đinh Mùi 2027" />
+  <meta property="og:description" content="112 mẫu Giỏ Quà Tết 2027 ảnh thật & Minigame Gieo Quẻ nhận lộc 100% có quà. Zalo em My: 0988845493." />
+  <meta property="og:image" content="assets/products/LX78.jpg?v=hd2048" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,500;1,600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/styles.css?v=6" />
+  <link rel="stylesheet" href="css/landing.css?v=2" />
 </head>
 <body>
   <!-- Cánh hoa mai / hoa đào rơi nhẹ -->
@@ -16,353 +19,1060 @@
   <!-- Canvas pháo hoa giấy & sao vàng -->
   <canvas id="fx-canvas" aria-hidden="true"></canvas>
 
-  <div class="app-shell">
-    <!-- Lồng đèn đỏ đung đưa trang trí góc trên -->
-    <div class="lantern lantern-left" aria-hidden="true">
-      <div class="lantern-string"></div>
-      <div class="lantern-body"><span>TẾT</span></div>
-      <div class="lantern-tassel"></div>
-    </div>
-    <div class="lantern lantern-right" aria-hidden="true">
-      <div class="lantern-string"></div>
-      <div class="lantern-body"><span>LỘC</span></div>
-      <div class="lantern-tassel"></div>
-    </div>
+  <!-- ============ STICKY HEADER ============ -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="#hero" class="brand-logo" aria-label="Trang chủ Giỏ Quà Tết Hoàng My 2027">
+        <span class="brand-seal">HM</span>
+        <span class="brand-text">
+          <strong>HOÀNG MY</strong>
+          <small>GIỎ QUÀ TẾT · 2027</small>
+        </span>
+      </a>
 
-    <!-- Thanh trên cùng -->
-    <header class="top-bar">
-      <div class="brand-chip">
-        <span class="brand-dot"></span>
-        <span>HOÀNG MY · 2027</span>
-      </div>
-      <div class="top-actions">
-        <button id="btn-toggle-player" class="icon-btn music-btn" type="button" title="Mở/ẩn trình phát nhạc Tết">🎵 Nhạc Tết</button>
-        <button id="btn-open-cart" class="icon-btn cart-top-btn" type="button" title="Mở giỏ hàng" aria-label="Mở giỏ hàng">
-          🛒 <span id="header-cart-count" class="cart-badge">0</span>
+      <nav class="main-nav" id="main-nav" aria-label="Điều hướng chính">
+        <a href="#minigame" class="nav-link">Gieo Quẻ</a>
+        <a href="#showroom" class="nav-link">112 Mẫu Quà</a>
+        <a href="#colors-story" class="nav-link">Màu Hợp Vía</a>
+        <a href="#wholesale" class="nav-link">Quà Sỉ / DN</a>
+        <a href="#why-us" class="nav-link">Cam Kết</a>
+        <a href="#faq" class="nav-link">Hỏi Đáp</a>
+      </nav>
+
+      <div class="header-actions">
+        <button id="btn-header-music" class="hdr-btn hdr-music-btn" type="button" title="Bật / tạm dừng nhạc Tết" aria-label="Bật hoặc tạm dừng nhạc Tết">
+          <span class="mini-eq" id="header-eq" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span id="header-music-label" class="hide-xs">Nhạc Tết</span>
         </button>
-        <!-- Ẩn mặc định với khách thật. Chỉ hiện khi thêm ?test=1 vào URL -->
-        <button id="btn-test-panel" class="icon-btn test-btn" type="button" title="Mở bảng Test nội bộ" hidden>⚙ Test</button>
-      </div>
-    </header>
 
-    <!-- Trình phát Nhạc Tết (có ca sĩ hát · Play/Pause/Stop/Next/Prev/Đổi bài) -->
-    <section class="music-bar" id="music-bar" aria-label="Trình phát nhạc Tết">
-      <div class="music-bar-main">
+        <button id="btn-open-cart" class="hdr-btn hdr-cart-btn" type="button" title="Mở giỏ hàng" aria-label="Mở giỏ hàng">
+          <span>🛒</span>
+          <span id="header-cart-count" class="cart-badge">0</span>
+          <span id="header-voucher-dot" class="voucher-dot" hidden title="Đã có mã ưu đãi"></span>
+        </button>
+
+        <a href="#minigame" class="hdr-cta hide-sm">🧧 Gieo Quẻ -50K</a>
+
+        <button id="btn-test-panel" class="hdr-btn hdr-test-btn" type="button" title="Mở bảng Test nội bộ" hidden>⚙ Test</button>
+
+        <button id="btn-mobile-menu" class="hdr-btn mobile-menu-btn" type="button" aria-label="Mở menu điều hướng" aria-expanded="false">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ============ SECTION 1: HERO BANNER ============ -->
+    <section id="hero" class="hero-section">
+      <!-- Lồng đèn đỏ đung đưa hai bên -->
+      <div class="lantern lantern-left" aria-hidden="true">
+        <div class="lantern-string"></div>
+        <div class="lantern-body"><span>TẾT</span></div>
+        <div class="lantern-tassel"></div>
+      </div>
+      <div class="lantern lantern-right" aria-hidden="true">
+        <div class="lantern-string"></div>
+        <div class="lantern-body"><span>LỘC</span></div>
+        <div class="lantern-tassel"></div>
+      </div>
+
+      <div class="hero-bg-aura" aria-hidden="true"></div>
+      <div class="container hero-grid">
+        <div class="hero-content reveal">
+          <div class="year-badge">
+            <span class="badge-spark">✦</span>
+            <span>XUÂN ĐINH MÙI 2027 · GIỎ QUÀ TẾT HOÀNG MY</span>
+          </div>
+
+          <h1 class="hero-title">
+            Trao Giỏ Quà Sang<br />
+            <span>Đón Lộc Xuân 2027</span>
+          </h1>
+
+          <p class="hero-subtitle">
+            Trọn bộ <strong>112 mẫu hộp quà, vali VIP, giỏ quà ảnh chụp thật</strong> từ <strong>450.000đ – 2.290.000đ</strong>. Chơi <strong>Gieo Quẻ Đinh Mùi</strong> ngay bên dưới — <strong>100% có quà</strong> (-50K, -30K, -10K, Freeship Hà Nội, Thiệp Tết).
+          </p>
+
+          <!-- Đếm ngược Mùng 1 Tết Đinh Mùi 2027 (06/02/2027) -->
+          <div class="countdown-box" aria-label="Đếm ngược đến Mùng 1 Tết Đinh Mùi 2027">
+            <div class="countdown-label">⏳ Đếm ngược đến Giao Thừa Đinh Mùi (06/02/2027)</div>
+            <div class="countdown-grid">
+              <div class="cd-item"><strong id="countdown-days">--</strong><span>Ngày</span></div>
+              <div class="cd-sep">:</div>
+              <div class="cd-item"><strong id="countdown-hours">--</strong><span>Giờ</span></div>
+              <div class="cd-sep">:</div>
+              <div class="cd-item"><strong id="countdown-mins">--</strong><span>Phút</span></div>
+              <div class="cd-sep">:</div>
+              <div class="cd-item"><strong id="countdown-secs">--</strong><span>Giây</span></div>
+            </div>
+          </div>
+
+          <div class="hero-cta-row">
+            <a href="#minigame" class="btn-primary shimmer-btn">
+              <span>🧧 Lắc Ống Xăm Nhận Lộc Ngay</span>
+            </a>
+            <a href="#showroom" class="btn-ghost-gold">
+              <span>🎁 Xem 112 Mẫu Giỏ Quà</span>
+            </a>
+          </div>
+
+          <button id="btn-hero-play-music" class="hero-music-invite" type="button">
+            <span class="invite-icon">🎵</span>
+            <span id="hero-music-invite-text">Mở nhạc Tết <strong>Trúc Nhân — "Vạn Sự Như Ý"</strong> cho rộn ràng không khí xuân</span>
+          </button>
+        </div>
+
+        <!-- Visual Showcase Collage -->
+        <div class="hero-visual reveal">
+          <div class="hero-halo" aria-hidden="true"></div>
+          <div class="hero-collage">
+            <article class="spot-card spot-main" data-open-code="LX78" role="button" tabindex="0">
+              <img src="assets/products/LX78.jpg?v=hd2048" alt="Vali mica VIP Sắc son ánh kim LX78" />
+              <div class="spot-badge-top">👑 VIP Signature · LX78</div>
+              <div class="spot-caption">
+                <span>Vali mica VIP · 10 món</span>
+                <strong>2.290.000đ</strong>
+              </div>
+            </article>
+
+            <article class="spot-card spot-sub-1" data-open-code="LX104" role="button" tabindex="0">
+              <img src="assets/products/LX104.jpg?v=hd2048" alt="Hộp Tết Việt 10 món LX104" />
+              <div class="spot-badge-top">LX104</div>
+              <div class="spot-caption">
+                <span>Hộp Tết Việt</span>
+                <strong>1.690.000đ</strong>
+              </div>
+            </article>
+
+            <article class="spot-card spot-sub-2" data-open-code="LX01" role="button" tabindex="0">
+              <img src="assets/products/LX01.jpg?v=hd2048" alt="Set Ngọc Thực đỏ LX01" />
+              <div class="spot-badge-top">LX01</div>
+              <div class="spot-caption">
+                <span>Set Ngọc Thực</span>
+                <strong>690.000đ</strong>
+              </div>
+            </article>
+
+            <div class="floating-seal">
+              <span>100%</span>
+              <small>CÓ QUÀ</small>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Trust Bar -->
+      <div class="hero-trust-bar">
+        <div class="container trust-grid">
+          <div class="trust-item"><strong>112</strong><span>Mẫu ảnh chụp thật LX01–LX112</span></div>
+          <div class="trust-item"><strong>450K – 2,29tr</strong><span>Đa dạng phân khúc giá</span></div>
+          <div class="trust-item"><strong>100%</strong><span>Gieo quẻ trúng quà ngay</span></div>
+          <div class="trust-item"><strong>Từ 5 Set</strong><span>Giá sỉ · Zalo 0988845493</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SECTION 2: CHỌN QUÀ THEO NHU CẦU ============ -->
+    <section id="needs" class="section-cream section-pad">
+      <div class="container">
+        <div class="section-heading center reveal">
+          <span class="eyebrow">CHỌN NHANH TRONG 10 GIÂY</span>
+          <h2>Bạn Đang Tìm Quà Tết Biếu Ai?</h2>
+          <p>Chúng tôi phân nhóm sẵn 112 mẫu thực tế theo đúng ngân sách &amp; đối tượng tặng để bạn chọn nhanh, không bị rối.</p>
+        </div>
+
+        <div class="needs-grid">
+          <article class="need-card reveal" data-need-action="family">
+            <div class="need-photo">
+              <img src="assets/products/LX03.jpg?v=hd2048" alt="Quà Tết biếu gia đình LX03" loading="lazy" />
+              <span class="need-tag">450K – 690K · 28 mẫu</span>
+            </div>
+            <div class="need-body">
+              <h3>Biếu Gia Đình &amp; Người Thân</h3>
+              <p>Ấm cúng, đầy đặn, phối màu Tết rực rỡ — Set Ngọc Thực, Hộp HPNY, Xách quà mica kèm túi sang trọng.</p>
+              <button type="button" class="need-btn">Xem mẫu phổ thông →</button>
+            </div>
+          </article>
+
+          <article class="need-card reveal" data-need-action="vip">
+            <div class="need-photo">
+              <img src="assets/products/LX78.jpg?v=hd2048" alt="Quà Tết biếu sếp đối tác VIP LX78" loading="lazy" />
+              <span class="need-tag gold">Từ 1 Triệu · 20 mẫu</span>
+            </div>
+            <div class="need-body">
+              <h3>Biếu Sếp &amp; Đối Tác VIP</h3>
+              <p>Thiết kế Vali mica VIP, Vali gỗ, Hộp Tết Việt 8–10 món đẳng cấp — ghi điểm tinh tế ngay từ ánh nhìn đầu tiên.</p>
+              <button type="button" class="need-btn">Xem mẫu cao cấp →</button>
+            </div>
+          </article>
+
+          <article class="need-card reveal" data-need-action="wholesale">
+            <div class="need-photo">
+              <img src="assets/products/LX104.jpg?v=hd2048" alt="Quà Tết doanh nghiệp và sỉ LX104" loading="lazy" />
+              <span class="need-tag dark">Từ 5 Set · Sỉ / CTV</span>
+            </div>
+            <div class="need-body">
+              <h3>Doanh Nghiệp &amp; Mua Sỉ / CTV</h3>
+              <p>Ghép thoải mái nhiều mã từ 5 set, hỗ trợ in thiệp &amp; logo doanh nghiệp. Chiết khấu cụ thể liên hệ SĐT/Zalo em My.</p>
+              <button type="button" class="need-btn">Nhận tư vấn giá sỉ →</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SECTION 3: MINIGAME TÍCH HỢP TRỰC TIẾP ============ -->
+    <section id="minigame" class="section-crimson section-pad">
+      <div class="container">
+        <div class="section-heading center light reveal">
+          <span class="eyebrow gold">TRẠM TƯƠNG TÁC · CHƠI NGAY KHÔNG CẦN CHUYỂN TRANG</span>
+          <h2>Minigame Gieo Quẻ Đinh Mùi 2027</h2>
+          <p>Lắc ống xăm 5 giây — <strong>100% nhận quà thật</strong> (tự động trừ ngay trong Giỏ hàng) &amp; gợi ý giỏ quà hợp vía năm 2027!</p>
+        </div>
+
+        <!-- Thanh âm thanh riêng của Minigame (tự động pause nhạc Landing Page) -->
+        <div class="game-audio-bar reveal" role="region" aria-label="Điều khiển âm thanh riêng của minigame">
+          <div class="game-audio-controls">
+            <button id="btn-game-bgm" class="ga-btn" type="button">
+              <span id="game-bgm-icon">🏮</span>
+              <span id="game-bgm-label">Bật Nhạc Nền Game (Ngũ Cung Xuân)</span>
+            </button>
+            <button id="btn-game-sfx" class="ga-btn ga-sfx active" type="button">
+              <span id="game-sfx-icon">🔔</span>
+              <span id="game-sfx-label">Tiếng Lắc Xăm (SFX): Bật</span>
+            </button>
+          </div>
+          <div id="game-audio-status" class="game-audio-status">
+            ✦ Khi phát nhạc nền game, nhạc Tết trên Landing Page sẽ tự động tạm dừng (và ngược lại)
+          </div>
+        </div>
+
+        <!-- Khung Đền Lộc Minigame 2 Cột -->
+        <div class="game-temple-shell reveal">
+          <div class="game-corner tl" aria-hidden="true"></div>
+          <div class="game-corner tr" aria-hidden="true"></div>
+          <div class="game-corner bl" aria-hidden="true"></div>
+          <div class="game-corner br" aria-hidden="true"></div>
+
+          <div class="game-grid">
+            <!-- CỘT TRÁI: ỐNG XĂM HOẶC THẺ QUẺ KẾT QUẢ -->
+            <div class="game-stage-col">
+              <!-- Trạng thái 1: Sân khấu ống xăm -->
+              <div id="game-play-panel" class="game-play-panel">
+                <div class="tube-stage" id="tube-stage" role="button" tabindex="0" aria-label="Chạm để lắc ống xăm gieo quẻ">
+                  <div class="tube-glow"></div>
+
+                  <div class="rising-stick" id="rising-stick" aria-hidden="true">
+                    <div class="stick-tip">ĐINH MÙI</div>
+                    <div class="stick-body">LỘC</div>
+                  </div>
+
+                  <svg class="fortune-tube-svg" id="fortune-tube-svg" viewBox="0 0 260 320" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                      <linearGradient id="tubeRed" x1="56" y1="110" x2="204" y2="110" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stop-color="#5C0A0D" />
+                        <stop offset="28%" stop-color="#B82025" />
+                        <stop offset="56%" stop-color="#D42F34" />
+                        <stop offset="84%" stop-color="#8A1418" />
+                        <stop offset="100%" stop-color="#4A070A" />
+                      </linearGradient>
+                      <linearGradient id="goldBand" x1="50" y1="0" x2="210" y2="0" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stop-color="#9B6E14" />
+                        <stop offset="30%" stop-color="#F7DC88" />
+                        <stop offset="55%" stop-color="#FFF0BA" />
+                        <stop offset="82%" stop-color="#C89624" />
+                        <stop offset="100%" stop-color="#7B540B" />
+                      </linearGradient>
+                      <linearGradient id="stickGrad" x1="0" y1="0" x2="18" y2="0" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stop-color="#C89B54" />
+                        <stop offset="50%" stop-color="#F2D7A0" />
+                        <stop offset="100%" stop-color="#A87A35" />
+                      </linearGradient>
+                      <radialGradient id="tubeMouth" cx="50%" cy="50%" r="50%">
+                        <stop offset="0%" stop-color="#220506" />
+                        <stop offset="70%" stop-color="#3C090B" />
+                        <stop offset="100%" stop-color="#5C0D10" />
+                      </radialGradient>
+                    </defs>
+
+                    <ellipse cx="130" cy="296" rx="76" ry="12" fill="rgba(34, 4, 5, 0.48)" />
+                    <g class="sticks-bundle">
+                      <g class="stick-a" transform="rotate(-17 130 140)">
+                        <rect x="118" y="34" width="14" height="115" rx="4" fill="url(#stickGrad)" />
+                        <rect x="118" y="34" width="14" height="24" rx="4" fill="#B82025" />
+                      </g>
+                      <g class="stick-b" transform="rotate(-9 130 140)">
+                        <rect x="120" y="22" width="15" height="125" rx="4" fill="url(#stickGrad)" />
+                        <rect x="120" y="22" width="15" height="26" rx="4" fill="#C92A2A" />
+                      </g>
+                      <g class="stick-c" transform="rotate(14 130 140)">
+                        <rect x="126" y="30" width="14" height="120" rx="4" fill="url(#stickGrad)" />
+                        <rect x="126" y="30" width="14" height="24" rx="4" fill="#A61B20" />
+                      </g>
+                      <g class="stick-d" transform="rotate(6 130 140)">
+                        <rect x="124" y="18" width="16" height="130" rx="4" fill="url(#stickGrad)" />
+                        <rect x="124" y="18" width="16" height="28" rx="4" fill="#D42F34" />
+                      </g>
+                      <g class="stick-e" transform="rotate(-2 130 140)">
+                        <rect x="122" y="12" width="16" height="135" rx="4" fill="url(#stickGrad)" />
+                        <rect x="122" y="12" width="16" height="28" rx="4" fill="#B82025" />
+                        <circle cx="130" cy="26" r="3" fill="#F7DC88" />
+                      </g>
+                    </g>
+
+                    <ellipse cx="130" cy="126" rx="68" ry="18" fill="url(#goldBand)" />
+                    <ellipse cx="130" cy="126" rx="58" ry="12" fill="url(#tubeMouth)" />
+                    <path d="M62 126 C62 136 198 136 198 126 L192 276 C192 292 68 292 68 276 Z" fill="url(#tubeRed)" />
+                    <path d="M62 138 C62 148 198 148 198 138 L198 148 C198 158 62 158 62 148 Z" fill="url(#goldBand)" />
+                    <path d="M67 262 C67 272 193 272 193 262 L193 272 C193 282 67 282 67 272 Z" fill="url(#goldBand)" />
+                    <circle cx="130" cy="206" r="42" fill="#6E0F12" stroke="url(#goldBand)" stroke-width="3.5" />
+                    <circle cx="130" cy="206" r="35" fill="none" stroke="rgba(247,220,136,0.55)" stroke-width="1.2" stroke-dasharray="4 3" />
+                    <text x="130" y="201" text-anchor="middle" fill="#F7DC88" font-family="Playfair Display, Georgia, serif" font-size="22" font-weight="700">LỘC</text>
+                    <text x="130" y="222" text-anchor="middle" fill="#FDEFC7" font-family="Be Vietnam Pro, sans-serif" font-size="11" font-weight="700" letter-spacing="1.5">2027</text>
+                    <path d="M84 156 L88 258" stroke="rgba(255,255,255,0.18)" stroke-width="6" stroke-linecap="round" />
+                  </svg>
+
+                  <div class="tap-hint" id="tap-hint">Chạm vào ống xăm hoặc bấm nút bên dưới</div>
+                </div>
+
+                <div class="turns-row">
+                  <div class="turns-pill">
+                    <span>Lượt gieo:</span>
+                    <strong id="turns-count">2</strong>
+                  </div>
+                  <div class="regen-pill" id="regen-timer">⏳ Tự hồi sau 4 giờ</div>
+                </div>
+
+                <button id="btn-shake" class="btn-primary shimmer-btn btn-full" type="button">
+                  <span>LẮC ỐNG XĂM · GIEO QUẺ NGAY</span>
+                </button>
+
+                <button id="btn-open-missions" class="btn-missions btn-full" type="button">
+                  <span>🎯 Làm nhiệm vụ nhận thêm lượt</span>
+                  <strong id="missions-badge">+5 lượt</strong>
+                </button>
+              </div>
+
+              <!-- Trạng thái 2: Thẻ quẻ kết quả -->
+              <div id="game-result-panel" class="game-result-panel" hidden>
+                <div class="fortune-card" id="fortune-card">
+                  <div class="fortune-meta">
+                    <span class="fortune-num" id="res-fortune-num">THẺ SỐ 01</span>
+                    <span class="fortune-rank" id="res-fortune-rank">QUẺ ĐẠI CÁT</span>
+                  </div>
+                  <h3 class="fortune-title" id="res-fortune-title">Hồng Vận Khai Xuân</h3>
+                  <div class="vibe-chip" id="res-vibe-chip">✦ Hỷ sự ngập nhà ✦</div>
+                  <div class="fortune-poem" id="res-fortune-poem"></div>
+                  <p class="fortune-advice" id="res-fortune-advice"></p>
+
+                  <div class="lucky-color-bar" id="res-lucky-color-bar">
+                    <span class="lucky-swatch" id="res-lucky-swatch"></span>
+                    <div>
+                      <small>Màu giỏ quà hợp vía năm 2027</small>
+                      <strong id="res-lucky-label">Đỏ Chu Sa</strong>
+                    </div>
+                  </div>
+
+                  <button id="btn-download-card" class="btn-download" type="button">
+                    ⬇ Tải ảnh thẻ quẻ PNG (Khoe Story / Facebook)
+                  </button>
+                </div>
+
+                <div class="prize-box" id="prize-box">
+                  <div class="prize-badge" id="res-prize-badge">GIẢM 10K</div>
+                  <div class="prize-headline" id="res-prize-headline">GIẢM NGAY 10.000Đ</div>
+                  <p class="prize-desc" id="res-prize-desc"></p>
+                  <div class="gift-greeting-box" id="res-greeting-box" hidden>
+                    <span>💌 Câu chúc in trên thiệp của bạn</span>
+                    <p id="res-greeting-text"></p>
+                  </div>
+                  <div class="voucher-row">
+                    <span>Mã lộc (tự áp vào Giỏ hàng)</span>
+                    <div class="voucher-code-wrap">
+                      <code id="res-voucher-code">HM27-10K-0000</code>
+                      <button id="btn-copy-voucher" class="copy-mini-btn" type="button">Sao chép</button>
+                    </div>
+                  </div>
+                  <div class="prize-condition" id="res-prize-condition">⏳ Hiệu lực 72 giờ · Áp dụng 01 mã/đơn</div>
+                </div>
+
+                <div class="game-res-actions">
+                  <button id="btn-shake-again" class="btn-primary btn-sm" type="button">🔄 Gieo Lượt Khác</button>
+                  <button id="btn-open-missions-res" class="btn-ghost-gold btn-sm" type="button">
+                    🎯 Nhiệm vụ <span id="missions-badge-res">+ lượt</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- CỘT PHẢI: CƠ CẤU GIẢI (TRƯỚC KHI GIEO) HOẶC GIỎ QUÀ HỢP VÍA (SAU KHI GIEO) -->
+            <div class="game-side-col">
+              <div id="game-prizes-panel" class="game-prizes-panel">
+                <div class="panel-head">
+                  <span class="mini-eyebrow">100% LẮC LÀ TRÚNG</span>
+                  <h3>5 Phần Lộc Chính Thức Xuân 2027</h3>
+                </div>
+
+                <div class="prize-grid-5">
+                  <div class="prize-tile jackpot">
+                    <strong>-50.000đ</strong>
+                    <span>Đơn từ 1.500.000đ</span>
+                    <small>Quẻ Đại Cát</small>
+                  </div>
+                  <div class="prize-tile">
+                    <strong>-30.000đ</strong>
+                    <span>Đơn từ 1.000.000đ</span>
+                    <small>Quẻ Phú Quý</small>
+                  </div>
+                  <div class="prize-tile">
+                    <strong>Freeship HN</strong>
+                    <span>Mọi đơn tại Hà Nội</span>
+                    <small>Quẻ Hanh Thông</small>
+                  </div>
+                  <div class="prize-tile">
+                    <strong>-10.000đ</strong>
+                    <span>Mọi đơn hàng</span>
+                    <small>Quẻ An Khang</small>
+                  </div>
+                  <div class="prize-tile wide">
+                    <strong>💌 Thiệp Mừng Năm Mới Đinh Mùi</strong>
+                    <span>Tặng kèm mọi đơn · Tùy chọn câu chúc riêng in trên thiệp</span>
+                    <small>Quẻ Cát Tường</small>
+                  </div>
+                </div>
+
+                <div class="game-howto">
+                  <h4>Cách nhận lộc cực nhanh:</h4>
+                  <ol>
+                    <li>Bấm <strong>Lắc ống xăm</strong> (có sẵn 2 lượt miễn phí, tự hồi +1 lượt mỗi 4 giờ).</li>
+                    <li>Nhận <strong>Thẻ Quẻ hợp vía</strong> + <strong>Mã ưu đãi</strong> (tự động đồng bộ vào Giỏ hàng).</li>
+                    <li>Chọn giỏ quà ở Showroom bên dưới &amp; chốt đơn qua Form hoặc Zalo em My.</li>
+                  </ol>
+                </div>
+
+                <div class="game-side-footer">
+                  <a href="minigame.html" class="standalone-link">Mở bản minigame toàn màn hình riêng →</a>
+                </div>
+              </div>
+
+              <!-- Sau khi gieo quẻ -->
+              <div id="game-recs-panel" class="game-recs-panel" hidden>
+                <div class="panel-head">
+                  <span class="mini-eyebrow">GỢI Ý CÁ NHÂN HÓA</span>
+                  <h3>Giỏ Quà Hợp Vía Cho Bạn</h3>
+                  <p id="res-recommend-sub">Ưu tiên mẫu hợp màu quẻ từ 112 mẫu thực tế</p>
+                </div>
+                <div class="game-recs-list" id="recommended-products"></div>
+                <div class="game-recs-footer">
+                  <button id="btn-filter-lucky-showroom" class="btn-primary shimmer-btn btn-full" type="button">
+                    <span>✦ Lọc Tất Cả Mẫu Hợp Quẻ Ở Showroom ↓</span>
+                  </button>
+                  <a href="#checkout" class="btn-ghost-gold btn-full btn-center">🛒 Xem Giỏ Hàng &amp; Chốt Đơn Ngay</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Banner thông báo sau khi đã nhận mã lộc -->
+        <div id="lucky-banner" class="lucky-banner" hidden>
+          <span id="lucky-banner-text">🎉 Bạn đang giữ mã lộc <strong>HM27-...</strong></span>
+          <div class="lucky-banner-actions">
+            <button id="btn-banner-filter" type="button" class="lb-btn">Xem mẫu hợp quẻ ↓</button>
+            <a href="#checkout" class="lb-btn gold">Dùng mã ngay →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SECTION 4: 8 DÒNG KIỂU DÁNG & TOP MẪU NỔI BẬT ============ -->
+    <section id="collections" class="section-warm section-pad">
+      <div class="container">
+        <div class="section-heading center reveal">
+          <span class="eyebrow">BỘ SƯU TẬP HOÀNG MY 2027</span>
+          <h2>8 Dòng Kiểu Dáng Sang Trọng</h2>
+          <p>Bấm vào từng kiểu dáng để lọc nhanh trong Showroom 112 mẫu thực tế bên dưới.</p>
+        </div>
+
+        <div class="category-grid reveal" id="category-grid"></div>
+
+        <div class="spotlight-head reveal">
+          <div>
+            <span class="eyebrow">ĐƯỢC CHỌN NHIỀU NHẤT</span>
+            <h3>Top Mẫu Nổi Bật &amp; Đáng Tiền 2027</h3>
+          </div>
+          <a href="#showroom" class="link-arrow">Xem cả 112 mẫu →</a>
+        </div>
+
+        <div class="spotlight-grid reveal" id="spotlight-grid"></div>
+      </div>
+    </section>
+
+    <!-- ============ SECTION 5: SHOWROOM TRỌN BỘ 112 MẪU GIỎ QUÀ ============ -->
+    <section id="showroom" class="section-cream section-pad">
+      <div class="container">
+        <div class="section-heading center reveal">
+          <span class="eyebrow">CỬA HÀNG TRỰC TUYẾN · ẢNH CHỤP THỰC TẾ</span>
+          <h2>Showroom 112 Mẫu Giỏ Quà Tết 2027</h2>
+          <p>Tất cả mã <strong>LX01 – LX112</strong> kèm ảnh thật, thành phần chi tiết và giá niêm yết. <em>(Giá chưa gồm phí ship &amp; VAT)</em></p>
+        </div>
+
+        <!-- Bộ lọc đa chiều -->
+        <div class="filter-panel reveal">
+          <div class="filter-top-row">
+            <div class="search-box">
+              <span class="search-icon">🔍</span>
+              <input id="showroom-search" type="search" placeholder="Tìm mã LX01, Vali VIP, Choya, Chivas, đông trùng, socola..." />
+            </div>
+
+            <div class="select-group">
+              <select id="showroom-category-select" aria-label="Lọc theo kiểu dáng">
+                <option value="all">Tất cả kiểu dáng (8)</option>
+              </select>
+              <select id="showroom-sort-select" aria-label="Sắp xếp sản phẩm">
+                <option value="default">Sắp xếp: Mã LX01 → LX112</option>
+                <option value="price-asc">Giá: Thấp → Cao</option>
+                <option value="price-desc">Giá: Cao → Thấp</option>
+                <option value="items-desc">Nhiều món nhất</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="filter-chip-groups">
+            <div class="chip-group">
+              <span class="chip-label">Mức giá:</span>
+              <div class="chip-row" id="showroom-price-filters">
+                <button class="filter-chip active" data-tier="all" type="button">Tất cả (112)</button>
+                <button class="filter-chip" data-tier="pho-thong" type="button">≤ 690K (28)</button>
+                <button class="filter-chip" data-tier="chu-luc" type="button">700K – 990K (64)</button>
+                <button class="filter-chip" data-tier="cao-cap" type="button">≥ 1 Triệu (20)</button>
+              </div>
+            </div>
+
+            <div class="chip-group">
+              <span class="chip-label">Tông màu:</span>
+              <div class="chip-row" id="showroom-color-filters">
+                <button class="filter-chip active" data-color="all" type="button">Tất cả màu</button>
+                <button class="filter-chip lucky-chip" id="btn-chip-lucky" data-color="lucky" type="button" hidden>✦ Hợp quẻ</button>
+                <button class="filter-chip" data-color="do" type="button">Đỏ</button>
+                <button class="filter-chip" data-color="vang" type="button">Vàng</button>
+                <button class="filter-chip" data-color="xanh-duong" type="button">Xanh dương</button>
+                <button class="filter-chip" data-color="xanh-la" type="button">Xanh lá</button>
+                <button class="filter-chip" data-color="da-sac" type="button">Phối màu</button>
+                <button class="filter-chip" data-color="trang" type="button">Trắng</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="filter-status-row">
+            <span id="showroom-count">Đang hiển thị 16 / 112 mẫu thực tế</span>
+            <button id="btn-reset-filters" class="btn-reset-link" type="button">↺ Đặt lại bộ lọc</button>
+          </div>
+        </div>
+
+        <!-- Lưới sản phẩm -->
+        <div class="showroom-grid" id="showroom-grid"></div>
+
+        <!-- Phân trang -->
+        <div class="showroom-pager" id="showroom-pager">
+          <button id="btn-showroom-more" class="btn-primary btn-sm" type="button">Xem thêm 16 mẫu ↓</button>
+          <button id="btn-showroom-all" class="btn-outline-dark btn-sm" type="button">Hiển thị tất cả</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SECTION 6: Ý NGHĨA 4 SẮC XUÂN HỢP VÍA ============ -->
+    <section id="colors-story" class="section-warm section-pad">
+      <div class="container">
+        <div class="section-heading center reveal">
+          <span class="eyebrow">CHỌN MÀU GỬI TRỌN TÂM Ý</span>
+          <h2>Ý Nghĩa 4 Sắc Xuân Đinh Mùi 2027</h2>
+          <p>Mỗi sắc màu giỏ quà mang một lời chúc riêng — chọn đúng tông màu hợp vía giúp món quà thêm phần ý nghĩa.</p>
+        </div>
+
+        <div class="color-story-grid" id="color-story-grid"></div>
+      </div>
+    </section>
+
+    <!-- ============ SECTION 7: QUÀ DOANH NGHIỆP & SỈ / CTV ============ -->
+    <section id="wholesale" class="section-crimson section-pad">
+      <div class="container">
+        <div class="wholesale-grid">
+          <div class="wholesale-copy reveal">
+            <span class="eyebrow gold">GIẢI PHÁP B2B &amp; ĐẠI LÝ / CTV</span>
+            <h2>Quà Tết Doanh Nghiệp &amp; Giá Sỉ Từ 5 Set</h2>
+            <p class="ws-lead">
+              Hoàng My đồng hành cùng doanh nghiệp, cơ quan, hộ kinh doanh và cộng tác viên trên toàn quốc với 112 mẫu sẵn kho, linh hoạt ghép nhiều mã.
+            </p>
+            <div class="ws-highlight-box">
+              <strong>📌 Chính sách chiết khấu sỉ:</strong>
+              <span>Chiết khấu sỉ hấp dẫn ngay từ <strong>5 set</strong>. Mức chiết khấu cụ thể theo từng số lượng, vui lòng liên hệ trực tiếp SĐT/Zalo <strong>em My (0988845493)</strong> để nhận báo giá tốt nhất.</span>
+            </div>
+
+            <div class="ws-cta-row">
+              <button id="btn-wholesale-zalo" type="button" class="btn-primary shimmer-btn">
+                <span>💬 Nhận Báo Giá Sỉ Qua Zalo Em My</span>
+              </button>
+              <a href="tel:0988845493" class="btn-ghost-gold">📞 Gọi 0988845493</a>
+              <a href="https://www.facebook.com/hoangmy9292" target="_blank" rel="noopener noreferrer" class="btn-ghost-gold">f Facebook Hoàng My</a>
+            </div>
+          </div>
+
+          <div class="wholesale-cards reveal">
+            <div class="ws-card">
+              <div class="ws-icon">📦</div>
+              <h4>Linh Hoạt Từ 5 Set</h4>
+              <p>Cho phép ghép nhiều mã LX01–LX112 khác nhau trong cùng đơn để đa dạng lựa chọn biếu tặng.</p>
+            </div>
+            <div class="ws-card">
+              <div class="ws-icon">💌</div>
+              <h4>In Thiệp &amp; Logo Công Ty</h4>
+              <p>Hỗ trợ in lời chúc Tết riêng, gắn thiệp chỉn chu &amp; nhận diện thương hiệu theo yêu cầu doanh nghiệp.</p>
+            </div>
+            <div class="ws-card">
+              <div class="ws-icon">🧾</div>
+              <h4>Hỗ Trợ Hóa Đơn VAT</h4>
+              <p>Đầy đủ chứng từ, minh bạch báo giá theo nhu cầu đặt hàng của doanh nghiệp &amp; phòng hành chính.</p>
+            </div>
+            <div class="ws-card">
+              <div class="ws-icon">🚚</div>
+              <h4>Giao Đúng Hẹn Nhiều Điểm</h4>
+              <p>Hỗ trợ giao nhanh khu vực Hà Nội và đóng gói chống sốc gửi chành/ship an toàn đi các tỉnh.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SECTION 8: 5 CAM KẾT VÀNG & QUY TRÌNH 4 BƯỚC ============ -->
+    <section id="why-us" class="section-cream section-pad">
+      <div class="container">
+        <div class="section-heading center reveal">
+          <span class="eyebrow">TẠI SAO CHỌN HOÀNG MY?</span>
+          <h2>5 Cam Kết Vàng Mùa Tết 2027</h2>
+          <p>Đặt quà Tết online không còn nỗi lo hàng khác ảnh hay đóng gói cẩu thả.</p>
+        </div>
+
+        <div class="usp-grid reveal">
+          <div class="usp-card">
+            <span class="usp-num">01</span>
+            <h4>100% Ảnh Chụp Thực Tế</h4>
+            <p>Toàn bộ 112 mẫu LX01–LX112 đều có ảnh chụp thật và liệt kê chi tiết từng món bên trong.</p>
+          </div>
+          <div class="usp-card">
+            <span class="usp-num">02</span>
+            <h4>Thành Phần Tuyển Chọn</h4>
+            <p>Bánh kẹo, trà, rượu, socola, hạt dinh dưỡng chính hãng, date mới phục vụ biếu Tết Đinh Mùi.</p>
+          </div>
+          <div class="usp-card">
+            <span class="usp-num">03</span>
+            <h4>Đóng Gói Thẩm Mỹ</h4>
+            <p>Phối màu hài hòa, nơ/túi giấy/thiệp chỉnh chu — nhận hàng là mang biếu ngay cực sang.</p>
+          </div>
+          <div class="usp-card">
+            <span class="usp-num">04</span>
+            <h4>Tư Vấn 1-1 Tận Tâm</h4>
+            <p>Em My hỗ trợ chọn đúng mẫu hợp ngân sách, đối tượng biếu &amp; báo giá nhanh qua Zalo.</p>
+          </div>
+          <div class="usp-card">
+            <span class="usp-num">05</span>
+            <h4>Giao Nhanh &amp; An Toàn</h4>
+            <p>Hỗ trợ Freeship Hà Nội (khi trúng quẻ Freeship) &amp; đóng gói kỹ càng gửi khách toàn quốc.</p>
+          </div>
+        </div>
+
+        <div class="process-block reveal">
+          <h3 class="process-title">Quy Trình Đặt Hàng 4 Bước Siêu Gọn</h3>
+          <div class="process-grid">
+            <div class="proc-step">
+              <div class="proc-icon">1</div>
+              <h4>Gieo Quẻ Nhận Mã</h4>
+              <p>Lắc ống xăm 5 giây ngay trên trang để nhận mã -50K, -30K, -10K, Freeship HN hoặc Thiệp Tết.</p>
+            </div>
+            <div class="proc-step">
+              <div class="proc-icon">2</div>
+              <h4>Chọn Mẫu Vào Giỏ</h4>
+              <p>Lọc theo giá/màu/kiểu dáng trong 112 mẫu. Chọn 1 hoặc nhiều set — ưu đãi tự động trừ.</p>
+            </div>
+            <div class="proc-step">
+              <div class="proc-icon">3</div>
+              <h4>Xác Nhận &amp; Zalo Em My</h4>
+              <p>Điền thông tin ship (không cần OTP). Hệ thống tự copy đơn hàng để gửi Zalo 0988845493.</p>
+            </div>
+            <div class="proc-step">
+              <div class="proc-icon">4</div>
+              <h4>Đóng Gói &amp; Giao Tận Tay</h4>
+              <p>Hoàng My kiểm tra kỹ từng món, đính kèm thiệp chúc Tết &amp; giao đúng giờ hẹn.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SECTION 9: SỐ LIỆU & PHẢN HỒI KHÁCH HÀNG ============ -->
+    <section id="reviews" class="section-warm section-pad">
+      <div class="container">
+        <div class="stats-strip reveal">
+          <div class="stat-box">
+            <strong class="counter" data-target="112" data-suffix="+">112+</strong>
+            <span>Mẫu giỏ quà thực tế</span>
+          </div>
+          <div class="stat-box">
+            <strong class="counter" data-target="100" data-suffix="%">100%</strong>
+            <span>Gieo quẻ có quà</span>
+          </div>
+          <div class="stat-box">
+            <strong class="counter" data-target="8" data-suffix="">8</strong>
+            <span>Dòng kiểu dáng đa dạng</span>
+          </div>
+          <div class="stat-box">
+            <strong class="counter" data-target="72" data-suffix="h">72h</strong>
+            <span>Hiệu lực mã ưu đãi</span>
+          </div>
+        </div>
+
+        <div class="section-heading center reveal" style="margin-top: 48px;">
+          <span class="eyebrow">CẢM NHẬN KHÁCH HÀNG</span>
+          <h2>Khách Hàng Nói Gì Về Hoàng My?</h2>
+        </div>
+
+        <div class="reviews-grid">
+          <article class="review-card reveal">
+            <div class="review-stars">★★★★★</div>
+            <p>“Đặt 2 set <strong>LX03 Hộp HPNY đỏ</strong> về biếu hai bên nội ngoại. Ở ngoài còn đẹp và chắc tay hơn ảnh, lại có sẵn túi giấy đỏ cực sang. Chơi gieo quẻ còn trúng Freeship Hà Nội nữa.”</p>
+            <div class="review-author">
+              <span class="avatar">ML</span>
+              <div>
+                <strong>Chị Mai Lan</strong>
+                <small>Cầu Giấy, Hà Nội · Khách mua biếu gia đình</small>
+              </div>
+            </div>
+          </article>
+
+          <article class="review-card reveal">
+            <div class="review-stars">★★★★★</div>
+            <p>“Sếp mình rất thích mẫu <strong>LX78 Vali mica VIP</strong>. Thành phần bên trong đủ đầy, nhìn đẳng cấp hẳn. Em My tư vấn siêu nhiệt tình, gửi ảnh kiểm tra kỹ trước khi giao.”</p>
+            <div class="review-author">
+              <span class="avatar">QH</span>
+              <div>
+                <strong>Anh Quang Huy</strong>
+                <small>Đống Đa, Hà Nội · Khách biếu Sếp / Đối tác</small>
+              </div>
+            </div>
+          </article>
+
+          <article class="review-card reveal">
+            <div class="review-stars">★★★★★</div>
+            <p>“Công ty mình đặt ghép mã <strong>LX104 Hộp Tết Việt</strong> và các mẫu tầm 700K–900K. Giá sỉ rất ổn, hỗ trợ in thiệp lời chúc công ty và giao đúng hẹn từng buổi.”</p>
+            <div class="review-author">
+              <span class="avatar">TH</span>
+              <div>
+                <strong>Chị Thu Hằng</strong>
+                <small>HCNS Doanh nghiệp · Đơn sỉ quà Tết</small>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SECTION 10: FAQ ACCORDION ============ -->
+    <section id="faq" class="section-cream section-pad">
+      <div class="container faq-container">
+        <div class="section-heading center reveal">
+          <span class="eyebrow">GIẢI ĐÁP NHANH</span>
+          <h2>Câu Hỏi Thường Gặp</h2>
+          <p>Những thắc mắc phổ biến nhất khi đặt Giỏ Quà Tết Hoàng My 2027.</p>
+        </div>
+
+        <div class="faq-list reveal" id="faq-list">
+          <div class="faq-item">
+            <button class="faq-q" type="button" aria-expanded="false">
+              <span>Giỏ quà giao tới có giống 100% ảnh trên website không?</span>
+              <span class="faq-plus">+</span>
+            </button>
+            <div class="faq-a">
+              <p>Hoàn toàn đúng mẫu! Toàn bộ 112 mẫu <strong>LX01 – LX112</strong> đều sử dụng ảnh chụp thực tế kèm danh sách chi tiết từng món bên trong. Trước khi giao, em My có thể gửi ảnh kiểm tra thực tế đơn hàng qua Zalo.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-q" type="button" aria-expanded="false">
+              <span>Mã ưu đãi từ Minigame Gieo Quẻ áp dụng thế nào?</span>
+              <span class="faq-plus">+</span>
+            </button>
+            <div class="faq-a">
+              <p>Ngay sau khi lắc ống xăm, mã lộc (<strong>-50K từ 1,5tr · -30K từ 1tr · -10K mọi đơn · Freeship Hà Nội · Thiệp Tết</strong>) sẽ tự động lưu và trừ thẳng vào Giỏ hàng. Mã có hiệu lực trong <strong>72 giờ</strong> và áp dụng 01 mã/đơn.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-q" type="button" aria-expanded="false">
+              <span>Giá hiển thị đã bao gồm phí ship và VAT chưa?</span>
+              <span class="faq-plus">+</span>
+            </button>
+            <div class="faq-a">
+              <p>Giá niêm yết trên website là giá sản phẩm (<strong>chưa gồm phí ship &amp; VAT</strong>). Nếu bạn trúng quẻ <strong>Freeship Hà Nội</strong>, đơn giao tại Hà Nội sẽ được miễn phí vận chuyển khi xác nhận qua Zalo em My.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-q" type="button" aria-expanded="false">
+              <span>Mình có được chọn lời chúc riêng in trên thiệp Tết không?</span>
+              <span class="faq-plus">+</span>
+            </button>
+            <div class="faq-a">
+              <p>Có ạ! Bạn chỉ cần ghi lời chúc mong muốn vào ô <strong>Ghi chú</strong> ở form đặt hàng bên dưới (hoặc nhắn trực tiếp qua Zalo em My <strong>0988845493</strong>) để Hoàng My in thiệp kèm theo giỏ quà.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-q" type="button" aria-expanded="false">
+              <span>Chính sách mua sỉ / CTV và chiết khấu cụ thể ra sao?</span>
+              <span class="faq-plus">+</span>
+            </button>
+            <div class="faq-a">
+              <p>Hoàng My áp dụng giá sỉ từ <strong>5 set trở lên</strong> (được ghép nhiều mã khác nhau). Mức chiết khấu sỉ cụ thể theo từng mốc số lượng, vui lòng liên hệ trực tiếp SĐT/Zalo <strong>em My (0988845493)</strong> để được báo giá tốt nhất.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-q" type="button" aria-expanded="false">
+              <span>Thời gian giao hàng tại Hà Nội và gửi đi tỉnh mất bao lâu?</span>
+              <span class="faq-plus">+</span>
+            </button>
+            <div class="faq-a">
+              <p>Tại Hà Nội, Hoàng My hỗ trợ giao nhanh trong ngày theo khung giờ hẹn. Với đơn gửi đi tỉnh, hàng được đóng gói chống sốc cẩn thận và gửi qua đơn vị vận chuyển / nhà xe uy tín — em My sẽ báo thời gian dự kiến cụ thể khi chốt đơn.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SECTION 11: GIỎ HÀNG & FORM CHỐT ĐƠN ============ -->
+    <section id="checkout" class="section-crimson section-pad">
+      <div class="container">
+        <div class="section-heading center light reveal">
+          <span class="eyebrow gold">ĐẶT HÀNG &amp; GIỮ MÃ LỘC 72 GIỜ</span>
+          <h2>Hoàn Tất Giỏ Quà Tết Hoàng My</h2>
+          <p>Không cần đăng nhập hay OTP — thông tin gửi trực tiếp về hệ thống Hoàng My &amp; kết nối ngay Zalo em My.</p>
+        </div>
+
+        <div class="checkout-grid reveal">
+          <!-- Cột trái: Giỏ hàng inline -->
+          <div class="checkout-card cart-inline-card">
+            <div class="checkout-card-head">
+              <div>
+                <h3>🛒 Giỏ Quà Đã Chọn (<span id="inline-cart-count">0</span>)</h3>
+                <small>Tự động áp dụng ưu đãi từ Minigame Gieo Quẻ</small>
+              </div>
+              <a href="#showroom" class="mini-link-btn">+ Thêm mẫu</a>
+            </div>
+            <div id="inline-cart-body"></div>
+          </div>
+
+          <!-- Cột phải: Form nhận quà & đặt ship -->
+          <div class="checkout-card form-inline-card">
+            <div id="claim-section">
+              <div class="checkout-card-head">
+                <div>
+                  <h3>Thông Tin Nhận Quà &amp; Ship Hàng</h3>
+                  <small>Em My xác nhận nhanh qua SĐT / Zalo 0988845493</small>
+                </div>
+              </div>
+
+              <form id="lead-form" novalidate>
+                <div class="field-row">
+                  <div class="field-group">
+                    <label for="input-name">Họ và tên *</label>
+                    <input id="input-name" type="text" placeholder="VD: Minh Anh" required />
+                  </div>
+                  <div class="field-group">
+                    <label for="input-phone">Số điện thoại / Zalo *</label>
+                    <input id="input-phone" type="tel" inputmode="numeric" placeholder="VD: 0912345678" required />
+                  </div>
+                </div>
+
+                <div class="field-group">
+                  <label for="input-address">Địa chỉ nhận hàng (nếu đặt ship)</label>
+                  <input id="input-address" type="text" placeholder="VD: Số 12 ngõ 45 Cầu Giấy, Hà Nội" />
+                </div>
+
+                <div class="field-group">
+                  <label>Bạn dự định mua quà Tết biếu ai? *</label>
+                  <div class="need-chips" id="need-chips"></div>
+                </div>
+
+                <div class="field-group">
+                  <label for="input-note">Ghi chú (giờ giao / lời chúc in thiệp / số lượng sỉ...)</label>
+                  <input id="input-note" type="text" placeholder="VD: Giao giờ hành chính, viết thiệp gửi anh Hùng" />
+                </div>
+
+                <div id="form-error" class="form-error" role="alert" hidden></div>
+
+                <button id="btn-submit-lead" class="btn-primary shimmer-btn btn-full" type="submit">
+                  <span>XÁC NHẬN GIỮ LỘC &amp; ĐẶT HÀNG</span>
+                </button>
+              </form>
+            </div>
+
+            <!-- Xác nhận sau khi gửi form -->
+            <div id="confirm-section" class="confirm-section" hidden>
+              <div class="confirm-icon">🎉</div>
+              <h3>Giữ Lộc Thành Công!</h3>
+              <p id="confirm-summary"></p>
+
+              <div class="confirm-order-box" id="confirm-order-box" hidden></div>
+
+              <div class="confirm-voucher-box">
+                <span>MÃ LỘC CỦA BẠN</span>
+                <strong id="confirm-voucher-code">HM27-10K-0000</strong>
+                <small>Hiệu lực trong 72 giờ · Hoàng My xác nhận qua Zalo</small>
+              </div>
+
+              <button id="btn-zalo-order" class="btn-zalo btn-full" type="button">
+                💬 Nhắn Zalo em My (0988845493) để chốt đơn
+              </button>
+              <p class="zalo-note">Khi bấm, toàn bộ đơn hàng &amp; mã lộc sẽ tự sao chép để bạn dán gửi ngay.</p>
+
+              <div class="confirm-actions-grid">
+                <button id="btn-share-bonus" class="btn-outline-dark btn-sm" type="button">🎯 Nhiệm vụ (+ lượt)</button>
+                <button id="btn-new-order" class="btn-outline-dark btn-sm" type="button">📝 Đặt / Sửa đơn khác</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <div class="brand-logo">
+          <span class="brand-seal">HM</span>
+          <span class="brand-text">
+            <strong>HOÀNG MY</strong>
+            <small>GIỎ QUÀ TẾT · 2027</small>
+          </span>
+        </div>
+        <p>Chuyên Giỏ Quà Tết, Hộp Quà, Vali VIP &amp; Quà Tết Doanh Nghiệp Xuân Đinh Mùi 2027. Trọn bộ 112 mẫu ảnh chụp thực tế, tư vấn tận tâm.</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Khám Phá Nhanh</h4>
+        <a href="#minigame">Minigame Gieo Quẻ</a>
+        <a href="#showroom">Showroom 112 Mẫu Quà</a>
+        <a href="#colors-story">Ý Nghĩa 4 Sắc Xuân</a>
+        <a href="#wholesale">Quà Doanh Nghiệp / Sỉ</a>
+        <a href="minigame.html">Bản Minigame Độc Lập</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>Hỗ Trợ Khách Hàng</h4>
+        <a href="#why-us">5 Cam Kết Vàng</a>
+        <a href="#faq">Câu Hỏi Thường Gặp</a>
+        <a href="#checkout">Giỏ Hàng &amp; Chốt Đơn</a>
+        <a href="https://www.facebook.com/hoangmy9292" target="_blank" rel="noopener noreferrer">Facebook Hoàng My</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>Liên Hệ Đặt Hàng</h4>
+        <a href="tel:0988845493" class="footer-contact-strong">📞 Hotline: 0988845493 (em My)</a>
+        <a href="https://zalo.me/0988845493" target="_blank" rel="noopener noreferrer">💬 Zalo: 0988845493</a>
+        <a href="https://www.facebook.com/hoangmy9292" target="_blank" rel="noopener noreferrer">f facebook.com/hoangmy9292</a>
+        <small class="footer-note">Sỉ từ 5 set · Giá niêm yết chưa gồm ship &amp; VAT</small>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container">
+        <span>© 2027 Giỏ Quà Tết Hoàng My · #GioQuaTetHoangMy</span>
+        <span>Chúc Mừng Năm Mới Đinh Mùi · An Khang Thịnh Vượng</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============ FLOATING NHẠC TẾT WIDGET (GÓC TRÁI DƯỚI) ============ -->
+  <aside class="floating-music" id="floating-music" aria-label="Trình phát nhạc Tết Hoàng My">
+    <div class="fm-playlist" id="music-playlist" hidden></div>
+
+    <div class="fm-bar">
+      <button id="btn-fm-expand" class="fm-disc" type="button" title="Mở / thu gọn trình phát nhạc" aria-label="Mở hoặc thu gọn trình phát nhạc">
         <div class="eq-bars" id="eq-bars" aria-hidden="true">
           <span></span><span></span><span></span><span></span>
         </div>
-        <div class="music-meta" id="btn-toggle-playlist" role="button" tabindex="0" title="Bấm để đổi bài hát">
-          <strong id="music-track-title">Tết Đong Đầy</strong>
-          <small id="music-track-artist">KHOA x Kay Trần x Duck V</small>
-        </div>
-        <div class="music-controls">
-          <button id="btn-music-prev" class="mc-btn" type="button" title="Bài trước" aria-label="Bài trước">⏮</button>
-          <button id="btn-music-play" class="mc-btn mc-play" type="button" title="Phát / Tạm dừng" aria-label="Phát hoặc tạm dừng">▶</button>
-          <button id="btn-music-stop" class="mc-btn" type="button" title="Dừng hẳn" aria-label="Dừng nhạc">⏹</button>
-          <button id="btn-music-next" class="mc-btn" type="button" title="Bài tiếp theo" aria-label="Bài tiếp theo">⏭</button>
-          <button id="btn-music-list" class="mc-btn mc-list" type="button" title="Chọn bài hát" aria-label="Danh sách bài hát">☰</button>
-        </div>
-      </div>
-      <div class="music-playlist" id="music-playlist" hidden></div>
-    </section>
-
-    <!-- ============ MÀN HÌNH 1: ỐNG XĂM ============ -->
-    <main id="screen-landing" class="screen active">
-      <div class="hero-copy">
-        <div class="year-badge">XUÂN ĐINH MÙI · 2027</div>
-        <h1 class="hero-title">Gieo Quẻ Đầu Năm<br /><span>Rước Lộc Hoàng My</span></h1>
-        <p class="hero-subtitle">Lắc ống xăm 5 giây · 100% có quà &amp; gợi ý giỏ quà hợp vía 2027</p>
-      </div>
-
-      <!-- Ống xăm SVG + Hiệu ứng lắc -->
-      <div class="tube-stage" id="tube-stage" role="button" tabindex="0" aria-label="Chạm để lắc ống xăm">
-        <div class="tube-glow"></div>
-
-        <!-- Thẻ xăm bay lên khi lắc xong -->
-        <div class="rising-stick" id="rising-stick" aria-hidden="true">
-          <div class="stick-tip">ĐINH MÙI</div>
-          <div class="stick-body">LỘC</div>
-        </div>
-
-        <svg class="fortune-tube-svg" id="fortune-tube-svg" viewBox="0 0 260 320" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <linearGradient id="tubeRed" x1="56" y1="110" x2="204" y2="110" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#5C0A0D" />
-              <stop offset="28%" stop-color="#B82025" />
-              <stop offset="56%" stop-color="#D42F34" />
-              <stop offset="84%" stop-color="#8A1418" />
-              <stop offset="100%" stop-color="#4A070A" />
-            </linearGradient>
-            <linearGradient id="goldBand" x1="50" y1="0" x2="210" y2="0" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#9B6E14" />
-              <stop offset="30%" stop-color="#F7DC88" />
-              <stop offset="55%" stop-color="#FFF0BA" />
-              <stop offset="82%" stop-color="#C89624" />
-              <stop offset="100%" stop-color="#7B540B" />
-            </linearGradient>
-            <linearGradient id="stickGrad" x1="0" y1="0" x2="18" y2="0" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#C89B54" />
-              <stop offset="50%" stop-color="#F2D7A0" />
-              <stop offset="100%" stop-color="#A87A35" />
-            </linearGradient>
-            <radialGradient id="tubeMouth" cx="50%" cy="50%" r="50%">
-              <stop offset="0%" stop-color="#220506" />
-              <stop offset="70%" stop-color="#3C090B" />
-              <stop offset="100%" stop-color="#5C0D10" />
-            </radialGradient>
-          </defs>
-
-          <!-- Bóng đổ dưới đáy ống -->
-          <ellipse cx="130" cy="296" rx="76" ry="12" fill="rgba(34, 4, 5, 0.45)" />
-
-          <!-- Các thẻ xăm cắm trong ống -->
-          <g class="sticks-bundle">
-            <g class="stick-a" transform="rotate(-17 130 140)">
-              <rect x="118" y="34" width="14" height="115" rx="4" fill="url(#stickGrad)" />
-              <rect x="118" y="34" width="14" height="24" rx="4" fill="#B82025" />
-            </g>
-            <g class="stick-b" transform="rotate(-9 130 140)">
-              <rect x="120" y="22" width="15" height="125" rx="4" fill="url(#stickGrad)" />
-              <rect x="120" y="22" width="15" height="26" rx="4" fill="#C92A2A" />
-            </g>
-            <g class="stick-c" transform="rotate(14 130 140)">
-              <rect x="126" y="30" width="14" height="120" rx="4" fill="url(#stickGrad)" />
-              <rect x="126" y="30" width="14" height="24" rx="4" fill="#A61B20" />
-            </g>
-            <g class="stick-d" transform="rotate(6 130 140)">
-              <rect x="124" y="18" width="16" height="130" rx="4" fill="url(#stickGrad)" />
-              <rect x="124" y="18" width="16" height="28" rx="4" fill="#D42F34" />
-            </g>
-            <g class="stick-e" transform="rotate(-2 130 140)">
-              <rect x="122" y="12" width="16" height="135" rx="4" fill="url(#stickGrad)" />
-              <rect x="122" y="12" width="16" height="28" rx="4" fill="#B82025" />
-              <circle cx="130" cy="26" r="3" fill="#F7DC88" />
-            </g>
-          </g>
-
-          <!-- Miệng ống -->
-          <ellipse cx="130" cy="126" rx="68" ry="18" fill="url(#goldBand)" />
-          <ellipse cx="130" cy="126" rx="58" ry="12" fill="url(#tubeMouth)" />
-
-          <!-- Thân ống xăm sơn mài -->
-          <path d="M62 126 C62 136 198 136 198 126 L192 276 C192 292 68 292 68 276 Z" fill="url(#tubeRed)" />
-
-          <!-- Vành vàng trên & dưới -->
-          <path d="M62 138 C62 148 198 148 198 138 L198 148 C198 158 62 158 62 148 Z" fill="url(#goldBand)" />
-          <path d="M67 262 C67 272 193 272 193 262 L193 272 C193 282 67 282 67 272 Z" fill="url(#goldBand)" />
-
-          <!-- Họa tiết tròn vàng giữa thân -->
-          <circle cx="130" cy="206" r="42" fill="#6E0F12" stroke="url(#goldBand)" stroke-width="3.5" />
-          <circle cx="130" cy="206" r="35" fill="none" stroke="rgba(247,220,136,0.55)" stroke-width="1.2" stroke-dasharray="4 3" />
-          <text x="130" y="201" text-anchor="middle" fill="#F7DC88" font-family="Playfair Display, Georgia, serif" font-size="22" font-weight="700">LỘC</text>
-          <text x="130" y="222" text-anchor="middle" fill="#FDEFC7" font-family="Be Vietnam Pro, sans-serif" font-size="11" font-weight="700" letter-spacing="1.5">2027</text>
-
-          <!-- Vệt bóng sơn mài -->
-          <path d="M84 156 L88 258" stroke="rgba(255,255,255,0.18)" stroke-width="6" stroke-linecap="round" />
-        </svg>
-
-        <div class="tap-hint" id="tap-hint">Chạm vào ống xăm hoặc bấm nút bên dưới</div>
-      </div>
-
-      <!-- Thẻ thông tin lượt chơi, countdown & nhiệm vụ -->
-      <div class="landing-footer">
-        <div class="turns-row">
-          <div class="turns-pill">
-            <span>Lượt gieo:</span>
-            <strong id="turns-count">2</strong>
-          </div>
-          <div class="regen-pill" id="regen-timer">⏳ Tự hồi sau 4 giờ</div>
-        </div>
-
-        <button id="btn-shake" class="btn-primary shimmer-btn" type="button">
-          <span>LẮC ỐNG XĂM · GIEO QUẺ NGAY</span>
-        </button>
-
-        <button id="btn-open-missions" class="btn-missions" type="button">
-          <span>🎯 Làm nhiệm vụ nhận thêm lượt</span>
-          <strong id="missions-badge">+5 lượt</strong>
-        </button>
-
-        <!-- Preview đúng 5 phần quà chính thức -->
-        <div class="prize-preview-strip prize-five">
-          <div class="preview-item"><strong>-50k</strong><span>Từ 1,5tr</span></div>
-          <div class="preview-divider"></div>
-          <div class="preview-item"><strong>-30k</strong><span>Từ 1tr</span></div>
-          <div class="preview-divider"></div>
-          <div class="preview-item"><strong>-10k</strong><span>Mọi đơn</span></div>
-          <div class="preview-divider"></div>
-          <div class="preview-item"><strong>Freeship</strong><span>Hà Nội</span></div>
-          <div class="preview-divider"></div>
-          <div class="preview-item"><strong>Thiệp Tết</strong><span>Lời chúc</span></div>
-        </div>
-
-        <div class="home-showcase">
-          <div class="showcase-head">
-            <span>Bộ Sưu Tập Giỏ Quà Tết 2027</span>
-            <button id="btn-open-catalog-home" class="showcase-all-btn" type="button">Xem cả 112 mẫu →</button>
-          </div>
-          <div class="showcase-strip" id="home-showcase-strip"></div>
-        </div>
-      </div>
-    </main>
-
-    <!-- ============ MÀN HÌNH 2: KẾT QUẢ QUẺ + QUÀ + GIỎ HÀNG + FORM ============ -->
-    <main id="screen-result" class="screen">
-      <!-- Thẻ Quẻ -->
-      <section class="fortune-card" id="fortune-card">
-        <div class="card-corner tl"></div>
-        <div class="card-corner tr"></div>
-        <div class="card-corner bl"></div>
-        <div class="card-corner br"></div>
-
-        <div class="fortune-meta">
-          <span class="fortune-num" id="res-fortune-num">THẺ SỐ 01</span>
-          <span class="fortune-rank" id="res-fortune-rank">QUẺ ĐẠI CÁT</span>
-        </div>
-
-        <h2 class="fortune-title" id="res-fortune-title">Hồng Vận Khai Xuân</h2>
-        <div class="vibe-chip" id="res-vibe-chip">✦ Hỷ sự ngập nhà ✦</div>
-
-        <div class="fortune-poem" id="res-fortune-poem"></div>
-
-        <p class="fortune-advice" id="res-fortune-advice"></p>
-
-        <div class="lucky-color-bar" id="res-lucky-color-bar">
-          <span class="lucky-swatch" id="res-lucky-swatch"></span>
-          <div>
-            <small>Màu giỏ quà hợp vía năm 2027</small>
-            <strong id="res-lucky-label">Đỏ Chu Sa</strong>
-          </div>
-        </div>
-
-        <button id="btn-download-card" class="btn-secondary" type="button">
-          ⬇ Tải ảnh thẻ quẻ (Khoe Threads / Story)
-        </button>
-      </section>
-
-      <!-- Hộp Lộc Thưởng / Voucher -->
-      <section class="prize-box" id="prize-box">
-        <div class="prize-badge" id="res-prize-badge">GIẢM 10K</div>
-        <div class="prize-headline" id="res-prize-headline">GIẢM NGAY 10.000Đ</div>
-        <p class="prize-desc" id="res-prize-desc"></p>
-
-        <div class="gift-greeting-box" id="res-greeting-box" hidden>
-          <span class="gift-greeting-label">💌 Câu chúc in trên thiệp của bạn</span>
-          <p id="res-greeting-text"></p>
-        </div>
-
-        <div class="voucher-row">
-          <span class="voucher-label">Mã lộc của bạn</span>
-          <div class="voucher-code-wrap">
-            <code id="res-voucher-code">HM27-10K-0000</code>
-            <button id="btn-copy-voucher" class="copy-mini-btn" type="button">Sao chép</button>
-          </div>
-        </div>
-        <div class="prize-condition" id="res-prize-condition">⏳ Hiệu lực 72 giờ · Áp dụng 01 mã/đơn</div>
-      </section>
-
-      <!-- Nút nhiệm vụ thêm lượt ngay màn kết quả -->
-      <button id="btn-open-missions-res" class="btn-missions btn-missions-res" type="button">
-        <span>🎯 Muốn gieo thêm? Làm nhiệm vụ nhận lượt</span>
-        <strong id="missions-badge-res">+ lượt</strong>
       </button>
 
-      <!-- Gợi ý giỏ quà hợp màu quẻ -->
-      <section class="section-block">
-        <div class="section-head">
-          <div>
-            <h3>Giỏ Quà Hợp Vía Cho Bạn</h3>
-            <p id="res-recommend-sub">Lọc từ 112 mẫu thực tế của Hoàng My</p>
-          </div>
-          <button id="btn-open-catalog-res" class="text-action-btn" type="button">Xem tất cả</button>
+      <div class="fm-meta" id="btn-toggle-playlist" role="button" tabindex="0" title="Bấm để chọn bài hát">
+        <div class="fm-title-line">
+          <strong id="music-track-title">Vạn Sự Như Ý</strong>
+          <span class="fm-badge" id="music-track-badge">Trúc Nhân</span>
         </div>
-        <div class="product-list" id="recommended-products"></div>
-      </section>
+        <small id="music-track-artist">Trúc Nhân x DTAP</small>
+        <div id="music-autopause-note" class="fm-autopause" hidden>⏸ Đã tạm dừng vì nhạc game đang phát</div>
+      </div>
 
-      <!-- GIỎ HÀNG INLINE (tính tổng & tự trừ quà) -->
-      <section class="cart-section" id="cart-summary-section">
-        <div class="cart-section-head">
-          <div>
-            <h3>🛒 Giỏ Quà Đã Chọn (<span id="inline-cart-count">0</span>)</h3>
-            <small>Chọn nhiều mẫu thoải mái · Tự trừ ưu đãi quà trúng</small>
-          </div>
-          <button id="btn-add-more-inline" class="text-action-btn dark" type="button">+ Thêm mẫu</button>
+      <div class="fm-controls">
+        <button id="btn-music-prev" class="mc-btn" type="button" title="Bài trước" aria-label="Bài trước">⏮</button>
+        <button id="btn-music-play" class="mc-btn mc-play" type="button" title="Phát / Tạm dừng" aria-label="Phát hoặc tạm dừng">▶</button>
+        <button id="btn-music-stop" class="mc-btn" type="button" title="Dừng hẳn" aria-label="Dừng nhạc">⏹</button>
+        <button id="btn-music-next" class="mc-btn" type="button" title="Bài tiếp theo" aria-label="Bài tiếp theo">⏭</button>
+        <button id="btn-music-list" class="mc-btn mc-list" type="button" title="Danh sách 10 bài nhạc Tết" aria-label="Danh sách bài hát">☰</button>
+        <button id="btn-fm-collapse" class="mc-btn fm-collapse-btn" type="button" title="Thu gọn" aria-label="Thu gọn trình phát">▾</button>
+      </div>
+    </div>
+
+    <div class="fm-volume-row" id="fm-volume-row">
+      <span>🔊</span>
+      <input id="music-volume" type="range" min="0" max="100" value="80" aria-label="Âm lượng nhạc Tết" />
+      <span id="music-volume-val">80%</span>
+    </div>
+  </aside>
+
+  <!-- ============ CỤM NÚT NỔI LIÊN HỆ (GÓC PHẢI DƯỚI) ============ -->
+  <div class="floating-actions" aria-label="Liên hệ nhanh">
+    <a href="https://zalo.me/0988845493" target="_blank" rel="noopener noreferrer" class="fab fab-zalo" title="Chat Zalo em My (0988845493)">Zalo</a>
+    <a href="https://www.facebook.com/hoangmy9292" target="_blank" rel="noopener noreferrer" class="fab fab-fb" title="Facebook Hoàng My">f</a>
+    <a href="tel:0988845493" class="fab fab-phone" title="Gọi 0988845493">📞</a>
+    <button id="btn-back-top" class="fab fab-top" type="button" title="Lên đầu trang" aria-label="Lên đầu trang" hidden>↑</button>
+  </div>
+
+  <!-- ============ MODAL GIỎ HÀNG (SLIDE-OUT DRAWER) ============ -->
+  <div id="modal-cart" class="modal-backdrop drawer-backdrop" hidden>
+    <div class="drawer-sheet">
+      <div class="modal-header">
+        <div>
+          <h3>🛒 Giỏ Hàng Của Bạn</h3>
+          <small id="modal-cart-sub">Chọn nhiều mẫu · Tự trừ ưu đãi gieo quẻ</small>
         </div>
-        <div id="inline-cart-body"></div>
-      </section>
-
-      <!-- Form nhận thưởng & thông tin ship hàng -->
-      <section class="claim-section" id="claim-section">
-        <div class="claim-head">
-          <h3>Thông Tin Nhận Quà &amp; Ship Hàng</h3>
-          <p>Không cần OTP · Dữ liệu gửi trực tiếp tới Hoàng My</p>
+        <button class="modal-close static" data-close="modal-cart" type="button" aria-label="Đóng">✕</button>
+      </div>
+      <div class="modal-cart-scroll" id="modal-cart-body"></div>
+      <div class="modal-cart-footer">
+        <div id="modal-cart-totals"></div>
+        <div class="modal-cart-actions">
+          <button id="btn-cart-browse" class="btn-outline-dark btn-sm" type="button">+ Chọn thêm mẫu</button>
+          <button id="btn-cart-checkout" class="btn-primary btn-sm" type="button">Điền thông tin ship →</button>
         </div>
+      </div>
+    </div>
+  </div>
 
-        <form id="lead-form" novalidate>
-          <div class="field-group">
-            <label for="input-name">Họ và tên *</label>
-            <input id="input-name" type="text" placeholder="VD: Minh Anh" required />
-          </div>
+  <!-- ============ MODAL CHI TIẾT GIỎ QUÀ ============ -->
+  <div id="modal-product" class="modal-backdrop modal-product-layer" hidden>
+    <div class="modal-sheet">
+      <button class="modal-close" data-close="modal-product" type="button" aria-label="Đóng">✕</button>
+      <div id="modal-product-body"></div>
+    </div>
+  </div>
 
-          <div class="field-group">
-            <label for="input-phone">Số điện thoại / Zalo *</label>
-            <input id="input-phone" type="tel" inputmode="numeric" placeholder="VD: 0912345678" required />
-          </div>
-
-          <div class="field-group">
-            <label for="input-address">Địa chỉ nhận hàng (nếu đặt ship)</label>
-            <input id="input-address" type="text" placeholder="VD: Số 12 ngõ 45 Cầu Giấy, Hà Nội" />
-          </div>
-
-          <div class="field-group">
-            <label>Bạn dự định mua quà Tết biếu ai? *</label>
-            <div class="need-chips" id="need-chips"></div>
-          </div>
-
-          <div class="field-group">
-            <label for="input-note">Ghi chú (giờ giao / lời chúc in thiệp...)</label>
-            <input id="input-note" type="text" placeholder="VD: Giao giờ hành chính, viết thiệp gửi anh Hùng" />
-          </div>
-
-          <div id="form-error" class="form-error" role="alert" hidden></div>
-
-          <button id="btn-submit-lead" class="btn-primary shimmer-btn" type="submit">
-            <span>XÁC NHẬN NHẬN QUÀ NGAY</span>
-          </button>
-        </form>
-      </section>
-
-      <!-- Khối xác nhận sau khi gửi form -->
-      <section class="confirm-section" id="confirm-section" hidden>
-        <div class="confirm-icon">🎉</div>
-        <h3>Giữ Lộc Thành Công!</h3>
-        <p id="confirm-summary"></p>
-
-        <div class="confirm-order-box" id="confirm-order-box" hidden></div>
-
-        <div class="confirm-voucher-box">
-          <span>MÃ LỘC CỦA BẠN</span>
-          <strong id="confirm-voucher-code">HM27-10K-0000</strong>
-          <small>Hiệu lực trong 72 giờ · Hoàng My xác nhận qua Zalo</small>
-        </div>
-
-        <button id="btn-zalo-order" class="btn-zalo" type="button">
-          💬 Nhắn Zalo em My (0988845493) để chốt đơn
-        </button>
-        <p class="zalo-note">Khi bấm, toàn bộ đơn hàng &amp; mã lộc sẽ tự sao chép để bạn dán gửi ngay.</p>
-
-        <div class="confirm-actions-grid">
-          <button id="btn-share-bonus" class="btn-outline" type="button">
-            🎯 Nhiệm vụ (+ lượt gieo)
-          </button>
-          <button id="btn-play-again" class="btn-outline" type="button">
-            🔄 Về màn hình ống xăm
-          </button>
-        </div>
-      </section>
-
-      <div class="result-bottom-spacer"></div>
-    </main>
+  <!-- ============ LIGHTBOX PHÓNG TO ẢNH HD 2048PX ============ -->
+  <div id="modal-lightbox" class="modal-backdrop lightbox-layer" hidden>
+    <button class="lightbox-close" data-close="modal-lightbox" type="button" aria-label="Đóng ảnh phóng to">✕</button>
+    <div class="lightbox-inner">
+      <img id="lightbox-img" src="" alt="" />
+      <div id="lightbox-caption" class="lightbox-caption"></div>
+    </div>
   </div>
 
   <!-- ============ MODAL NHIỆM VỤ NHẬN THÊM LƯỢT ============ -->
@@ -385,73 +1095,13 @@
         </div>
       </div>
       <div class="missions-list" id="missions-list"></div>
-      <button id="btn-missions-back-play" class="btn-primary btn-sm" type="button" style="margin-top:10px; flex-shrink:0;">
+      <button id="btn-missions-back-play" class="btn-primary btn-sm btn-full" type="button" style="margin-top:10px; flex-shrink:0;">
         Quay lại lắc ống xăm ngay →
       </button>
     </div>
   </div>
 
-  <!-- ============ MODAL GIỎ HÀNG ============ -->
-  <div id="modal-cart" class="modal-backdrop" hidden>
-    <div class="modal-sheet modal-sheet-tall">
-      <div class="modal-header">
-        <div>
-          <h3>🛒 Giỏ Hàng Của Bạn</h3>
-          <small id="modal-cart-sub">Chọn nhiều mẫu · Tự trừ ưu đãi khi gieo quẻ</small>
-        </div>
-        <button class="modal-close static" data-close="modal-cart" type="button" aria-label="Đóng">✕</button>
-      </div>
-      <div class="modal-cart-scroll" id="modal-cart-body"></div>
-      <div class="modal-cart-footer">
-        <div id="modal-cart-totals"></div>
-        <div class="modal-cart-actions">
-          <button id="btn-cart-browse" class="btn-outline btn-dark-outline" type="button">+ Chọn thêm mẫu</button>
-          <button id="btn-cart-checkout" class="btn-primary btn-sm" type="button">Điền thông tin ship →</button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ============ MODAL DANH MỤC 112 MẪU GIỎ QUÀ ============ -->
-  <div id="modal-catalog" class="modal-backdrop" hidden>
-    <div class="modal-sheet modal-sheet-tall">
-      <div class="modal-header">
-        <div>
-          <h3>Bảng Giá Giỏ Quà Tết 2027</h3>
-          <small id="catalog-count">112 mẫu thực tế · Chưa gồm ship &amp; VAT</small>
-        </div>
-        <button class="modal-close static" data-close="modal-catalog" type="button" aria-label="Đóng">✕</button>
-      </div>
-      <div class="catalog-controls">
-        <input id="catalog-search" type="search" placeholder="Tìm mã LX01, tên set, Chivas, đông trùng..." />
-        <div class="filter-row" id="catalog-color-filters">
-          <button class="filter-chip active" data-color="all" type="button">Tất cả màu</button>
-          <button class="filter-chip" data-color="do" type="button">Đỏ</button>
-          <button class="filter-chip" data-color="vang" type="button">Vàng</button>
-          <button class="filter-chip" data-color="xanh-duong" type="button">Xanh dương</button>
-          <button class="filter-chip" data-color="xanh-la" type="button">Xanh lá</button>
-          <button class="filter-chip" data-color="da-sac" type="button">Phối màu</button>
-        </div>
-        <div class="filter-row" id="catalog-price-filters">
-          <button class="filter-chip active" data-tier="all" type="button">Mọi mức giá</button>
-          <button class="filter-chip" data-tier="pho-thong" type="button">≤ 690k</button>
-          <button class="filter-chip" data-tier="chu-luc" type="button">700k – 990k</button>
-          <button class="filter-chip" data-tier="cao-cap" type="button">≥ 1 triệu</button>
-        </div>
-      </div>
-      <div class="catalog-list" id="catalog-list"></div>
-    </div>
-  </div>
-
-  <!-- ============ MODAL CHI TIẾT GIỎ QUÀ (Đặt SAU #modal-catalog & z-index cao hơn để luôn hiện lên trên) ============ -->
-  <div id="modal-product" class="modal-backdrop modal-product-layer" hidden>
-    <div class="modal-sheet">
-      <button class="modal-close" data-close="modal-product" type="button" aria-label="Đóng">✕</button>
-      <div id="modal-product-body"></div>
-    </div>
-  </div>
-
-  <!-- ============ MODAL TEST NỘI BỘ (Chỉ truy cập khi URL có ?test=1) ============ -->
+  <!-- ============ MODAL TEST NỘI BỘ (?test=1) ============ -->
   <div id="modal-test" class="modal-backdrop" hidden>
     <div class="modal-sheet modal-sheet-tall">
       <div class="modal-header">
@@ -487,7 +1137,7 @@
         </div>
         <div class="test-btn-row">
           <button id="btn-test-draw-now" class="btn-primary btn-sm" type="button">Gieo ngay theo cấu hình trên</button>
-          <button id="btn-test-reset-turns" class="btn-outline btn-sm" type="button">Reset lượt chơi (3 lượt)</button>
+          <button id="btn-test-reset-turns" class="btn-outline-dark btn-sm" type="button">Reset lượt chơi (3 lượt)</button>
         </div>
       </div>
 
@@ -507,14 +1157,15 @@
   <!-- Toast thông báo -->
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-  <!-- Scripts (plain globals, no bundler/ESM required) -->
-  <script src="js/config.js?v=5"></script>
-  <script src="js/products-data.js?v=5"></script>
-  <script src="js/fortunes-data.js?v=5"></script>
-  <script src="js/sound.js?v=5"></script>
-  <script src="js/music-player.js?v=5"></script>
-  <script src="js/fx.js?v=5"></script>
-  <script src="js/card-generator.js?v=5"></script>
-  <script src="js/app.js?v=5"></script>
+  <!-- Scripts -->
+  <script src="js/config.js?v=6"></script>
+  <script src="js/products-data.js?v=7"></script>
+  <script src="js/fortunes-data.js?v=6"></script>
+  <script src="js/sound.js?v=6"></script>
+  <script src="js/music-player.js?v=6"></script>
+  <script src="js/audio-coordinator.js?v=6"></script>
+  <script src="js/fx.js?v=6"></script>
+  <script src="js/card-generator.js?v=6"></script>
+  <script src="js/landing-app.js?v=7"></script>
 </body>
 </html>

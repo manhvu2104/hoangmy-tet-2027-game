@@ -1,35 +1,65 @@
-// Trình phát Nhạc Tết Việt Nam (có ca sĩ hát) qua YouTube IFrame API + Fallback Web Audio
+// Trình phát Nhạc Tết Việt Nam (nổi bật Trúc Nhân & các hit Xuân sôi động) qua YouTube IFrame API + Fallback Web Audio
 window.HOANGMY_MUSIC = (function () {
   const PLAYLIST = [
     {
-      id: "gOtfJ151ue4",
-      title: "Tết Đong Đầy",
-      artist: "KHOA x Kay Trần x Duck V"
+      id: "hjYOanJelUs",
+      title: "Vạn Sự Như Ý",
+      artist: "Trúc Nhân x DTAP",
+      badge: "Trúc Nhân"
     },
     {
-      id: "kDmOOj5Y0DI",
+      id: "wUPA2utaTnY",
+      title: "Tết Tấn Tới",
+      artist: "Trúc Nhân x DTAP",
+      badge: "Trúc Nhân"
+    },
+    {
+      id: "ZO11T-qPNOc",
       title: "Chuyện Cũ Bỏ Qua",
-      artist: "Bích Phương"
+      artist: "Trúc Nhân",
+      badge: "Trúc Nhân"
+    },
+    {
+      id: "YtH1P4X-8_o",
+      title: "Tết Nhớ Tới Già",
+      artist: "Trúc Nhân x HIEUTHUHAI x Bùi Công Nam",
+      badge: "Trúc Nhân"
+    },
+    {
+      id: "1seYuaWehxY",
+      title: "Làm Gì Phải Hốt",
+      artist: "JustaTee x Hoàng Thùy Linh x Đen",
+      badge: "Sôi động"
+    },
+    {
+      id: "gOtfJ151ue4",
+      title: "Tết Đong Đầy",
+      artist: "KHOA x Kay Trần x Duck V",
+      badge: "Vui tươi"
     },
     {
       id: "YGhE2HZ8g8M",
       title: "Tết Này Con Sẽ Về",
-      artist: "Bùi Công Nam"
+      artist: "Bùi Công Nam",
+      badge: "Ấm áp"
     },
     {
       id: "jzEvgbipfKk",
       title: "Ngày Xuân Long Phụng Sum Vầy",
-      artist: "Bích Phương"
+      artist: "Bích Phương",
+      badge: "Rộn ràng"
     },
     {
       id: "vTJdVE_gjI0",
       title: "Đi Về Nhà",
-      artist: "Đen x JustaTee"
+      artist: "Đen x JustaTee",
+      badge: "Đoàn viên"
     },
     {
-      id: "iUcafIcddaI",
-      title: "Chuyện Cũ Bỏ Qua (Gala Nhạc Việt)",
-      artist: "Minh Hằng"
+      id: "kDmOOj5Y0DI",
+      title: "Chuyện Cũ Bỏ Qua",
+      artist: "Bích Phương",
+      badge: "Vui tươi"
     }
   ];
 
@@ -41,6 +71,8 @@ window.HOANGMY_MUSIC = (function () {
   let pendingPlay = false;
   let useFallback = false;
   let errorStreak = 0;
+  let userVolume = 80;
+  let duckTimer = null;
   let listeners = [];
 
   function notify() {
@@ -57,12 +89,52 @@ window.HOANGMY_MUSIC = (function () {
       currentTrack: PLAYLIST[currentIndex],
       isPlaying,
       ytReady,
-      useFallback
+      useFallback,
+      volume: userVolume
     };
   }
 
   function onChange(fn) {
     if (typeof fn === "function") listeners.push(fn);
+  }
+
+  function setVolume(vol) {
+    const clamped = Math.max(0, Math.min(100, Math.round(Number(vol) || 0)));
+    userVolume = clamped;
+    if (ytReady && ytPlayer && typeof ytPlayer.setVolume === "function") {
+      try { ytPlayer.setVolume(userVolume); } catch (_) {}
+    }
+    notify();
+  }
+
+  function getVolume() {
+    return userVolume;
+  }
+
+  // Hạ nhẹ âm lượng tạm thời khi có SFX lắc xăm/mở quẻ rồi khôi phục mượt
+  function duck(duckVol = 28, durationMs = 1700) {
+    if (!isPlaying || useFallback || !ytReady || !ytPlayer) return;
+    const target = Math.min(userVolume, Math.max(5, Math.round(duckVol)));
+    try { ytPlayer.setVolume(target); } catch (_) {}
+    if (duckTimer) clearTimeout(duckTimer);
+    duckTimer = setTimeout(() => {
+      duckTimer = null;
+      if (ytReady && ytPlayer) {
+        try { ytPlayer.setVolume(userVolume); } catch (_) {}
+      }
+    }, Math.max(300, durationMs));
+  }
+
+  function fallbackStart() {
+    useFallback = true;
+    isPlaying = true;
+    pendingPlay = false;
+    if (window.HOANGMY_AUDIO && typeof window.HOANGMY_AUDIO.playGameBgm === "function") {
+      window.HOANGMY_AUDIO.playGameBgm();
+    } else if (window.HOANGMY_SOUND) {
+      window.HOANGMY_SOUND.startMusic();
+    }
+    notify();
   }
 
   function loadYouTubeAPI() {
@@ -82,11 +154,8 @@ window.HOANGMY_MUSIC = (function () {
     tag.onerror = function () {
       useFallback = true;
       notify();
-      if (pendingPlay && window.HOANGMY_SOUND) {
-        window.HOANGMY_SOUND.startMusic();
-        isPlaying = true;
-        pendingPlay = false;
-        notify();
+      if (pendingPlay) {
+        fallbackStart();
       }
     };
     document.head.appendChild(tag);
@@ -109,26 +178,29 @@ window.HOANGMY_MUSIC = (function () {
   function initPlayer() {
     if (ytPlayer) return;
     const targetId = ensureHiddenContainer();
+    const playerVars = {
+      autoplay: 0,
+      controls: 0,
+      disablekb: 1,
+      fs: 0,
+      modestbranding: 1,
+      playsinline: 1,
+      rel: 0
+    };
+    if (window.location.protocol && window.location.protocol.startsWith("http")) {
+      playerVars.origin = window.location.origin;
+    }
     try {
       ytPlayer = new window.YT.Player(targetId, {
         height: "1",
         width: "1",
         videoId: PLAYLIST[currentIndex].id,
-        playerVars: {
-          autoplay: 0,
-          controls: 0,
-          disablekb: 1,
-          fs: 0,
-          modestbranding: 1,
-          playsinline: 1,
-          rel: 0,
-          origin: window.location.origin
-        },
+        playerVars,
         events: {
           onReady: function () {
             ytReady = true;
             useFallback = false;
-            try { ytPlayer.setVolume(80); } catch (_) {}
+            try { ytPlayer.setVolume(userVolume); } catch (_) {}
             notify();
             if (pendingPlay) {
               pendingPlay = false;
@@ -141,7 +213,8 @@ window.HOANGMY_MUSIC = (function () {
               isPlaying = true;
               errorStreak = 0;
               useFallback = false;
-              if (window.HOANGMY_SOUND && window.HOANGMY_SOUND.isMusicPlaying()) {
+              // Chỉ tự tắt HOANGMY_SOUND ở trang minigame.html khi không có AudioCoordinator
+              if (!window.HOANGMY_AUDIO && window.HOANGMY_SOUND && window.HOANGMY_SOUND.isMusicPlaying()) {
                 window.HOANGMY_SOUND.stopMusic(false);
               }
               notify();
@@ -159,15 +232,12 @@ window.HOANGMY_MUSIC = (function () {
               notify();
               if (ytReady && ytPlayer && isPlaying) {
                 try { ytPlayer.loadVideoById(PLAYLIST[currentIndex].id); } catch (_) {}
+              } else if (ytReady && ytPlayer) {
+                try { ytPlayer.cueVideoById(PLAYLIST[currentIndex].id); } catch (_) {}
               }
             } else {
-              // All tracks failed/blocked -> gracefully fallback to built-in spring melody
-              useFallback = true;
-              if (window.HOANGMY_SOUND) {
-                window.HOANGMY_SOUND.startMusic();
-                isPlaying = true;
-              }
-              notify();
+              // Toàn bộ bài YouTube đều lỗi / bị chặn nhúng -> chuyển về nhạc nền ngũ cung xuân
+              fallbackStart();
             }
           }
         }
@@ -180,11 +250,7 @@ window.HOANGMY_MUSIC = (function () {
 
   function play() {
     if (useFallback) {
-      if (window.HOANGMY_SOUND) {
-        window.HOANGMY_SOUND.startMusic();
-        isPlaying = true;
-        notify();
-      }
+      fallbackStart();
       return;
     }
     if (!ytReady || !ytPlayer) {
@@ -195,23 +261,23 @@ window.HOANGMY_MUSIC = (function () {
       return;
     }
     try {
+      ytPlayer.setVolume(userVolume);
       ytPlayer.playVideo();
       isPlaying = true;
       notify();
     } catch (_) {
-      useFallback = true;
-      if (window.HOANGMY_SOUND) {
-        window.HOANGMY_SOUND.startMusic();
-        isPlaying = true;
-      }
-      notify();
+      fallbackStart();
     }
   }
 
   function pause() {
     pendingPlay = false;
     isPlaying = false;
-    if (window.HOANGMY_SOUND && window.HOANGMY_SOUND.isMusicPlaying()) {
+    if (duckTimer) {
+      clearTimeout(duckTimer);
+      duckTimer = null;
+    }
+    if ((useFallback || !window.HOANGMY_AUDIO) && window.HOANGMY_SOUND && window.HOANGMY_SOUND.isMusicPlaying()) {
       window.HOANGMY_SOUND.stopMusic(false);
     }
     if (ytReady && ytPlayer) {
@@ -223,7 +289,11 @@ window.HOANGMY_MUSIC = (function () {
   function stop() {
     pendingPlay = false;
     isPlaying = false;
-    if (window.HOANGMY_SOUND && window.HOANGMY_SOUND.isMusicPlaying()) {
+    if (duckTimer) {
+      clearTimeout(duckTimer);
+      duckTimer = null;
+    }
+    if ((useFallback || !window.HOANGMY_AUDIO) && window.HOANGMY_SOUND && window.HOANGMY_SOUND.isMusicPlaying()) {
       window.HOANGMY_SOUND.stopMusic(false);
     }
     if (ytReady && ytPlayer) {
@@ -251,11 +321,8 @@ window.HOANGMY_MUSIC = (function () {
     errorStreak = 0;
 
     if (useFallback) {
-      if (shouldPlay && window.HOANGMY_SOUND) {
-        window.HOANGMY_SOUND.startMusic();
-        isPlaying = true;
-      }
-      notify();
+      if (shouldPlay) fallbackStart();
+      else notify();
       return;
     }
 
@@ -269,6 +336,7 @@ window.HOANGMY_MUSIC = (function () {
 
     try {
       if (shouldPlay) {
+        ytPlayer.setVolume(userVolume);
         ytPlayer.loadVideoById(PLAYLIST[currentIndex].id);
         isPlaying = true;
       } else {
@@ -309,6 +377,9 @@ window.HOANGMY_MUSIC = (function () {
     togglePlay,
     selectTrack,
     next,
-    prev
+    prev,
+    setVolume,
+    getVolume,
+    duck
   };
 })();

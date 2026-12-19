@@ -17,7 +17,7 @@ window.HOANGMY_PRODUCTS = [
     "color": "do",
     "tier": "pho-thong",
     "tags": [],
-    "image": "assets/products/LX01.jpg"
+    "image": "assets/products/LX01.jpg?v=hd2048"
   },
   {
     "stt": 2,
@@ -35,7 +35,7 @@ window.HOANGMY_PRODUCTS = [
     "color": "vang",
     "tier": "pho-thong",
     "tags": [],
-    "image": "assets/products/LX02.jpg"
+    "image": "assets/products/LX02.jpg?v=hd2048"
   },
   {
     "stt": 3,
@@ -59,7 +59,7 @@ window.HOANGMY_PRODUCTS = [
     "tags": [
       "Kèm túi giấy"
     ],
-    "image": "assets/products/LX03.jpg"
+    "image": "assets/products/LX03.jpg?v=hd2048"
   },
   {
     "stt": 4,
@@ -83,7 +83,7 @@ window.HOANGMY_PRODUCTS = [
     "tags": [
       "Kèm túi giấy"
     ],
-    "image": "assets/products/LX04.jpg"
+    "image": "assets/products/LX04.jpg?v=hd2048"
   },
   {
     "stt": 5,
@@ -107,7 +107,7 @@ window.HOANGMY_PRODUCTS = [
     "tags": [
       "Kèm túi giấy"
     ],
-    "image": "assets/products/LX05.jpg"
+    "image": "assets/products/LX05.jpg?v=hd2048"
   },
   {
     "stt": 6,
@@ -131,7 +131,7 @@ window.HOANGMY_PRODUCTS = [
     "tags": [
       "Kèm túi giấy"
     ],
-    "image": "assets/products/LX06.jpg"
+    "image": "assets/products/LX06.jpg?v=hd2048"
   },
   {
     "stt": 7,
@@ -154,7 +154,7 @@ window.HOANGMY_PRODUCTS = [
     "color": "do",
     "tier": "chu-luc",
     "tags": [],
-    "image": "assets/products/LX07.jpg"
+    "image": "assets/products/LX07.jpg?v=hd2048"
   },
   {
     "stt": 8,
@@ -177,7 +177,7 @@ window.HOANGMY_PRODUCTS = [
     "color": "vang",
     "tier": "chu-luc",
     "tags": [],
-    "image": "assets/products/LX08.jpg"
+    "image": "assets/products/LX08.jpg?v=hd2048"
   },
   {
     "stt": 9,
@@ -200,7 +200,7 @@ window.HOANGMY_PRODUCTS = [
     "color": "xanh-duong",
     "tier": "chu-luc",
     "tags": [],
-    "image": "assets/products/LX09.jpg"
+    "image": "assets/products/LX09.jpg?v=hd2048"
   },
   {
     "stt": 10,
@@ -223,7 +223,7 @@ window.HOANGMY_PRODUCTS = [
     "color": "trang",
     "tier": "chu-luc",
     "tags": [],
-    "image": "assets/products/LX10.jpg"
+    "image": "assets/products/LX10.jpg?v=hd2048"
   },
   {
     "stt": 11,
@@ -249,7 +249,7 @@ window.HOANGMY_PRODUCTS = [
     "color": "do",
     "tier": "chu-luc",
     "tags": [],
-    "image": "assets/products/LX11.jpg"
+    "image": "assets/products/LX11.jpg?v=hd2048"
   },
   {
     "stt": 12,
@@ -275,7 +275,7 @@ window.HOANGMY_PRODUCTS = [
     "color": "vang",
     "tier": "chu-luc",
     "tags": [],
-    "image": "assets/products/LX12.jpg"
+    "image": "assets/products/LX12.jpg?v=hd2048"
   },
   {
     "stt": 13,
@@ -301,7 +301,7 @@ window.HOANGMY_PRODUCTS = [
     "color": "xanh-duong",
     "tier": "chu-luc",
     "tags": [],
-    "image": "assets/products/LX13.jpg"
+    "image": "assets/products/LX13.jpg?v=hd2048"
   },
   {
     "stt": 14,
@@ -327,7 +327,7 @@ window.HOANGMY_PRODUCTS = [
     "color": "xanh-la",
     "tier": "chu-luc",
     "tags": [],
-    "image": "assets/products/LX14.jpg"
+    "image": "assets/products/LX14.jpg?v=hd2048"
   },
   {
     "stt": 15,
@@ -353,7 +353,7 @@ window.HOANGMY_PRODUCTS = [
     "color": "do",
     "tier": "pho-thong",
     "tags": [],
-    "image": "assets/products/LX15.jpg"
+    "image": "assets/products/LX15.jpg?v=hd2048"
   },
   {
     "stt": 16,
@@ -379,7 +379,7 @@ window.HOANGMY_PRODUCTS = [
     "color": "vang",
     "tier": "pho-thong",
     "tags": [],
-    "image": "assets/products/LX16.jpg"
+    "image": "assets/products/LX16.jpg?v=hd2048"
   },
   {
     "stt": 17,
@@ -405,7 +405,7 @@ window.HOANGMY_PRODUCTS = [
     "color": "xanh-duong",
     "tier": "pho-thong",
     "tags": [],
-    "image": "assets/products/LX17.jpg"
+    "image": "assets/products/LX17.jpg?v=hd2048"
   },
   {
     "stt": 18,
@@ -431,7 +431,7 @@ window.HOANGMY_PRODUCTS = [
     "color": "xanh-la",
     "tier": "pho-thong",
     "tags": [],
-    "image": "assets/products/LX18.jpg"
+    "image": "assets/products/LX18.jpg?v=hd2048"
   },
   {
     "stt": 19,
@@ -457,7 +457,7 @@ window.HOANGMY_PRODUCTS = [
     "color": "trang",
     "tier": "pho-thong",
     "tags": [],
-    "image": "assets/products/LX19.jpg"
+    "image": "assets/products/LX19.jpg?v=hd2048"
   },
   {
     "stt": 20,
@@ -480,7 +480,7 @@ window.HOANGMY_PRODUCTS = [
     "tags": [
       "Kèm túi giấy"
     ],
-    "image": "assets/products/LX20.jpg"
+    "image": "assets/products/LX20.jpg?v=hd2048"
   },
   {
     "stt": 21,
@@ -503,7 +503,7 @@ window.HOANGMY_PRODUCTS = [
     "tags": [
       "Kèm túi giấy"
     ],
-    "image": "assets/products/LX21.jpg"
+    "image": "assets/products/LX21.jpg?v=hd2048"
   },
   {
     "stt": 22,
@@ -526,7 +526,7 @@ window.HOANGMY_PRODUCTS = [
     "tags": [
       "Kèm túi giấy"
     ],
-    "image": "assets/products/LX22.jpg"
+    "image": "assets/products/LX22.jpg?v=hd2048"
   },
   {
     "stt": 23,
@@ -551,7 +551,7 @@ window.HOANGMY_PRODUCTS = [
       "Rượu ngoại VIP",
       "Kèm túi giấy"
     ],
-    "image": "assets/products/LX23.jpg"
+    "image": "assets/products/LX23.jpg?v=hd2048"
   },
   {
     "stt": 24,
@@ -576,7 +576,7 @@ window.HOANGMY_PRODUCTS = [
     "tags": [
       "Kèm túi giấy"
     ],
-    "image": "assets/products/LX24.jpg"
+    "image": "assets/products/LX24.jpg?v=hd2048"
   },
   {
     "stt": 25,
@@ -602,7 +602,7 @@ window.HOANGMY_PRODUCTS = [
     "tags": [
       "Kèm túi giấy"
     ],
-    "image": "assets/products/LX25.jpg"
+    "image": "assets/products/LX25.jpg?v=hd2048"
   },
   {
     "stt": 26,
@@ -626,7 +626,7 @@ window.HOANGMY_PRODUCTS = [
     "color": "do",
     "tier": "chu-luc",
     "tags": [],
-    "image": "assets/products/LX26.jpg"
+    "image": "assets/products/LX26.jpg?v=hd2048"
   },
   {
     "stt": 27,
@@ -650,7 +650,7 @@ window.HOANGMY_PRODUCTS = [
     "color": "vang",
     "tier": "chu-luc",
     "tags": [],
-    "image": "assets/products/LX27.jpg"
+    "image": "assets/products/LX27.jpg?v=hd2048"
   },
   {
     "stt": 28,
@@ -674,7 +674,7 @@ window.HOANGMY_PRODUCTS = [
     "color": "xanh-duong",
     "tier": "chu-luc",
     "tags": [],
-    "image": "assets/products/LX28.jpg"
+    "image": "assets/products/LX28.jpg?v=hd2048"
   },
   {
     "stt": 29,
@@ -698,7 +698,7 @@ window.HOANGMY_PRODUCTS = [
     "color": "vang",
     "tier": "chu-luc",
     "tags": [],
-    "image": "assets/products/LX29.jpg"
+    "image": "assets/products/LX29.jpg?v=hd2048"
   },
   {
     "stt": 30,
@@ -726,7 +726,7 @@ window.HOANGMY_PRODUCTS = [
       "Sức khỏe cao cấp",
       "Kèm túi giấy"
     ],
-    "image": "assets/products/LX30.jpg"
+    "image": "assets/products/LX30.jpg?v=hd2048"
   },
   {
     "stt": 31,
@@ -750,7 +750,7 @@ window.HOANGMY_PRODUCTS = [
     "tags": [
       "Kèm túi giấy"
     ],
-    "image": "assets/products/LX31.jpg"
+    "image": "assets/products/LX31.jpg?v=hd2048"
   },
   {
     "stt": 32,
@@ -775,7 +775,7 @@ window.HOANGMY_PRODUCTS = [
     "tags": [
       "Kèm túi giấy"
     ],
-    "image": "assets/products/LX32.jpg"
+    "image": "assets/products/LX32.jpg?v=hd2048"
   },
   {
     "stt": 33,
@@ -799,7 +799,7 @@ window.HOANGMY_PRODUCTS = [
     "color": "do",
     "tier": "pho-thong",
     "tags": [],
-    "image": "assets/products/LX33.jpg"
+    "image": "assets/products/LX33.jpg?v=hd2048"
   },
   {
     "stt": 34,
@@ -823,7 +823,7 @@ window.HOANGMY_PRODUCTS = [
     "color": "vang",
     "tier": "pho-thong",
     "tags": [],
-    "image": "assets/products/LX34.jpg"
+    "image": "assets/products/LX34.jpg?v=hd2048"
   },
   {
     "stt": 35,
@@ -847,7 +847,7 @@ window.HOANGMY_PRODUCTS = [
     "color": "xanh-duong",
     "tier": "pho-thong",
     "tags": [],
-    "image": "assets/products/LX35.jpg"
+    "image": "assets/products/LX35.jpg?v=hd2048"
   },
   {
     "stt": 36,
@@ -871,7 +871,7 @@ window.HOANGMY_PRODUCTS = [
     "color": "xanh-la",
     "tier": "pho-thong",
     "tags": [],
-    "image": "assets/products/LX36.jpg"
+    "image": "assets/products/LX36.jpg?v=hd2048"
   },
   {
     "stt": 37,
@@ -897,7 +897,7 @@ window.HOANGMY_PRODUCTS = [
     "color": "da-sac",
     "tier": "chu-luc",
     "tags": [],
-    "image": "assets/products/LX37.jpg"
+    "image": "assets/products/LX37.jpg?v=hd2048"
   },
   {
     "stt": 38,
@@ -923,7 +923,7 @@ window.HOANGMY_PRODUCTS = [
     "color": "da-sac",
     "tier": "chu-luc",
     "tags": [],
-    "image": "assets/products/LX38.jpg"
+    "image": "assets/products/LX38.jpg?v=hd2048"
   },
   {
     "stt": 39,
@@ -949,7 +949,7 @@ window.HOANGMY_PRODUCTS = [
     "color": "da-sac",
     "tier": "chu-luc",
     "tags": [],
-    "image": "assets/products/LX39.jpg"
+    "image": "assets/products/LX39.jpg?v=hd2048"
   },
   {
     "stt": 40,
@@ -974,7 +974,7 @@ window.HOANGMY_PRODUCTS = [
     "tags": [
       "Kèm túi giấy"
     ],
-    "image": "assets/products/LX40.jpg"
+    "image": "assets/products/LX40.jpg?v=hd2048"
   },
   {
     "stt": 41,
@@ -1000,7 +1000,7 @@ window.HOANGMY_PRODUCTS = [
       "Vang nhập khẩu",
       "Kèm túi giấy"
     ],
-    "image": "assets/products/LX41.jpg"
+    "image": "assets/products/LX41.jpg?v=hd2048"
   },
   {
     "stt": 42,
@@ -1026,7 +1026,7 @@ window.HOANGMY_PRODUCTS = [
     "tags": [
       "Sức khỏe cao cấp"
     ],
-    "image": "assets/products/LX42.jpg"
+    "image": "assets/products/LX42.jpg?v=hd2048"
   },
   {
     "stt": 43,
@@ -1052,7 +1052,7 @@ window.HOANGMY_PRODUCTS = [
     "tags": [
       "Sức khỏe cao cấp"
     ],
-    "image": "assets/products/LX43.jpg"
+    "image": "assets/products/LX43.jpg?v=hd2048"
   },
   {
     "stt": 44,
@@ -1078,7 +1078,7 @@ window.HOANGMY_PRODUCTS = [
     "tags": [
       "Sức khỏe cao cấp"
     ],
-    "image": "assets/products/LX44.jpg"
+    "image": "assets/products/LX44.jpg?v=hd2048"
   },
   {
     "stt": 45,
@@ -1104,7 +1104,7 @@ window.HOANGMY_PRODUCTS = [
     "color": "do",
     "tier": "chu-luc",
     "tags": [],
-    "image": "assets/products/LX45.jpg"
+    "image": "assets/products/LX45.jpg?v=hd2048"
   },
   {
     "stt": 46,
@@ -1130,7 +1130,7 @@ window.HOANGMY_PRODUCTS = [
     "color": "vang",
     "tier": "chu-luc",
     "tags": [],
-    "image": "assets/products/LX46.jpg"
+    "image": "assets/products/LX46.jpg?v=hd2048"
   },
   {
     "stt": 47,
@@ -1156,7 +1156,7 @@ window.HOANGMY_PRODUCTS = [
     "color": "xanh-la",
     "tier": "chu-luc",
     "tags": [],
-    "image": "assets/products/LX47.jpg"
+    "image": "assets/products/LX47.jpg?v=hd2048"
   },
   {
     "stt": 48,
@@ -1183,7 +1183,7 @@ window.HOANGMY_PRODUCTS = [
       "Vang nhập khẩu",
       "Kèm túi giấy"
     ],
-    "image": "assets/products/LX48.jpg"
+    "image": "assets/products/LX48.jpg?v=hd2048"
   },
   {
     "stt": 49,
@@ -1213,7 +1213,7 @@ window.HOANGMY_PRODUCTS = [
       "Sức khỏe cao cấp",
       "Kèm túi giấy"
     ],
-    "image": "assets/products/LX49.jpg"
+    "image": "assets/products/LX49.jpg?v=hd2048"
   },
   {
     "stt": 50,
@@ -1239,7 +1239,7 @@ window.HOANGMY_PRODUCTS = [
     "tags": [
       "Vang nhập khẩu"
     ],
-    "image": "assets/products/LX50.jpg"
+    "image": "assets/products/LX50.jpg?v=hd2048"
   },
   {
     "stt": 51,
@@ -1266,7 +1266,7 @@ window.HOANGMY_PRODUCTS = [
       "Rượu ngoại VIP",
       "Kèm túi giấy"
     ],
-    "image": "assets/products/LX51.jpg"
+    "image": "assets/products/LX51.jpg?v=hd2048"
   },
   {
     "stt": 52,
@@ -1293,7 +1293,7 @@ window.HOANGMY_PRODUCTS = [
       "Rượu ngoại VIP",
       "Kèm túi giấy"
     ],
-    "image": "assets/products/LX52.jpg"
+    "image": "assets/products/LX52.jpg?v=hd2048"
   },
   {
     "stt": 53,
@@ -1318,7 +1318,7 @@ window.HOANGMY_PRODUCTS = [
     "color": "do",
     "tier": "chu-luc",
     "tags": [],
-    "image": "assets/products/LX53.jpg"
+    "image": "assets/products/LX53.jpg?v=hd2048"
   },
   {
     "stt": 54,
@@ -1343,7 +1343,7 @@ window.HOANGMY_PRODUCTS = [
     "color": "vang",
     "tier": "chu-luc",
     "tags": [],
-    "image": "assets/products/LX54.jpg"
+    "image": "assets/products/LX54.jpg?v=hd2048"
   },
   {
     "stt": 55,
@@ -1368,7 +1368,7 @@ window.HOANGMY_PRODUCTS = [
     "color": "xanh-duong",
     "tier": "chu-luc",
     "tags": [],
-    "image": "assets/products/LX55.jpg"
+    "image": "assets/products/LX55.jpg?v=hd2048"
   },
   {
     "stt": 56,
@@ -1393,7 +1393,7 @@ window.HOANGMY_PRODUCTS = [
     "color": "xanh-la",
     "tier": "chu-luc",
     "tags": [],
-    "image": "assets/products/LX56.jpg"
+    "image": "assets/products/LX56.jpg?v=hd2048"
   },
   {
     "stt": 57,
@@ -1414,7 +1414,7 @@ window.HOANGMY_PRODUCTS = [
     "color": "do",
     "tier": "pho-thong",
     "tags": [],
-    "image": "assets/products/LX57.jpg"
+    "image": "assets/products/LX57.jpg?v=hd2048"
   },
   {
     "stt": 58,
@@ -1435,7 +1435,7 @@ window.HOANGMY_PRODUCTS = [
     "color": "vang",
     "tier": "pho-thong",
     "tags": [],
-    "image": "assets/products/LX58.jpg"
+    "image": "assets/products/LX58.jpg?v=hd2048"
   },
   {
     "stt": 59,
@@ -1467,7 +1467,7 @@ window.HOANGMY_PRODUCTS = [
       "Vang nhập khẩu",
       "Sức khỏe cao cấp"
     ],
-    "image": "assets/products/LX59.jpg"
+    "image": "assets/products/LX59.jpg?v=hd2048"
   },
   {
     "stt": 60,
@@ -1499,7 +1499,7 @@ window.HOANGMY_PRODUCTS = [
       "Vang nhập khẩu",
       "Sức khỏe cao cấp"
     ],
-    "image": "assets/products/LX60.jpg"
+    "image": "assets/products/LX60.jpg?v=hd2048"
   },
   {
     "stt": 61,
@@ -1524,7 +1524,7 @@ window.HOANGMY_PRODUCTS = [
     "color": "do",
     "tier": "chu-luc",
     "tags": [],
-    "image": "assets/products/LX61.jpg"
+    "image": "assets/products/LX61.jpg?v=hd2048"
   },
   {
     "stt": 62,
@@ -1549,7 +1549,7 @@ window.HOANGMY_PRODUCTS = [
     "color": "vang",
     "tier": "chu-luc",
     "tags": [],
-    "image": "assets/products/LX62.jpg"
+    "image": "assets/products/LX62.jpg?v=hd2048"
   },
   {
     "stt": 63,
@@ -1574,7 +1574,7 @@ window.HOANGMY_PRODUCTS = [
     "color": "xanh-duong",
     "tier": "chu-luc",
     "tags": [],
-    "image": "assets/products/LX63.jpg"
+    "image": "assets/products/LX63.jpg?v=hd2048"
   },
   {
     "stt": 64,
@@ -1599,7 +1599,7 @@ window.HOANGMY_PRODUCTS = [
     "color": "xanh-la",
     "tier": "chu-luc",
     "tags": [],
-    "image": "assets/products/LX64.jpg"
+    "image": "assets/products/LX64.jpg?v=hd2048"
   },
   {
     "stt": 65,
@@ -1625,7 +1625,7 @@ window.HOANGMY_PRODUCTS = [
     "tags": [
       "Sức khỏe cao cấp"
     ],
-    "image": "assets/products/LX65.jpg"
+    "image": "assets/products/LX65.jpg?v=hd2048"
   },
   {
     "stt": 66,
@@ -1651,7 +1651,7 @@ window.HOANGMY_PRODUCTS = [
     "tags": [
       "Sức khỏe cao cấp"
     ],
-    "image": "assets/products/LX66.jpg"
+    "image": "assets/products/LX66.jpg?v=hd2048"
   },
   {
     "stt": 67,
@@ -1677,7 +1677,7 @@ window.HOANGMY_PRODUCTS = [
     "tags": [
       "Sức khỏe cao cấp"
     ],
-    "image": "assets/products/LX67.jpg"
+    "image": "assets/products/LX67.jpg?v=hd2048"
   },
   {
     "stt": 68,
@@ -1702,7 +1702,7 @@ window.HOANGMY_PRODUCTS = [
       "Vang nhập khẩu",
       "Kèm túi giấy"
     ],
-    "image": "assets/products/LX68.jpg"
+    "image": "assets/products/LX68.jpg?v=hd2048"
   },
   {
     "stt": 69,
@@ -1727,7 +1727,7 @@ window.HOANGMY_PRODUCTS = [
       "Vang nhập khẩu",
       "Kèm túi giấy"
     ],
-    "image": "assets/products/LX69.jpg"
+    "image": "assets/products/LX69.jpg?v=hd2048"
   },
   {
     "stt": 70,
@@ -1752,7 +1752,7 @@ window.HOANGMY_PRODUCTS = [
       "Vang nhập khẩu",
       "Kèm túi giấy"
     ],
-    "image": "assets/products/LX70.jpg"
+    "image": "assets/products/LX70.jpg?v=hd2048"
   },
   {
     "stt": 71,
@@ -1778,7 +1778,7 @@ window.HOANGMY_PRODUCTS = [
     "color": "do",
     "tier": "chu-luc",
     "tags": [],
-    "image": "assets/products/LX71.jpg"
+    "image": "assets/products/LX71.jpg?v=hd2048"
   },
   {
     "stt": 72,
@@ -1804,7 +1804,7 @@ window.HOANGMY_PRODUCTS = [
     "color": "vang",
     "tier": "chu-luc",
     "tags": [],
-    "image": "assets/products/LX72.jpg"
+    "image": "assets/products/LX72.jpg?v=hd2048"
   },
   {
     "stt": 73,
@@ -1830,7 +1830,7 @@ window.HOANGMY_PRODUCTS = [
     "color": "xanh-duong",
     "tier": "chu-luc",
     "tags": [],
-    "image": "assets/products/LX73.jpg"
+    "image": "assets/products/LX73.jpg?v=hd2048"
   },
   {
     "stt": 74,
@@ -1856,7 +1856,7 @@ window.HOANGMY_PRODUCTS = [
     "color": "xanh-la",
     "tier": "chu-luc",
     "tags": [],
-    "image": "assets/products/LX74.jpg"
+    "image": "assets/products/LX74.jpg?v=hd2048"
   },
   {
     "stt": 75,
@@ -1883,7 +1883,7 @@ window.HOANGMY_PRODUCTS = [
     "tags": [
       "Sức khỏe cao cấp"
     ],
-    "image": "assets/products/LX75.jpg"
+    "image": "assets/products/LX75.jpg?v=hd2048"
   },
   {
     "stt": 76,
@@ -1910,7 +1910,7 @@ window.HOANGMY_PRODUCTS = [
     "tags": [
       "Sức khỏe cao cấp"
     ],
-    "image": "assets/products/LX76.jpg"
+    "image": "assets/products/LX76.jpg?v=hd2048"
   },
   {
     "stt": 77,
@@ -1937,7 +1937,7 @@ window.HOANGMY_PRODUCTS = [
     "tags": [
       "Sức khỏe cao cấp"
     ],
-    "image": "assets/products/LX77.jpg"
+    "image": "assets/products/LX77.jpg?v=hd2048"
   },
   {
     "stt": 78,
@@ -1965,7 +1965,7 @@ window.HOANGMY_PRODUCTS = [
     "tags": [
       "Rượu ngoại VIP"
     ],
-    "image": "assets/products/LX78.jpg"
+    "image": "assets/products/LX78.jpg?v=hd2048"
   },
   {
     "stt": 79,
@@ -1990,7 +1990,7 @@ window.HOANGMY_PRODUCTS = [
     "color": "do",
     "tier": "chu-luc",
     "tags": [],
-    "image": "assets/products/LX79.jpg"
+    "image": "assets/products/LX79.jpg?v=hd2048"
   },
   {
     "stt": 80,
@@ -2015,7 +2015,7 @@ window.HOANGMY_PRODUCTS = [
     "color": "vang",
     "tier": "chu-luc",
     "tags": [],
-    "image": "assets/products/LX80.jpg"
+    "image": "assets/products/LX80.jpg?v=hd2048"
   },
   {
     "stt": 81,
@@ -2040,7 +2040,7 @@ window.HOANGMY_PRODUCTS = [
     "color": "xanh-duong",
     "tier": "chu-luc",
     "tags": [],
-    "image": "assets/products/LX81.jpg"
+    "image": "assets/products/LX81.jpg?v=hd2048"
   },
   {
     "stt": 82,
@@ -2065,7 +2065,7 @@ window.HOANGMY_PRODUCTS = [
     "color": "xanh-la",
     "tier": "chu-luc",
     "tags": [],
-    "image": "assets/products/LX82.jpg"
+    "image": "assets/products/LX82.jpg?v=hd2048"
   },
   {
     "stt": 83,
@@ -2092,7 +2092,7 @@ window.HOANGMY_PRODUCTS = [
     "tags": [
       "Vang nhập khẩu"
     ],
-    "image": "assets/products/LX83.jpg"
+    "image": "assets/products/LX83.jpg?v=hd2048"
   },
   {
     "stt": 84,
@@ -2119,7 +2119,7 @@ window.HOANGMY_PRODUCTS = [
     "tags": [
       "Vang nhập khẩu"
     ],
-    "image": "assets/products/LX84.jpg"
+    "image": "assets/products/LX84.jpg?v=hd2048"
   },
   {
     "stt": 85,
@@ -2146,7 +2146,7 @@ window.HOANGMY_PRODUCTS = [
       "Vang nhập khẩu",
       "Kèm túi giấy"
     ],
-    "image": "assets/products/LX85.jpg"
+    "image": "assets/products/LX85.jpg?v=hd2048"
   },
   {
     "stt": 86,
@@ -2171,7 +2171,7 @@ window.HOANGMY_PRODUCTS = [
     "tags": [
       "Rượu ngoại VIP"
     ],
-    "image": "assets/products/LX86.jpg"
+    "image": "assets/products/LX86.jpg?v=hd2048"
   },
   {
     "stt": 87,
@@ -2196,7 +2196,7 @@ window.HOANGMY_PRODUCTS = [
     "tags": [
       "Rượu ngoại VIP"
     ],
-    "image": "assets/products/LX87.jpg"
+    "image": "assets/products/LX87.jpg?v=hd2048"
   },
   {
     "stt": 88,
@@ -2219,7 +2219,7 @@ window.HOANGMY_PRODUCTS = [
     "tags": [
       "Kèm túi giấy"
     ],
-    "image": "assets/products/LX88.jpg"
+    "image": "assets/products/LX88.jpg?v=hd2048"
   },
   {
     "stt": 89,
@@ -2244,7 +2244,7 @@ window.HOANGMY_PRODUCTS = [
     "color": "do",
     "tier": "chu-luc",
     "tags": [],
-    "image": "assets/products/LX89.jpg"
+    "image": "assets/products/LX89.jpg?v=hd2048"
   },
   {
     "stt": 90,
@@ -2269,7 +2269,7 @@ window.HOANGMY_PRODUCTS = [
     "color": "vang",
     "tier": "chu-luc",
     "tags": [],
-    "image": "assets/products/LX90.jpg"
+    "image": "assets/products/LX90.jpg?v=hd2048"
   },
   {
     "stt": 91,
@@ -2294,7 +2294,7 @@ window.HOANGMY_PRODUCTS = [
     "color": "xanh-duong",
     "tier": "chu-luc",
     "tags": [],
-    "image": "assets/products/LX91.jpg"
+    "image": "assets/products/LX91.jpg?v=hd2048"
   },
   {
     "stt": 92,
@@ -2314,7 +2314,7 @@ window.HOANGMY_PRODUCTS = [
     "color": "do",
     "tier": "pho-thong",
     "tags": [],
-    "image": "assets/products/LX92.jpg"
+    "image": "assets/products/LX92.jpg?v=hd2048"
   },
   {
     "stt": 93,
@@ -2334,7 +2334,7 @@ window.HOANGMY_PRODUCTS = [
     "color": "vang",
     "tier": "pho-thong",
     "tags": [],
-    "image": "assets/products/LX93.jpg"
+    "image": "assets/products/LX93.jpg?v=hd2048"
   },
   {
     "stt": 94,
@@ -2354,7 +2354,7 @@ window.HOANGMY_PRODUCTS = [
     "color": "xanh-duong",
     "tier": "pho-thong",
     "tags": [],
-    "image": "assets/products/LX94.jpg"
+    "image": "assets/products/LX94.jpg?v=hd2048"
   },
   {
     "stt": 95,
@@ -2379,7 +2379,7 @@ window.HOANGMY_PRODUCTS = [
     "tags": [
       "Kèm túi giấy"
     ],
-    "image": "assets/products/LX95.jpg"
+    "image": "assets/products/LX95.jpg?v=hd2048"
   },
   {
     "stt": 96,
@@ -2404,7 +2404,7 @@ window.HOANGMY_PRODUCTS = [
       "Rượu ngoại VIP",
       "Kèm túi giấy"
     ],
-    "image": "assets/products/LX96.jpg"
+    "image": "assets/products/LX96.jpg?v=hd2048"
   },
   {
     "stt": 97,
@@ -2429,7 +2429,7 @@ window.HOANGMY_PRODUCTS = [
       "Rượu ngoại VIP",
       "Kèm túi giấy"
     ],
-    "image": "assets/products/LX97.jpg"
+    "image": "assets/products/LX97.jpg?v=hd2048"
   },
   {
     "stt": 98,
@@ -2454,7 +2454,7 @@ window.HOANGMY_PRODUCTS = [
     "tags": [
       "Rượu ngoại VIP"
     ],
-    "image": "assets/products/LX98.jpg"
+    "image": "assets/products/LX98.jpg?v=hd2048"
   },
   {
     "stt": 99,
@@ -2480,7 +2480,7 @@ window.HOANGMY_PRODUCTS = [
     "tags": [
       "Kèm túi giấy"
     ],
-    "image": "assets/products/LX99.jpg"
+    "image": "assets/products/LX99.jpg?v=hd2048"
   },
   {
     "stt": 100,
@@ -2506,7 +2506,7 @@ window.HOANGMY_PRODUCTS = [
     "tags": [
       "Kèm túi giấy"
     ],
-    "image": "assets/products/LX100.jpg"
+    "image": "assets/products/LX100.jpg?v=hd2048"
   },
   {
     "stt": 101,
@@ -2534,7 +2534,7 @@ window.HOANGMY_PRODUCTS = [
       "Rượu ngoại VIP",
       "Sức khỏe cao cấp"
     ],
-    "image": "assets/products/LX101.jpg"
+    "image": "assets/products/LX101.jpg?v=hd2048"
   },
   {
     "stt": 102,
@@ -2562,7 +2562,7 @@ window.HOANGMY_PRODUCTS = [
       "Rượu ngoại VIP",
       "Sức khỏe cao cấp"
     ],
-    "image": "assets/products/LX102.jpg"
+    "image": "assets/products/LX102.jpg?v=hd2048"
   },
   {
     "stt": 103,
@@ -2588,7 +2588,7 @@ window.HOANGMY_PRODUCTS = [
     "tags": [
       "Kèm túi giấy"
     ],
-    "image": "assets/products/LX103.jpg"
+    "image": "assets/products/LX103.jpg?v=hd2048"
   },
   {
     "stt": 104,
@@ -2615,7 +2615,7 @@ window.HOANGMY_PRODUCTS = [
     "tags": [
       "Sức khỏe cao cấp"
     ],
-    "image": "assets/products/LX104.jpg"
+    "image": "assets/products/LX104.jpg?v=hd2048"
   },
   {
     "stt": 105,
@@ -2640,7 +2640,7 @@ window.HOANGMY_PRODUCTS = [
     "color": "da-sac",
     "tier": "cao-cap",
     "tags": [],
-    "image": "assets/products/LX105.jpg"
+    "image": "assets/products/LX105.jpg?v=hd2048"
   },
   {
     "stt": 106,
@@ -2670,7 +2670,7 @@ window.HOANGMY_PRODUCTS = [
       "Sức khỏe cao cấp",
       "Kèm túi giấy"
     ],
-    "image": "assets/products/LX106.jpg"
+    "image": "assets/products/LX106.jpg?v=hd2048"
   },
   {
     "stt": 107,
@@ -2694,7 +2694,7 @@ window.HOANGMY_PRODUCTS = [
     "color": "da-sac",
     "tier": "cao-cap",
     "tags": [],
-    "image": "assets/products/LX107.jpg"
+    "image": "assets/products/LX107.jpg?v=hd2048"
   },
   {
     "stt": 108,
@@ -2721,7 +2721,7 @@ window.HOANGMY_PRODUCTS = [
       "Vang nhập khẩu",
       "Kèm túi giấy"
     ],
-    "image": "assets/products/LX108.jpg"
+    "image": "assets/products/LX108.jpg?v=hd2048"
   },
   {
     "stt": 109,
@@ -2747,7 +2747,7 @@ window.HOANGMY_PRODUCTS = [
     "color": "do",
     "tier": "chu-luc",
     "tags": [],
-    "image": "assets/products/LX109.jpg"
+    "image": "assets/products/LX109.jpg?v=hd2048"
   },
   {
     "stt": 110,
@@ -2773,7 +2773,7 @@ window.HOANGMY_PRODUCTS = [
     "color": "vang",
     "tier": "chu-luc",
     "tags": [],
-    "image": "assets/products/LX110.jpg"
+    "image": "assets/products/LX110.jpg?v=hd2048"
   },
   {
     "stt": 111,
@@ -2799,7 +2799,7 @@ window.HOANGMY_PRODUCTS = [
     "color": "xanh-duong",
     "tier": "chu-luc",
     "tags": [],
-    "image": "assets/products/LX111.jpg"
+    "image": "assets/products/LX111.jpg?v=hd2048"
   },
   {
     "stt": 112,
@@ -2825,6 +2825,6 @@ window.HOANGMY_PRODUCTS = [
     "color": "xanh-la",
     "tier": "chu-luc",
     "tags": [],
-    "image": "assets/products/LX112.jpg"
+    "image": "assets/products/LX112.jpg?v=hd2048"
   }
 ];
