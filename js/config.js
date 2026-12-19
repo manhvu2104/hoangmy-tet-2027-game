@@ -14,7 +14,7 @@ window.HOANGMY_CONFIG = {
   storageKeyCart: "hoangmy_tet2027_cart",
   // Google Sheet lưu Lead & Đơn hàng: https://docs.google.com/spreadsheets/d/1YirZYS2tArQYr8HRDQT_rMBideRSwCH1FKvarhaWckk/edit
   // Dán URL Web App từ Google Apps Script (file google-apps-script.gs) vào đây để tự động ghi dòng mới:
-  webhookUrl: "",
+  webhookUrl: "https://script.google.com/macros/s/AKfycbwO_AfPRh-90W9ERy8qglp_3-IbuHRCP7JqjWWd9xrrl77AF91RT5wKLQ2nKPWda3drDg/exec",
   defaultTurns: 1,
   needOptions: [
     "Biếu gia đình / Người thân",
