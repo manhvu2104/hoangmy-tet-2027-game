@@ -15,7 +15,51 @@ window.HOANGMY_CONFIG = {
   // Google Sheet lưu Lead & Đơn hàng: https://docs.google.com/spreadsheets/d/1YirZYS2tArQYr8HRDQT_rMBideRSwCH1FKvarhaWckk/edit
   // Dán URL Web App từ Google Apps Script (file google-apps-script.gs) vào đây để tự động ghi dòng mới:
   webhookUrl: "https://script.google.com/macros/s/AKfycbwO_AfPRh-90W9ERy8qglp_3-IbuHRCP7JqjWWd9xrrl77AF91RT5wKLQ2nKPWda3drDg/exec",
-  defaultTurns: 1,
+  defaultTurns: 2,
+  maxAutoTurns: 3,
+  regenIntervalHours: 4, // Tự cộng +1 lượt mỗi 4 giờ (tối đa 3 lượt tích lũy tự động)
+  missions: [
+    {
+      id: "daily-checkin",
+      icon: "☀️",
+      title: "Điểm danh đầu ngày",
+      desc: "Mỗi ngày mới vào gieo quẻ nhận ngay +1 lượt miễn phí.",
+      reward: 1,
+      type: "daily"
+    },
+    {
+      id: "view-product",
+      icon: "👀",
+      title: "Xem chi tiết 1 mẫu giỏ quà",
+      desc: "Bấm vào bất kỳ mẫu giỏ quà Tết 2027 nào để xem ảnh lớn & thành phần.",
+      reward: 1,
+      type: "auto"
+    },
+    {
+      id: "add-cart",
+      icon: "🛒",
+      title: "Thêm 1 giỏ quà vào giỏ hàng",
+      desc: "Chọn mẫu yêu thích để tính tổng tiền & tự trừ ưu đãi.",
+      reward: 1,
+      type: "auto"
+    },
+    {
+      id: "share-game",
+      icon: "📤",
+      title: "Chia sẻ game cho bạn bè",
+      desc: "Copy link & lời mời đăng lên Facebook / Threads / Zalo.",
+      reward: 1,
+      type: "action"
+    },
+    {
+      id: "visit-zalo",
+      icon: "💬",
+      title: "Ghé thăm Zalo Hoàng My",
+      desc: "Kết nối Zalo 0988845493 để được tư vấn mẫu đẹp & giá sỉ.",
+      reward: 1,
+      type: "action"
+    }
+  ],
   needOptions: [
     "Biếu gia đình / Người thân",
     "Biếu Sếp / Đối tác VIP",

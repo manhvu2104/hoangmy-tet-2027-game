@@ -1,16 +1,29 @@
-// Logic chính của Minigame "Gieo Quẻ Đinh Mùi 2027 · Hoàng My"
+// Logic chính của Minigame "Gieo Quẻ Đinh Mùi 2027 · Hoàng My" (v5)
 (function () {
   const CFG = window.HOANGMY_CONFIG;
   const PRODUCTS = window.HOANGMY_PRODUCTS || [];
   const FORTUNES = window.HOANGMY_FORTUNES || [];
   const SOUND = window.HOANGMY_SOUND;
+  const MUSIC = window.HOANGMY_MUSIC;
+  const FX = window.HOANGMY_FX;
   const CARD_GEN = window.HOANGMY_CARD_GEN;
 
   const isTestMode = new URLSearchParams(window.location.search).get("test") === "1";
+  const REGEN_MS = (CFG.regenIntervalHours || 4) * 3600 * 1000;
+  const MAX_AUTO_TURNS = CFG.maxAutoTurns || 3;
+
+  function todayKey() {
+    const d = new Date();
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  }
 
   // ====== STATE ======
   const state = {
-    turnsLeft: CFG.defaultTurns,
+    turnsLeft: CFG.defaultTurns || 2,
+    lastRegenAt: Date.now(),
+    lastDailyDate: "",
+    // missionStatus: { [id]: "ready" | "claimed" }
+    missionStatus: {},
     isShaking: false,
     currentFortune: null,
     currentPrize: null,
@@ -18,7 +31,7 @@
     currentGreeting: "",
     selectedNeed: CFG.needOptions[0],
     cart: [], // [{ code: "LX01", qty: 1 }, ...]
-    sharedBonusGranted: false,
+    musicUserStopped: false,
     catalogColor: "all",
     catalogTier: "all",
     catalogQuery: "",
@@ -26,12 +39,16 @@
     forceColor: "random"
   };
 
-  // Load persisted state & cart
+  // Load persisted state
   try {
     const saved = JSON.parse(localStorage.getItem(CFG.storageKeyState) || "null");
-    if (saved && typeof saved.turnsLeft === "number") {
-      state.turnsLeft = saved.turnsLeft;
-      state.sharedBonusGranted = Boolean(saved.sharedBonusGranted);
+    if (saved) {
+      if (typeof saved.turnsLeft === "number") state.turnsLeft = saved.turnsLeft;
+      if (typeof saved.lastRegenAt === "number") state.lastRegenAt = saved.lastRegenAt;
+      if (typeof saved.lastDailyDate === "string") state.lastDailyDate = saved.lastDailyDate;
+      if (saved.missionStatus && typeof saved.missionStatus === "object") {
+        state.missionStatus = saved.missionStatus;
+      }
     }
   } catch (_) {}
 
@@ -48,7 +65,9 @@
         CFG.storageKeyState,
         JSON.stringify({
           turnsLeft: state.turnsLeft,
-          sharedBonusGranted: state.sharedBonusGranted
+          lastRegenAt: state.lastRegenAt,
+          lastDailyDate: state.lastDailyDate,
+          missionStatus: state.missionStatus
         })
       );
     } catch (_) {}
@@ -81,6 +100,14 @@
   function formatVnd(amount) {
     const n = Math.max(0, Math.round(Number(amount) || 0));
     return n.toLocaleString("vi-VN") + "đ";
+  }
+
+  function formatDuration(ms) {
+    const totalSec = Math.max(0, Math.floor(ms / 1000));
+    const h = Math.floor(totalSec / 3600);
+    const m = Math.floor((totalSec % 3600) / 60);
+    const s = totalSec % 60;
+    return [h, m, s].map((v) => String(v).padStart(2, "0")).join(":");
   }
 
   // ====== DOM HELPERS ======
@@ -135,26 +162,234 @@
     $(id).hidden = true;
   }
 
-  function updateMusicButtonUI() {
-    const btn = $("btn-mute");
-    if (SOUND.isMusicPlaying()) {
-      btn.textContent = "🔊 Nhạc Xuân";
-      btn.classList.add("playing");
-    } else {
-      btn.textContent = "🔇 Bật nhạc";
-      btn.classList.remove("playing");
+  // ====== TURN REGENERATION & MISSIONS ======
+  function checkDailyResetAndRegen() {
+    let changed = false;
+    const today = todayKey();
+    if (state.lastDailyDate !== today) {
+      state.lastDailyDate = today;
+      // Mỗi ngày mới mở lại điểm danh đầu ngày & chia sẻ
+      delete state.missionStatus["daily-checkin"];
+      delete state.missionStatus["share-game"];
+      // Đảm bảo đầu ngày có ít nhất 1 lượt miễn phí
+      if (state.turnsLeft < 1) state.turnsLeft = 1;
+      changed = true;
     }
+
+    const now = Date.now();
+    if (state.turnsLeft < MAX_AUTO_TURNS) {
+      const elapsed = now - state.lastRegenAt;
+      if (elapsed >= REGEN_MS) {
+        const gained = Math.floor(elapsed / REGEN_MS);
+        state.turnsLeft = Math.min(MAX_AUTO_TURNS, state.turnsLeft + gained);
+        state.lastRegenAt = state.turnsLeft >= MAX_AUTO_TURNS ? now : state.lastRegenAt + gained * REGEN_MS;
+        changed = true;
+      }
+    } else {
+      state.lastRegenAt = now;
+    }
+
+    if (changed) {
+      saveState();
+      updateTurnsUI();
+      updateMissionBadges();
+    }
+    updateRegenCountdown();
+  }
+
+  function updateRegenCountdown() {
+    const el = $("regen-timer");
+    const noteEl = $("mission-regen-note");
+    if (state.turnsLeft >= MAX_AUTO_TURNS) {
+      const txt = `✨ Đã đủ ${state.turnsLeft} lượt sẵn sàng`;
+      if (el) el.textContent = txt;
+      if (noteEl) noteEl.textContent = txt;
+      return;
+    }
+    const remain = Math.max(0, REGEN_MS - (Date.now() - state.lastRegenAt));
+    const txt = `⏳ +1 lượt sau ${formatDuration(remain)}`;
+    if (el) el.textContent = txt;
+    if (noteEl) noteEl.textContent = txt;
+  }
+
+  function markMissionReady(missionId, silent) {
+    if (state.missionStatus[missionId] === "claimed" || state.missionStatus[missionId] === "ready") return;
+    state.missionStatus[missionId] = "ready";
+    saveState();
+    updateMissionBadges();
+    if (!$("modal-missions").hidden) renderMissions();
+    if (!silent) {
+      showToast("🎯 Đã hoàn thành nhiệm vụ! Bấm nhận thêm +1 lượt gieo.");
+    }
+  }
+
+  function claimMission(missionId) {
+    const m = (CFG.missions || []).find((x) => x.id === missionId);
+    if (!m) return;
+    if (state.missionStatus[missionId] === "claimed") return;
+
+    state.missionStatus[missionId] = "claimed";
+    state.turnsLeft += m.reward;
+    saveState();
+    updateTurnsUI();
+    updateMissionBadges();
+    renderMissions();
+    if (FX) FX.burstConfetti("low");
+    if (SOUND) SOUND.playSuccess();
+    showToast(`🎉 Nhận thành công +${m.reward} lượt gieo quẻ!`);
+  }
+
+  function getMissionStats() {
+    const list = CFG.missions || [];
+    const claimed = list.filter((m) => state.missionStatus[m.id] === "claimed").length;
+    const ready = list.filter((m) => state.missionStatus[m.id] === "ready").length;
+    const remaining = list.length - claimed;
+    return { total: list.length, claimed, ready, remaining };
+  }
+
+  function updateMissionBadges() {
+    const stats = getMissionStats();
+    const badge1 = $("missions-badge");
+    const badge2 = $("missions-badge-res");
+    const label = stats.ready > 0
+      ? `Nhận ${stats.ready} lượt!`
+      : stats.remaining > 0
+        ? `+${stats.remaining} lượt`
+        : "Đã xong ✓";
+    if (badge1) badge1.textContent = label;
+    if (badge2) badge2.textContent = label;
+  }
+
+  function renderMissions() {
+    const listEl = $("missions-list");
+    if (!listEl) return;
+    const missions = CFG.missions || [];
+    const stats = getMissionStats();
+
+    $("mission-progress-text").textContent = `Đã nhận: ${stats.claimed}/${stats.total} nhiệm vụ`;
+    $("mission-progress-fill").style.width = `${Math.round((stats.claimed / Math.max(1, stats.total)) * 100)}%`;
+
+    listEl.innerHTML = "";
+    missions.forEach((m) => {
+      const st = state.missionStatus[m.id] || "todo";
+      const card = document.createElement("div");
+      card.className = "mission-card" + (st === "claimed" ? " done" : "");
+
+      let btnLabel = "Làm ngay";
+      let btnCls = "mission-cta";
+      if (st === "claimed") {
+        btnLabel = "Đã nhận ✓";
+        btnCls = "mission-cta done";
+      } else if (st === "ready" || m.type === "daily") {
+        btnLabel = `Nhận +${m.reward} lượt`;
+        btnCls = "mission-cta claim";
+      }
+
+      card.innerHTML = `
+        <div class="mission-icon">${m.icon}</div>
+        <div class="mission-body">
+          <strong>${m.title} (+${m.reward} lượt)</strong>
+          <small>${m.desc}</small>
+        </div>
+        <button type="button" class="${btnCls}" data-mid="${m.id}" ${st === "claimed" ? "disabled" : ""}>${btnLabel}</button>
+      `;
+
+      const btn = card.querySelector("button");
+      if (st !== "claimed") {
+        btn.addEventListener("click", () => handleMissionClick(m));
+      }
+      listEl.appendChild(card);
+    });
+  }
+
+  function handleMissionClick(m) {
+    const st = state.missionStatus[m.id] || "todo";
+    if (st === "claimed") return;
+    if (st === "ready" || m.type === "daily") {
+      claimMission(m.id);
+      return;
+    }
+
+    if (m.id === "view-product") {
+      closeModal("modal-missions");
+      renderCatalog();
+      openModal("modal-catalog");
+      showToast("Bấm vào bất kỳ mẫu giỏ quà nào để xem chi tiết & nhận +1 lượt!");
+    } else if (m.id === "add-cart") {
+      closeModal("modal-missions");
+      renderCatalog();
+      openModal("modal-catalog");
+      showToast("Bấm '+ Thêm giỏ' trên 1 mẫu bất kỳ để nhận +1 lượt!");
+    } else if (m.id === "share-game") {
+      const shareText = `Chơi Gieo Quẻ Đinh Mùi 2027 cùng Giỏ Quà Tết Hoàng My — 100% có quà (-50k, -30k, -10k, Freeship Hà Nội, Thiệp Tết)! Chơi ngay: https://hoangmy-tet-2027-game.vercel.app ${CFG.hashtag}`;
+      copyText(shareText, "Đã copy link & lời mời chia sẻ!");
+      claimMission(m.id);
+    } else if (m.id === "visit-zalo") {
+      window.open(CFG.zaloUrl, "_blank", "noopener,noreferrer");
+      claimMission(m.id);
+    }
+  }
+
+  // ====== MUSIC PLAYER UI (YouTube IFrame + Fallback) ======
+  function renderPlaylist() {
+    const box = $("music-playlist");
+    if (!box || !MUSIC) return;
+    const snap = MUSIC.getState();
+    box.innerHTML = "";
+    snap.playlist.forEach((track, idx) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "track-option" + (idx === snap.currentIndex ? " active" : "");
+      btn.innerHTML = `
+        <div>
+          <span>${idx + 1}. ${track.title}</span>
+          <small>${track.artist}</small>
+        </div>
+        <span>${idx === snap.currentIndex && snap.isPlaying ? "🔊" : "▶"}</span>
+      `;
+      btn.addEventListener("click", () => {
+        state.musicUserStopped = false;
+        MUSIC.selectTrack(idx, true);
+        $("music-playlist").hidden = true;
+        showToast(`🎶 Đang phát: ${track.title}`);
+      });
+      box.appendChild(btn);
+    });
+  }
+
+  function syncMusicUI(snap) {
+    if (!snap) return;
+    $("music-track-title").textContent = snap.useFallback
+      ? "Giai điệu Xuân Hoàng My (Nhạc nền)"
+      : snap.currentTrack.title;
+    $("music-track-artist").textContent = snap.useFallback
+      ? "Chế độ dự phòng · Nhạc ngũ cung vui tươi"
+      : snap.currentTrack.artist;
+
+    const playBtn = $("btn-music-play");
+    const eq = $("eq-bars");
+    const topBtn = $("btn-toggle-player");
+    if (snap.isPlaying) {
+      playBtn.textContent = "⏸";
+      eq.classList.add("playing");
+      topBtn.classList.add("playing");
+    } else {
+      playBtn.textContent = "▶";
+      eq.classList.remove("playing");
+      topBtn.classList.remove("playing");
+    }
+    renderPlaylist();
   }
 
   // ====== FALLING PETALS ======
   function initPetals() {
     const layer = $("petals-layer");
-    const count = 16;
+    const count = 18;
     for (let i = 0; i < count; i++) {
       const p = document.createElement("span");
       p.className = "petal " + (i % 2 === 0 ? "gold" : "blush");
       p.style.left = Math.random() * 100 + "vw";
-      const size = 8 + Math.random() * 8;
+      const size = 8 + Math.random() * 9;
       p.style.width = size + "px";
       p.style.height = size + "px";
       p.style.animationDuration = 8 + Math.random() * 8 + "s";
@@ -164,10 +399,6 @@
   }
 
   // ====== CART LOGIC & TOTALS ======
-  function getCartCount() {
-    return state.cart.reduce((sum, it) => sum + it.qty, 0);
-  }
-
   function getQtyInCart(code) {
     const found = state.cart.find((it) => it.code === code);
     return found ? found.qty : 0;
@@ -186,7 +417,7 @@
 
     let discount = 0;
     let discountLabel = "";
-    let statusType = "none"; // applied | pending | freeship | gift | none
+    let statusType = "none";
     let statusNote = "";
 
     const prize = state.currentPrize;
@@ -236,6 +467,14 @@
     };
   }
 
+  function bounceCartButton() {
+    const btn = $("btn-open-cart");
+    if (!btn) return;
+    btn.classList.remove("cart-bounce");
+    void btn.offsetWidth;
+    btn.classList.add("cart-bounce");
+  }
+
   function addToCart(code) {
     const prod = findProduct(code);
     if (!prod) return;
@@ -246,7 +485,9 @@
       state.cart.push({ code, qty: 1 });
     }
     saveCart();
+    bounceCartButton();
     syncAllCartUI();
+    markMissionReady("add-cart");
     showToast(`🛒 Đã thêm ${prod.code} vào giỏ hàng!`);
   }
 
@@ -363,17 +604,14 @@
     $("header-cart-count").textContent = totals.itemCount;
     $("inline-cart-count").textContent = totals.itemCount;
 
-    // Inline cart on Result screen
     renderCartItemsContainer($("inline-cart-body"), totals, true);
 
-    // Modal cart
     $("modal-cart-sub").textContent = totals.itemCount
       ? `${totals.itemCount} sản phẩm · Tự trừ ưu đãi quà trúng`
       : "Chọn nhiều mẫu thoải mái từ 112 giỏ quà";
     renderCartItemsContainer($("modal-cart-body"), totals, false);
     $("modal-cart-totals").innerHTML = totals.detailedItems.length ? renderCartTotalsHtml(totals) : "";
 
-    // Dynamic submit button label
     const submitSpan = $("btn-submit-lead").querySelector("span");
     if (submitSpan) {
       submitSpan.textContent = totals.itemCount > 0
@@ -381,7 +619,6 @@
         : "XÁC NHẬN NHẬN QUÀ NGAY";
     }
 
-    // Re-render visible product button states
     renderHomeShowcase();
     renderRecommended();
     if (!$("modal-catalog").hidden) renderCatalog();
@@ -452,18 +689,12 @@
   // ====== RENDER PRODUCT CARDS & SHOWCASE ======
   function getThumbGradient(color) {
     switch (color) {
-      case "do":
-        return "linear-gradient(135deg, #c92a2a 0%, #6e0f12 100%)";
-      case "vang":
-        return "linear-gradient(135deg, #e5b94e 0%, #9b6e14 100%)";
-      case "xanh-duong":
-        return "linear-gradient(135deg, #2274a5 0%, #103b5c 100%)";
-      case "xanh-la":
-        return "linear-gradient(135deg, #2a8c5f 0%, #12452d 100%)";
-      case "trang":
-        return "linear-gradient(135deg, #9a9186 0%, #5c534a 100%)";
-      default:
-        return "linear-gradient(135deg, #9e1b1e 0%, #b07d1f 100%)";
+      case "do": return "linear-gradient(135deg, #c92a2a 0%, #6e0f12 100%)";
+      case "vang": return "linear-gradient(135deg, #e5b94e 0%, #9b6e14 100%)";
+      case "xanh-duong": return "linear-gradient(135deg, #2274a5 0%, #103b5c 100%)";
+      case "xanh-la": return "linear-gradient(135deg, #2a8c5f 0%, #12452d 100%)";
+      case "trang": return "linear-gradient(135deg, #9a9186 0%, #5c534a 100%)";
+      default: return "linear-gradient(135deg, #9e1b1e 0%, #b07d1f 100%)";
     }
   }
 
@@ -475,9 +706,7 @@
   function renderHomeShowcase() {
     const strip = $("home-showcase-strip");
     if (!strip) return;
-    const featured = FEATURED_CODES
-      .map((code) => findProduct(code))
-      .filter(Boolean);
+    const featured = FEATURED_CODES.map((code) => findProduct(code)).filter(Boolean);
     strip.innerHTML = "";
     featured.forEach((product) => {
       const qty = getQtyInCart(product.code);
@@ -527,7 +756,9 @@
     const info = document.createElement("div");
     info.className = "product-info";
     const meta = CFG.colorMeta[product.color] || CFG.colorMeta["da-sac"];
-    const extraTag = product.tags && product.tags[0] ? `<span class="meta-tag">${product.tags[0]}</span>` : `<span class="meta-tag">${product.itemCount} món</span>`;
+    const extraTag = product.tags && product.tags[0]
+      ? `<span class="meta-tag">${product.tags[0]}</span>`
+      : `<span class="meta-tag">${product.itemCount} món</span>`;
 
     info.innerHTML = `
       <div class="product-top-row">
@@ -550,9 +781,15 @@
     card.appendChild(thumb);
     card.appendChild(info);
 
-    thumb.addEventListener("click", () => openProductDetail(product));
-    card.querySelector("[data-detail]").addEventListener("click", () => openProductDetail(product));
-    card.querySelector("[data-add]").addEventListener("click", () => addToCart(product.code));
+    // Bấm vào bất kỳ đâu trên thẻ (trừ nút "+ Thêm giỏ") đều mở chi tiết sản phẩm nổi lên trên!
+    card.addEventListener("click", (e) => {
+      if (e.target.closest("[data-add]")) return;
+      openProductDetail(product);
+    });
+    card.querySelector("[data-add]").addEventListener("click", (e) => {
+      e.stopPropagation();
+      addToCart(product.code);
+    });
 
     return card;
   }
@@ -591,6 +828,7 @@
       closeModal("modal-product");
     });
 
+    markMissionReady("view-product");
     openModal("modal-product");
   }
 
@@ -614,6 +852,8 @@
 
     const meta = CFG.colorMeta[fortune.color] || CFG.colorMeta["do"];
 
+    $("fortune-card").hidden = false;
+    $("prize-box").hidden = false;
     $("res-fortune-num").textContent = `THẺ SỐ ${fortune.number}`;
     $("res-fortune-rank").textContent = prize.rankName.toUpperCase();
     $("res-fortune-title").textContent = fortune.title;
@@ -632,14 +872,12 @@
     $("res-lucky-label").textContent = `${meta.label} — ${meta.meaning}`;
     $("res-lucky-label").style.color = meta.textHex;
 
-    // Prize box
     $("res-prize-badge").textContent = prize.badge;
     $("res-prize-headline").textContent = prize.headline;
     $("res-prize-desc").textContent = prize.description;
     $("res-voucher-code").textContent = state.currentVoucherCode;
     $("res-prize-condition").textContent = `⏳ ${prize.condition}`;
 
-    // Greeting message when prize is "Thiệp mừng năm mới"
     if (prize.type === "gift" && state.currentGreeting) {
       $("res-greeting-box").hidden = false;
       $("res-greeting-text").textContent = `“${state.currentGreeting}”`;
@@ -647,28 +885,30 @@
       $("res-greeting-box").hidden = true;
     }
 
-    // Recommended products
     $("res-recommend-sub").textContent = `Ưu tiên tông ${meta.shortLabel} hợp vía · Từ 112 mẫu Hoàng My`;
     currentRecommended = getRecommendedProducts(fortune.color, prize);
     renderRecommended();
 
-    // Update cart totals with new prize
     syncAllCartUI();
 
-    // Reset form/confirm visibility
     $("claim-section").hidden = false;
     $("confirm-section").hidden = true;
     $("form-error").hidden = true;
 
     updateTurnsUI();
+    updateMissionBadges();
     switchScreen("screen-result");
+
+    if (FX) {
+      FX.burstConfetti(prize.id === "giam-50k" ? "high" : "normal");
+    }
   }
 
   function updateTurnsUI() {
     $("turns-count").textContent = Math.max(0, state.turnsLeft);
     const btn = $("btn-shake");
     if (state.turnsLeft <= 0) {
-      btn.querySelector("span").textContent = "ĐÃ HẾT LƯỢT · XEM LẠI QUẺ & QUÀ";
+      btn.querySelector("span").textContent = "HẾT LƯỢT · LÀM NHIỆM VỤ NHẬN THÊM";
     } else {
       btn.querySelector("span").textContent = "LẮC ỐNG XĂM · GIEO QUẺ NGAY";
     }
@@ -678,24 +918,25 @@
   function triggerShake(overrideTier, overrideColor) {
     if (state.isShaking) return;
 
-    // Tự bật nhạc xuân ở tương tác đầu tiên (nếu khách chưa chủ động tắt)
-    SOUND.autoStartIfAllowed();
-    updateMusicButtonUI();
+    // Tự bật Nhạc Xuân nếu khách chưa chủ động tắt/dừng
+    if (MUSIC && !state.musicUserStopped && !MUSIC.getState().isPlaying) {
+      MUSIC.play();
+    }
 
     const isForced = Boolean(overrideTier || overrideColor);
     if (!isForced && state.turnsLeft <= 0) {
-      if (state.currentFortune && state.currentPrize) {
-        switchScreen("screen-result");
-        showToast("Bạn đã hết lượt gieo miễn phí. Chia sẻ để nhận thêm +1 lượt nhé!");
-      } else {
-        showToast("Bạn đã hết lượt gieo miễn phí.");
-      }
+      renderMissions();
+      openModal("modal-missions");
+      showToast("🎯 Làm nhiệm vụ hoặc chờ hồi lượt để gieo tiếp nhé!");
       return;
     }
 
     state.isShaking = true;
     if (!isForced) {
       state.turnsLeft = Math.max(0, state.turnsLeft - 1);
+      if (state.turnsLeft < MAX_AUTO_TURNS && !state.lastRegenAt) {
+        state.lastRegenAt = Date.now();
+      }
       saveState();
       updateTurnsUI();
     }
@@ -707,7 +948,7 @@
     $("tap-hint").textContent = "Đang lắc ống xăm xin lộc Đinh Mùi...";
     $("btn-shake").disabled = true;
 
-    SOUND.playShake();
+    if (SOUND) SOUND.playShake();
 
     const tier = pickPrizeTier(overrideTier || state.forceTier);
     const fortune = pickFortune(overrideColor || state.forceColor);
@@ -715,7 +956,11 @@
     setTimeout(() => {
       stage.classList.remove("shaking");
       stage.classList.add("revealing");
-      SOUND.playReveal(tier.id === "giam-50k");
+      if (SOUND) SOUND.playReveal(tier.id === "giam-50k");
+      if (FX) {
+        const rect = stage.getBoundingClientRect();
+        FX.burstSparklesAt(rect.left + rect.width / 2, rect.top + 60);
+      }
     }, 1250);
 
     setTimeout(() => {
@@ -724,7 +969,7 @@
       $("tap-hint").textContent = "Chạm vào ống xăm hoặc bấm nút bên dưới";
       stage.classList.remove("revealing");
       renderResult(fortune, tier);
-    }, 1900);
+    }, 1920);
   }
 
   // ====== NEED CHIPS ======
@@ -800,7 +1045,6 @@
     leads.unshift(lead);
     saveLeads(leads);
 
-    // Gửi thẳng lên Google Sheet qua Google Apps Script Web App
     if (CFG.webhookUrl) {
       fetch(CFG.webhookUrl, {
         method: "POST",
@@ -810,7 +1054,8 @@
       }).catch(() => {});
     }
 
-    SOUND.playSuccess();
+    if (SOUND) SOUND.playSuccess();
+    if (FX) FX.burstConfetti("high");
 
     $("claim-section").hidden = true;
     $("confirm-section").hidden = false;
@@ -834,7 +1079,7 @@
     }
 
     $("confirm-section").scrollIntoView({ behavior: "smooth", block: "center" });
-    showToast("🎉 Đã giữ lộc & lưu thông tin thành công!");
+    showToast("🎉 Đã giữ lộc & gửi thông tin thành công!");
   }
 
   // ====== CATALOG MODAL ======
@@ -850,7 +1095,7 @@
       return true;
     });
 
-    $("catalog-count").textContent = `Hiển thị ${filtered.length}/${PRODUCTS.length} mẫu thực tế · Chưa gồm ship & VAT`;
+    $("catalog-count").textContent = `Hiển thị ${filtered.length}/${PRODUCTS.length} mẫu thực tế · Bấm vào mẫu để xem ảnh lớn`;
     const list = $("catalog-list");
     list.innerHTML = "";
     if (!filtered.length) {
@@ -933,29 +1178,79 @@
       }
     });
 
-    // Nút bật/tắt Nhạc Xuân
-    $("btn-mute").addEventListener("click", () => {
-      const playing = SOUND.toggleAudio();
-      updateMusicButtonUI();
-      showToast(playing ? "🎶 Đang phát Nhạc Xuân rộn ràng!" : "Đã tắt nhạc xuân");
+    // Music player controls
+    $("btn-toggle-player").addEventListener("click", () => {
+      const bar = $("music-bar");
+      bar.hidden = !bar.hidden;
+    });
+    $("btn-music-play").addEventListener("click", () => {
+      if (!MUSIC) return;
+      const playing = MUSIC.togglePlay();
+      state.musicUserStopped = !playing;
+      showToast(playing ? `🎶 Đang phát: ${MUSIC.getState().currentTrack.title}` : "⏸ Đã tạm dừng nhạc");
+    });
+    $("btn-music-stop").addEventListener("click", () => {
+      if (!MUSIC) return;
+      state.musicUserStopped = true;
+      MUSIC.stop();
+      showToast("⏹ Đã dừng nhạc Tết");
+    });
+    $("btn-music-next").addEventListener("click", () => {
+      if (!MUSIC) return;
+      state.musicUserStopped = false;
+      MUSIC.next(true);
+      showToast(`⏭ ${MUSIC.getState().currentTrack.title}`);
+    });
+    $("btn-music-prev").addEventListener("click", () => {
+      if (!MUSIC) return;
+      state.musicUserStopped = false;
+      MUSIC.prev(true);
+      showToast(`⏮ ${MUSIC.getState().currentTrack.title}`);
+    });
+    const togglePlaylist = () => {
+      const pl = $("music-playlist");
+      pl.hidden = !pl.hidden;
+      if (!pl.hidden) renderPlaylist();
+    };
+    $("btn-music-list").addEventListener("click", togglePlaylist);
+    $("btn-toggle-playlist").addEventListener("click", togglePlaylist);
+
+    if (MUSIC) {
+      MUSIC.onChange(syncMusicUI);
+      syncMusicUI(MUSIC.getState());
+    }
+
+    // Missions buttons
+    $("btn-open-missions").addEventListener("click", () => {
+      renderMissions();
+      openModal("modal-missions");
+    });
+    $("btn-open-missions-res").addEventListener("click", () => {
+      renderMissions();
+      openModal("modal-missions");
+    });
+    $("btn-share-bonus").addEventListener("click", () => {
+      renderMissions();
+      openModal("modal-missions");
+    });
+    $("btn-missions-back-play").addEventListener("click", () => {
+      closeModal("modal-missions");
+      switchScreen("screen-landing");
     });
 
-    // Nút mở giỏ hàng từ thanh trên
+    // Cart buttons
     $("btn-open-cart").addEventListener("click", () => {
       syncAllCartUI();
       openModal("modal-cart");
     });
-
     $("btn-cart-browse").addEventListener("click", () => {
       closeModal("modal-cart");
       renderCatalog();
       openModal("modal-catalog");
     });
-
     $("btn-cart-checkout").addEventListener("click", () => {
       closeModal("modal-cart");
       if (!$("screen-result").classList.contains("active")) {
-        // Nếu chưa gieo quẻ thì chuyển thẳng sang màn kết quả (hoặc nhắc gieo trước)
         switchScreen("screen-result");
         if (!state.currentPrize) {
           $("fortune-card").hidden = true;
@@ -966,46 +1261,31 @@
       $("confirm-section").hidden = true;
       $("claim-section").scrollIntoView({ behavior: "smooth", block: "start" });
     });
-
     $("btn-add-more-inline").addEventListener("click", () => {
       renderCatalog();
       openModal("modal-catalog");
     });
 
     // Test panel — chỉ hiện khi URL có ?test=1
-    if (isTestMode) {
-      $("btn-test-panel").hidden = false;
-    }
-
+    if (isTestMode) $("btn-test-panel").hidden = false;
     $("btn-test-panel").addEventListener("click", () => {
       renderTestLeads();
       openModal("modal-test");
     });
-
-    $("test-force-tier").addEventListener("change", (e) => {
-      state.forceTier = e.target.value;
-    });
-    $("test-force-color").addEventListener("change", (e) => {
-      state.forceColor = e.target.value;
-    });
-
+    $("test-force-tier").addEventListener("change", (e) => { state.forceTier = e.target.value; });
+    $("test-force-color").addEventListener("change", (e) => { state.forceColor = e.target.value; });
     $("btn-test-draw-now").addEventListener("click", () => {
       const tier = $("test-force-tier").value;
       const color = $("test-force-color").value;
       closeModal("modal-test");
-      $("fortune-card").hidden = false;
-      $("prize-box").hidden = false;
       triggerShake(tier, color);
     });
-
     $("btn-test-reset-turns").addEventListener("click", () => {
       state.turnsLeft = 3;
-      state.sharedBonusGranted = false;
       saveState();
       updateTurnsUI();
       showToast("Đã reset lên 3 lượt chơi!");
     });
-
     $("btn-export-csv").addEventListener("click", exportLeadsCsv);
     $("btn-clear-leads").addEventListener("click", () => {
       saveLeads([]);
@@ -1044,21 +1324,6 @@
       setTimeout(() => {
         window.open(CFG.zaloUrl, "_blank", "noopener,noreferrer");
       }, 450);
-    });
-
-    // Share bonus +1 turn
-    $("btn-share-bonus").addEventListener("click", () => {
-      const prizeHeadline = state.currentPrize ? state.currentPrize.headline : "quà Tết Hoàng My";
-      const fortuneTitle = state.currentFortune ? state.currentFortune.title : "quẻ đầu năm";
-      const caption = `Vừa gieo quẻ Đinh Mùi 2027 của Hoàng My trúng "${fortuneTitle}" & ${prizeHeadline}! Ai rảnh lắc thử xem năm nay hợp màu gì nha ${CFG.hashtag}`;
-      copyText(caption, "Đã copy caption chia sẻ!");
-      if (!state.sharedBonusGranted) {
-        state.sharedBonusGranted = true;
-        state.turnsLeft += 1;
-        saveState();
-        updateTurnsUI();
-        showToast("🎁 Đã tặng +1 lượt gieo quẻ! Caption đã được copy.");
-      }
     });
 
     $("btn-play-again").addEventListener("click", () => {
@@ -1130,8 +1395,12 @@
   // ====== INIT ======
   initPetals();
   initNeedChips();
-  updateMusicButtonUI();
-  syncAllCartUI();
+  checkDailyResetAndRegen();
   updateTurnsUI();
+  updateMissionBadges();
+  syncAllCartUI();
   bindEvents();
+
+  // Cập nhật đồng hồ hồi lượt mỗi giây
+  setInterval(checkDailyResetAndRegen, 1000);
 })();

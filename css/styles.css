@@ -1899,3 +1899,479 @@ body {
   opacity: 1;
   transform: translateX(-50%) translateY(0);
 }
+
+/* ====== V5: FX CANVAS, LANTERNS, MUSIC PLAYER, MISSIONS & ANIMATIONS ====== */
+#fx-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 95;
+}
+
+/* Modal chi tiết sản phẩm luôn nổi trên catalog & missions */
+.modal-product-layer {
+  z-index: 75 !important;
+}
+
+#modal-missions {
+  z-index: 60;
+}
+
+/* Lồng đèn đỏ đung đưa */
+.lantern {
+  position: absolute;
+  top: -2px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  pointer-events: none;
+  z-index: 3;
+  transform-origin: top center;
+  animation: lanternSway 3.6s ease-in-out infinite;
+}
+
+.lantern-left { left: 10px; animation-delay: 0s; }
+.lantern-right { right: 10px; animation-delay: -1.8s; }
+
+.lantern-string {
+  width: 2px;
+  height: 12px;
+  background: var(--gold-light);
+}
+
+.lantern-body {
+  width: 30px;
+  height: 36px;
+  border-radius: 14px;
+  background: radial-gradient(circle at 35% 30%, #ff5e5b 0%, #b82025 58%, #6e0f12 100%);
+  border: 1.5px solid var(--gold-light);
+  box-shadow: 0 0 16px rgba(247, 220, 136, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lantern-body span {
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 9px;
+  font-weight: 800;
+  color: var(--gold-light);
+  letter-spacing: 0.3px;
+}
+
+.lantern-tassel {
+  width: 4px;
+  height: 12px;
+  background: linear-gradient(180deg, var(--gold-light), #e5b94e 45%, #d9383a 100%);
+  border-radius: 0 0 3px 3px;
+}
+
+@media (max-width: 400px) {
+  .lantern { opacity: 0.6; }
+  .lantern-body { width: 24px; height: 28px; }
+}
+
+@keyframes lanternSway {
+  0%, 100% { transform: rotate(-5deg); }
+  50% { transform: rotate(5deg); }
+}
+
+/* Đẩy nội dung top-bar nhẹ để thoáng với lồng đèn */
+.top-bar {
+  position: relative;
+  z-index: 5;
+  padding: 0 2px;
+}
+
+/* Cart bounce animation */
+@keyframes cartBounce {
+  0% { transform: scale(1); }
+  35% { transform: scale(1.25) rotate(-8deg); }
+  70% { transform: scale(0.95) rotate(6deg); }
+  100% { transform: scale(1) rotate(0); }
+}
+
+.cart-bounce {
+  animation: cartBounce 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Trình phát nhạc Tết */
+.music-bar {
+  position: relative;
+  z-index: 5;
+  background: linear-gradient(135deg, rgba(64, 7, 10, 0.88), rgba(112, 14, 18, 0.82));
+  border: 1px solid rgba(247, 220, 136, 0.42);
+  border-radius: 15px;
+  padding: 8px 10px;
+  margin-bottom: 10px;
+  box-shadow: 0 8px 20px rgba(24, 3, 4, 0.3);
+  backdrop-filter: blur(6px);
+}
+
+.music-bar[hidden] {
+  display: none !important;
+}
+
+.music-bar-main {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.eq-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 18px;
+  width: 18px;
+  flex-shrink: 0;
+}
+
+.eq-bars span {
+  flex: 1;
+  background: var(--gold-light);
+  border-radius: 2px;
+  height: 4px;
+  transition: height 0.2s;
+}
+
+.eq-bars.playing span:nth-child(1) { animation: eqJump 0.65s ease-in-out infinite alternate; }
+.eq-bars.playing span:nth-child(2) { animation: eqJump 0.48s ease-in-out infinite alternate 0.1s; }
+.eq-bars.playing span:nth-child(3) { animation: eqJump 0.72s ease-in-out infinite alternate 0.2s; }
+.eq-bars.playing span:nth-child(4) { animation: eqJump 0.54s ease-in-out infinite alternate 0.3s; }
+
+@keyframes eqJump {
+  from { height: 4px; }
+  to { height: 18px; }
+}
+
+.music-meta {
+  flex: 1;
+  min-width: 0;
+  cursor: pointer;
+}
+
+.music-meta strong {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--gold-light);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.music-meta small {
+  display: block;
+  font-size: 10px;
+  color: rgba(253, 246, 231, 0.78);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.music-controls {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  flex-shrink: 0;
+}
+
+.mc-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  border: 1px solid rgba(247, 220, 136, 0.32);
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--gold-light);
+  font-size: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+  transition: transform 0.12s, background 0.15s;
+}
+
+.mc-btn:active { transform: scale(0.92); }
+.mc-btn:hover { background: rgba(247, 220, 136, 0.22); }
+
+.mc-btn.mc-play {
+  background: linear-gradient(135deg, #fbe59b, #d6a12c);
+  color: #54080b;
+  font-weight: 800;
+  border-color: #fbe59b;
+}
+
+.music-playlist {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px dashed rgba(247, 220, 136, 0.28);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  max-height: 185px;
+  overflow-y: auto;
+}
+
+.music-playlist[hidden] {
+  display: none !important;
+}
+
+.track-option {
+  width: 100%;
+  text-align: left;
+  border: 1px solid rgba(247, 220, 136, 0.2);
+  background: rgba(34, 4, 5, 0.36);
+  color: var(--cream);
+  border-radius: 9px;
+  padding: 7px 10px;
+  cursor: pointer;
+  font-family: inherit;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-size: 11.5px;
+}
+
+.track-option.active {
+  border-color: var(--gold-light);
+  background: rgba(247, 220, 136, 0.2);
+  color: var(--gold-light);
+  font-weight: 700;
+}
+
+.track-option small {
+  display: block;
+  font-size: 10px;
+  opacity: 0.78;
+  font-weight: 400;
+}
+
+/* Turns row & regen countdown */
+.turns-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.regen-pill {
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: rgba(34, 4, 5, 0.45);
+  border: 1px solid rgba(247, 220, 136, 0.25);
+  font-size: 11px;
+  color: rgba(253, 246, 231, 0.88);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Missions button */
+.btn-missions {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  border: 1.5px solid rgba(247, 220, 136, 0.55);
+  background: linear-gradient(135deg, rgba(158, 27, 30, 0.72), rgba(92, 10, 13, 0.88));
+  color: var(--cream);
+  border-radius: 13px;
+  padding: 10px 14px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba(24, 3, 4, 0.28);
+  transition: transform 0.15s, border-color 0.15s;
+}
+
+.btn-missions:active { transform: scale(0.98); }
+.btn-missions:hover { border-color: var(--gold-light); }
+
+.btn-missions strong {
+  background: var(--gold-light);
+  color: var(--red-deep);
+  font-size: 11.5px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.btn-missions-res {
+  margin-bottom: 14px;
+}
+
+/* Missions Modal */
+.mission-progress-wrap {
+  background: #fff6e5;
+  border: 1px solid #e7d2a8;
+  border-radius: 12px;
+  padding: 10px 12px;
+  margin-bottom: 10px;
+  flex-shrink: 0;
+}
+
+.mission-progress-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  font-size: 11.5px;
+  margin-bottom: 6px;
+  color: #4a2a22;
+}
+
+.mission-progress-info strong {
+  color: var(--red-crimson);
+  font-variant-numeric: tabular-nums;
+}
+
+.mission-progress-track {
+  height: 8px;
+  border-radius: 999px;
+  background: #eadcc2;
+  overflow: hidden;
+}
+
+.mission-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #b82025, #e5b94e);
+  border-radius: 999px;
+  transition: width 0.35s ease;
+}
+
+.missions-list {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-right: 2px;
+}
+
+.mission-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #fff;
+  border: 1.5px solid #eadcc2;
+  border-radius: 13px;
+  padding: 10px;
+}
+
+.mission-card.done {
+  background: #f2fbf5;
+  border-color: #86efac;
+}
+
+.mission-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: #fdf5dd;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 19px;
+  flex-shrink: 0;
+}
+
+.mission-card.done .mission-icon {
+  background: #dcfce7;
+}
+
+.mission-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.mission-body strong {
+  display: block;
+  font-size: 12.5px;
+  color: var(--ink);
+  margin-bottom: 2px;
+}
+
+.mission-body small {
+  display: block;
+  font-size: 11px;
+  color: var(--ink-soft);
+  line-height: 1.3;
+}
+
+.mission-cta {
+  border: none;
+  background: var(--red-vermilion);
+  color: var(--gold-light);
+  border-radius: 9px;
+  padding: 7px 10px;
+  font-size: 11px;
+  font-weight: 800;
+  font-family: inherit;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.mission-cta.claim {
+  background: linear-gradient(135deg, #fbe59b, #d6a12c);
+  color: #54080b;
+  animation: pulseSoft 1.5s infinite;
+}
+
+.mission-cta.done {
+  background: #dcfce7;
+  color: #166534;
+  cursor: default;
+}
+
+@keyframes pulseSoft {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.06); }
+}
+
+/* Sticks dance during shake */
+.tube-stage.shaking .stick-a { animation: stickBob 0.25s ease-in-out infinite alternate; }
+.tube-stage.shaking .stick-b { animation: stickBob 0.21s ease-in-out infinite alternate 0.05s; }
+.tube-stage.shaking .stick-c { animation: stickBob 0.27s ease-in-out infinite alternate 0.1s; }
+.tube-stage.shaking .stick-d { animation: stickBob 0.22s ease-in-out infinite alternate 0.07s; }
+.tube-stage.shaking .stick-e { animation: stickBob 0.19s ease-in-out infinite alternate 0.12s; }
+
+@keyframes stickBob {
+  from { transform: translateY(0); }
+  to { transform: translateY(-9px); }
+}
+
+/* Fortune card 3D reveal & prize pulse */
+.screen.active .fortune-card {
+  animation: cardReveal3D 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes cardReveal3D {
+  0% { opacity: 0; transform: perspective(900px) rotateY(-18deg) translateY(20px) scale(0.94); }
+  65% { opacity: 1; transform: perspective(900px) rotateY(4deg) translateY(-4px) scale(1.01); }
+  100% { opacity: 1; transform: perspective(900px) rotateY(0) translateY(0) scale(1); }
+}
+
+.screen.active .prize-box {
+  animation: fadeUp 0.55s ease 0.15s both, goldBorderPulse 2.6s ease-in-out infinite;
+}
+
+@keyframes goldBorderPulse {
+  0%, 100% { box-shadow: 0 10px 24px rgba(24, 3, 4, 0.3), 0 0 0 0 rgba(247, 220, 136, 0.15); }
+  50% { box-shadow: 0 12px 28px rgba(24, 3, 4, 0.38), 0 0 22px 2px rgba(247, 220, 136, 0.36); }
+}
+
+/* Make catalog product cards clearly tappable */
+.catalog-list .product-card {
+  cursor: pointer;
+}
+.catalog-list .product-card:active {
+  transform: scale(0.99);
+}

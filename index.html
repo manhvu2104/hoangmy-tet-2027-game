@@ -8,21 +8,35 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,500;1,600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/styles.css?v=3" />
+  <link rel="stylesheet" href="css/styles.css?v=5" />
 </head>
 <body>
   <!-- Cánh hoa mai / hoa đào rơi nhẹ -->
   <div id="petals-layer" aria-hidden="true"></div>
+  <!-- Canvas pháo hoa giấy & sao vàng -->
+  <canvas id="fx-canvas" aria-hidden="true"></canvas>
 
   <div class="app-shell">
+    <!-- Lồng đèn đỏ đung đưa trang trí góc trên -->
+    <div class="lantern lantern-left" aria-hidden="true">
+      <div class="lantern-string"></div>
+      <div class="lantern-body"><span>TẾT</span></div>
+      <div class="lantern-tassel"></div>
+    </div>
+    <div class="lantern lantern-right" aria-hidden="true">
+      <div class="lantern-string"></div>
+      <div class="lantern-body"><span>LỘC</span></div>
+      <div class="lantern-tassel"></div>
+    </div>
+
     <!-- Thanh trên cùng -->
     <header class="top-bar">
       <div class="brand-chip">
         <span class="brand-dot"></span>
-        <span>HOÀNG MY · TẾT 2027</span>
+        <span>HOÀNG MY · 2027</span>
       </div>
       <div class="top-actions">
-        <button id="btn-mute" class="icon-btn music-btn" type="button" title="Bật/tắt Nhạc Xuân" aria-label="Bật tắt nhạc xuân">🔇 Bật nhạc</button>
+        <button id="btn-toggle-player" class="icon-btn music-btn" type="button" title="Mở/ẩn trình phát nhạc Tết">🎵 Nhạc Tết</button>
         <button id="btn-open-cart" class="icon-btn cart-top-btn" type="button" title="Mở giỏ hàng" aria-label="Mở giỏ hàng">
           🛒 <span id="header-cart-count" class="cart-badge">0</span>
         </button>
@@ -30,6 +44,27 @@
         <button id="btn-test-panel" class="icon-btn test-btn" type="button" title="Mở bảng Test nội bộ" hidden>⚙ Test</button>
       </div>
     </header>
+
+    <!-- Trình phát Nhạc Tết (có ca sĩ hát · Play/Pause/Stop/Next/Prev/Đổi bài) -->
+    <section class="music-bar" id="music-bar" aria-label="Trình phát nhạc Tết">
+      <div class="music-bar-main">
+        <div class="eq-bars" id="eq-bars" aria-hidden="true">
+          <span></span><span></span><span></span><span></span>
+        </div>
+        <div class="music-meta" id="btn-toggle-playlist" role="button" tabindex="0" title="Bấm để đổi bài hát">
+          <strong id="music-track-title">Tết Đong Đầy</strong>
+          <small id="music-track-artist">KHOA x Kay Trần x Duck V</small>
+        </div>
+        <div class="music-controls">
+          <button id="btn-music-prev" class="mc-btn" type="button" title="Bài trước" aria-label="Bài trước">⏮</button>
+          <button id="btn-music-play" class="mc-btn mc-play" type="button" title="Phát / Tạm dừng" aria-label="Phát hoặc tạm dừng">▶</button>
+          <button id="btn-music-stop" class="mc-btn" type="button" title="Dừng hẳn" aria-label="Dừng nhạc">⏹</button>
+          <button id="btn-music-next" class="mc-btn" type="button" title="Bài tiếp theo" aria-label="Bài tiếp theo">⏭</button>
+          <button id="btn-music-list" class="mc-btn mc-list" type="button" title="Chọn bài hát" aria-label="Danh sách bài hát">☰</button>
+        </div>
+      </div>
+      <div class="music-playlist" id="music-playlist" hidden></div>
+    </section>
 
     <!-- ============ MÀN HÌNH 1: ỐNG XĂM ============ -->
     <main id="screen-landing" class="screen active">
@@ -82,23 +117,23 @@
 
           <!-- Các thẻ xăm cắm trong ống -->
           <g class="sticks-bundle">
-            <g transform="rotate(-17 130 140)">
+            <g class="stick-a" transform="rotate(-17 130 140)">
               <rect x="118" y="34" width="14" height="115" rx="4" fill="url(#stickGrad)" />
               <rect x="118" y="34" width="14" height="24" rx="4" fill="#B82025" />
             </g>
-            <g transform="rotate(-9 130 140)">
+            <g class="stick-b" transform="rotate(-9 130 140)">
               <rect x="120" y="22" width="15" height="125" rx="4" fill="url(#stickGrad)" />
               <rect x="120" y="22" width="15" height="26" rx="4" fill="#C92A2A" />
             </g>
-            <g transform="rotate(14 130 140)">
+            <g class="stick-c" transform="rotate(14 130 140)">
               <rect x="126" y="30" width="14" height="120" rx="4" fill="url(#stickGrad)" />
               <rect x="126" y="30" width="14" height="24" rx="4" fill="#A61B20" />
             </g>
-            <g transform="rotate(6 130 140)">
+            <g class="stick-d" transform="rotate(6 130 140)">
               <rect x="124" y="18" width="16" height="130" rx="4" fill="url(#stickGrad)" />
               <rect x="124" y="18" width="16" height="28" rx="4" fill="#D42F34" />
             </g>
-            <g transform="rotate(-2 130 140)">
+            <g class="stick-e" transform="rotate(-2 130 140)">
               <rect x="122" y="12" width="16" height="135" rx="4" fill="url(#stickGrad)" />
               <rect x="122" y="12" width="16" height="28" rx="4" fill="#B82025" />
               <circle cx="130" cy="26" r="3" fill="#F7DC88" />
@@ -129,15 +164,23 @@
         <div class="tap-hint" id="tap-hint">Chạm vào ống xăm hoặc bấm nút bên dưới</div>
       </div>
 
-      <!-- Thẻ thông tin lượt chơi & CTA -->
+      <!-- Thẻ thông tin lượt chơi, countdown & nhiệm vụ -->
       <div class="landing-footer">
-        <div class="turns-pill">
-          <span>Lượt gieo còn lại:</span>
-          <strong id="turns-count">1</strong>
+        <div class="turns-row">
+          <div class="turns-pill">
+            <span>Lượt gieo:</span>
+            <strong id="turns-count">2</strong>
+          </div>
+          <div class="regen-pill" id="regen-timer">⏳ Tự hồi sau 4 giờ</div>
         </div>
 
         <button id="btn-shake" class="btn-primary shimmer-btn" type="button">
           <span>LẮC ỐNG XĂM · GIEO QUẺ NGAY</span>
+        </button>
+
+        <button id="btn-open-missions" class="btn-missions" type="button">
+          <span>🎯 Làm nhiệm vụ nhận thêm lượt</span>
+          <strong id="missions-badge">+5 lượt</strong>
         </button>
 
         <!-- Preview đúng 5 phần quà chính thức -->
@@ -203,7 +246,6 @@
         <div class="prize-headline" id="res-prize-headline">GIẢM NGAY 10.000Đ</div>
         <p class="prize-desc" id="res-prize-desc"></p>
 
-        <!-- Lời chúc đặc biệt khi trúng Thiệp mừng năm mới -->
         <div class="gift-greeting-box" id="res-greeting-box" hidden>
           <span class="gift-greeting-label">💌 Câu chúc in trên thiệp của bạn</span>
           <p id="res-greeting-text"></p>
@@ -218,6 +260,12 @@
         </div>
         <div class="prize-condition" id="res-prize-condition">⏳ Hiệu lực 72 giờ · Áp dụng 01 mã/đơn</div>
       </section>
+
+      <!-- Nút nhiệm vụ thêm lượt ngay màn kết quả -->
+      <button id="btn-open-missions-res" class="btn-missions btn-missions-res" type="button">
+        <span>🎯 Muốn gieo thêm? Làm nhiệm vụ nhận lượt</span>
+        <strong id="missions-badge-res">+ lượt</strong>
+      </button>
 
       <!-- Gợi ý giỏ quà hợp màu quẻ -->
       <section class="section-block">
@@ -240,7 +288,6 @@
           </div>
           <button id="btn-add-more-inline" class="text-action-btn dark" type="button">+ Thêm mẫu</button>
         </div>
-
         <div id="inline-cart-body"></div>
       </section>
 
@@ -306,7 +353,7 @@
 
         <div class="confirm-actions-grid">
           <button id="btn-share-bonus" class="btn-outline" type="button">
-            🎁 Chia sẻ nhận +1 lượt gieo
+            🎯 Nhiệm vụ (+ lượt gieo)
           </button>
           <button id="btn-play-again" class="btn-outline" type="button">
             🔄 Về màn hình ống xăm
@@ -316,6 +363,32 @@
 
       <div class="result-bottom-spacer"></div>
     </main>
+  </div>
+
+  <!-- ============ MODAL NHIỆM VỤ NHẬN THÊM LƯỢT ============ -->
+  <div id="modal-missions" class="modal-backdrop" hidden>
+    <div class="modal-sheet modal-sheet-tall">
+      <div class="modal-header">
+        <div>
+          <h3>🎯 Nhiệm Vụ Nhận Thêm Lượt</h3>
+          <small id="missions-sub">Hoàn thành nhiệm vụ hoặc chờ hồi lượt mỗi 4 giờ</small>
+        </div>
+        <button class="modal-close static" data-close="modal-missions" type="button" aria-label="Đóng">✕</button>
+      </div>
+      <div class="mission-progress-wrap">
+        <div class="mission-progress-info">
+          <span id="mission-progress-text">Đã nhận: 0/5 nhiệm vụ</span>
+          <strong id="mission-regen-note">⏳ +1 lượt sau 04:00:00</strong>
+        </div>
+        <div class="mission-progress-track">
+          <div class="mission-progress-fill" id="mission-progress-fill" style="width:0%"></div>
+        </div>
+      </div>
+      <div class="missions-list" id="missions-list"></div>
+      <button id="btn-missions-back-play" class="btn-primary btn-sm" type="button" style="margin-top:10px; flex-shrink:0;">
+        Quay lại lắc ống xăm ngay →
+      </button>
+    </div>
   </div>
 
   <!-- ============ MODAL GIỎ HÀNG ============ -->
@@ -336,14 +409,6 @@
           <button id="btn-cart-checkout" class="btn-primary btn-sm" type="button">Điền thông tin ship →</button>
         </div>
       </div>
-    </div>
-  </div>
-
-  <!-- ============ MODAL CHI TIẾT GIỎ QUÀ ============ -->
-  <div id="modal-product" class="modal-backdrop" hidden>
-    <div class="modal-sheet">
-      <button class="modal-close" data-close="modal-product" type="button" aria-label="Đóng">✕</button>
-      <div id="modal-product-body"></div>
     </div>
   </div>
 
@@ -375,6 +440,14 @@
         </div>
       </div>
       <div class="catalog-list" id="catalog-list"></div>
+    </div>
+  </div>
+
+  <!-- ============ MODAL CHI TIẾT GIỎ QUÀ (Đặt SAU #modal-catalog & z-index cao hơn để luôn hiện lên trên) ============ -->
+  <div id="modal-product" class="modal-backdrop modal-product-layer" hidden>
+    <div class="modal-sheet">
+      <button class="modal-close" data-close="modal-product" type="button" aria-label="Đóng">✕</button>
+      <div id="modal-product-body"></div>
     </div>
   </div>
 
@@ -435,11 +508,13 @@
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <!-- Scripts (plain globals, no bundler/ESM required) -->
-  <script src="js/config.js?v=4"></script>
-  <script src="js/products-data.js?v=3"></script>
-  <script src="js/fortunes-data.js?v=3"></script>
-  <script src="js/sound.js?v=3"></script>
-  <script src="js/card-generator.js?v=3"></script>
-  <script src="js/app.js?v=3"></script>
+  <script src="js/config.js?v=5"></script>
+  <script src="js/products-data.js?v=5"></script>
+  <script src="js/fortunes-data.js?v=5"></script>
+  <script src="js/sound.js?v=5"></script>
+  <script src="js/music-player.js?v=5"></script>
+  <script src="js/fx.js?v=5"></script>
+  <script src="js/card-generator.js?v=5"></script>
+  <script src="js/app.js?v=5"></script>
 </body>
 </html>
