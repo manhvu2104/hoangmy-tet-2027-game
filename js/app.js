@@ -547,7 +547,7 @@
       container.innerHTML = `
         <div class="cart-empty-box">
           <div>Chưa có giỏ quà nào trong giỏ hàng.</div>
-          <button type="button" class="mini-btn primary" data-open-catalog="1">Chọn giỏ quà ngay (112 mẫu)</button>
+          <button type="button" class="mini-btn primary" data-open-catalog="1">Chọn giỏ quà ngay (128 mẫu)</button>
         </div>
       `;
       const btn = container.querySelector("[data-open-catalog]");
@@ -608,7 +608,7 @@
 
     $("modal-cart-sub").textContent = totals.itemCount
       ? `${totals.itemCount} sản phẩm · Tự trừ ưu đãi quà trúng`
-      : "Chọn nhiều mẫu thoải mái từ 112 giỏ quà";
+      : "Chọn nhiều mẫu thoải mái từ 128 giỏ quà";
     renderCartItemsContainer($("modal-cart-body"), totals, false);
     $("modal-cart-totals").innerHTML = totals.detailedItems.length ? renderCartTotalsHtml(totals) : "";
 
@@ -885,7 +885,7 @@
       $("res-greeting-box").hidden = true;
     }
 
-    $("res-recommend-sub").textContent = `Ưu tiên tông ${meta.shortLabel} hợp vía · Từ 112 mẫu Hoàng My`;
+    $("res-recommend-sub").textContent = `Ưu tiên tông ${meta.shortLabel} hợp vía · Từ 128 mẫu Hoàng My`;
     currentRecommended = getRecommendedProducts(fortune.color, prize);
     renderRecommended();
 

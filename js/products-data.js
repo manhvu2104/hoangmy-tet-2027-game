@@ -1,5 +1,5 @@
-// Auto-generated from Hoàng My Tết 2027 Google Sheet (LX01–LX112)
-// Toàn bộ 112 ảnh thật trích xuất từ bảng giá Hoàng My Tết 2027.
+// Auto-generated from Hoàng My Tết 2027 Google Sheet (LX01–LX128)
+// Toàn bộ 128 ảnh thật HD 2048px trích xuất & chuẩn hóa từ Flickr/bảng giá Hoàng My Tết 2027.
 window.HOANGMY_PRODUCTS = [
   {
     "stt": 1,
@@ -2826,5 +2826,414 @@ window.HOANGMY_PRODUCTS = [
     "tier": "chu-luc",
     "tags": [],
     "image": "assets/products/LX112.jpg?v=hd2048"
+  },
+  {
+    "stt": 113,
+    "code": "LX113",
+    "title": "Hộp đỏ rượu vang Úc Golden Goat gồm 7 món",
+    "category": "Hộp quà",
+    "items": [
+      "Rượu vang Úc Golden Goat",
+      "Táo đỏ",
+      "Bánh hộp thiếc Bellano",
+      "Mơ gừng dẻo",
+      "Kẹo trái cây Jujube",
+      "Bánh Blance",
+      "Trà Lamour"
+    ],
+    "itemCount": 7,
+    "hasBag": false,
+    "price": 890000,
+    "priceFormatted": "890.000đ",
+    "color": "do",
+    "tier": "chu-luc",
+    "tags": [
+      "Vang nhập khẩu"
+    ],
+    "image": "assets/products/LX113.jpg?v=hd2048"
+  },
+  {
+    "stt": 114,
+    "code": "LX114",
+    "title": "Vali mika Jim Beam gồm 5 món",
+    "category": "Vali quà Tết",
+    "items": [
+      "Rượu Jim Beam",
+      "Bánh Cashella",
+      "Hạt điều",
+      "Kẹo Savora",
+      "Chocolate Henry"
+    ],
+    "itemCount": 5,
+    "hasBag": false,
+    "price": 990000,
+    "priceFormatted": "990.000đ",
+    "color": "do",
+    "tier": "chu-luc",
+    "tags": [
+      "Rượu ngoại VIP"
+    ],
+    "image": "assets/products/LX114.jpg?v=hd2048"
+  },
+  {
+    "stt": 115,
+    "code": "LX115",
+    "title": "Hộp gỗ đỏ gồm 6 món",
+    "category": "Hộp quà",
+    "items": [
+      "Bánh Celina",
+      "Cà phê Mallorie",
+      "Táo đỏ",
+      "Trà L'amour",
+      "Hạt điều",
+      "Kẹo cà phê Americano"
+    ],
+    "itemCount": 6,
+    "hasBag": false,
+    "price": 890000,
+    "priceFormatted": "890.000đ",
+    "color": "do",
+    "tier": "chu-luc",
+    "tags": [],
+    "image": "assets/products/LX115.jpg?v=hd2048"
+  },
+  {
+    "stt": 116,
+    "code": "LX116",
+    "title": "Hộp đỏ đầy đặn gồm 7 món",
+    "category": "Hộp quà",
+    "items": [
+      "Rượu vang Úc",
+      "Bánh Tiramisu",
+      "Trà Lamour",
+      "Bánh quy La Perle",
+      "Hạt điều cao cấp",
+      "Kẹo trái cây Savora",
+      "Hạnh nhân rang bơ"
+    ],
+    "itemCount": 7,
+    "hasBag": false,
+    "price": 1090000,
+    "priceFormatted": "1.090.000đ",
+    "color": "do",
+    "tier": "cao-cap",
+    "tags": [
+      "Vang nhập khẩu"
+    ],
+    "image": "assets/products/LX116.jpg?v=hd2048"
+  },
+  {
+    "stt": 117,
+    "code": "LX117",
+    "title": "Hộp xanh dương đầy đặn gồm 7 món",
+    "category": "Hộp quà",
+    "items": [
+      "Rượu vang Úc",
+      "Bánh Tiramisu",
+      "Trà Lamour",
+      "Bánh quy La Perle",
+      "Hạt điều cao cấp",
+      "Kẹo trái cây Savora",
+      "Hạnh nhân rang bơ"
+    ],
+    "itemCount": 7,
+    "hasBag": false,
+    "price": 1090000,
+    "priceFormatted": "1.090.000đ",
+    "color": "xanh-duong",
+    "tier": "cao-cap",
+    "tags": [
+      "Vang nhập khẩu"
+    ],
+    "image": "assets/products/LX117.jpg?v=hd2048"
+  },
+  {
+    "stt": 118,
+    "code": "LX118",
+    "title": "Hộp xanh lá đầy đặn gồm 7 món",
+    "category": "Hộp quà",
+    "items": [
+      "Rượu vang Úc",
+      "Bánh Tiramisu",
+      "Trà Lamour",
+      "Bánh quy La Perle",
+      "Hạt điều cao cấp",
+      "Kẹo trái cây Savora",
+      "Hạnh nhân rang bơ"
+    ],
+    "itemCount": 7,
+    "hasBag": false,
+    "price": 1090000,
+    "priceFormatted": "1.090.000đ",
+    "color": "xanh-la",
+    "tier": "cao-cap",
+    "tags": [
+      "Vang nhập khẩu"
+    ],
+    "image": "assets/products/LX118.jpg?v=hd2048"
+  },
+  {
+    "stt": 119,
+    "code": "LX119",
+    "title": "Hộp đỏ gồm 7 món",
+    "category": "Hộp quà",
+    "items": [
+      "Xoài sấy dẻo",
+      "Đào hồng",
+      "Táo đỏ",
+      "Bánh quy La Perle",
+      "Mít sấy Grove",
+      "Trà Lamour",
+      "Chocolate Lumierre"
+    ],
+    "itemCount": 7,
+    "hasBag": true,
+    "price": 690000,
+    "priceFormatted": "690.000đ",
+    "color": "do",
+    "tier": "pho-thong",
+    "tags": [
+      "Kèm túi giấy"
+    ],
+    "image": "assets/products/LX119.jpg?v=hd2048"
+  },
+  {
+    "stt": 120,
+    "code": "LX120",
+    "title": "Hộp vàng gồm 7 món",
+    "category": "Hộp quà",
+    "items": [
+      "Xoài sấy dẻo",
+      "Đào hồng",
+      "Táo đỏ",
+      "Bánh quy La Perle",
+      "Mít sấy Grove",
+      "Trà Lamour",
+      "Chocolate Lumierre"
+    ],
+    "itemCount": 7,
+    "hasBag": true,
+    "price": 690000,
+    "priceFormatted": "690.000đ",
+    "color": "vang",
+    "tier": "pho-thong",
+    "tags": [
+      "Kèm túi giấy"
+    ],
+    "image": "assets/products/LX120.jpg?v=hd2048"
+  },
+  {
+    "stt": 121,
+    "code": "LX121",
+    "title": "Hộp xanh dương gồm 7 món",
+    "category": "Hộp quà",
+    "items": [
+      "Xoài sấy dẻo",
+      "Đào hồng",
+      "Táo đỏ",
+      "Bánh quy La Perle",
+      "Mít sấy Grove",
+      "Trà Lamour",
+      "Chocolate Lumierre"
+    ],
+    "itemCount": 7,
+    "hasBag": true,
+    "price": 690000,
+    "priceFormatted": "690.000đ",
+    "color": "xanh-duong",
+    "tier": "pho-thong",
+    "tags": [
+      "Kèm túi giấy"
+    ],
+    "image": "assets/products/LX121.jpg?v=hd2048"
+  },
+  {
+    "stt": 122,
+    "code": "LX122",
+    "title": "Set vali gỗ đỏ vang Montero gồm 8 món",
+    "category": "Vali quà Tết",
+    "items": [
+      "Rượu vang Montero",
+      "Bánh Celina",
+      "Táo đỏ",
+      "Tiramisu",
+      "Kẹo Savora",
+      "Cafe Maison",
+      "Cam sấy dẻo phủ SCL Veloria",
+      "Kẹo chocolate"
+    ],
+    "itemCount": 8,
+    "hasBag": false,
+    "price": 1090000,
+    "priceFormatted": "1.090.000đ",
+    "color": "do",
+    "tier": "cao-cap",
+    "tags": [
+      "Vang nhập khẩu"
+    ],
+    "image": "assets/products/LX122.jpg?v=hd2048"
+  },
+  {
+    "stt": 123,
+    "code": "LX123",
+    "title": "Set vali gỗ vàng vang Montero gồm 8 món",
+    "category": "Vali quà Tết",
+    "items": [
+      "Rượu vang Montero",
+      "Bánh Celina",
+      "Táo đỏ",
+      "Tiramisu",
+      "Kẹo Savora",
+      "Cafe Maison",
+      "Cam sấy dẻo phủ SCL Veloria",
+      "Kẹo chocolate"
+    ],
+    "itemCount": 8,
+    "hasBag": false,
+    "price": 1090000,
+    "priceFormatted": "1.090.000đ",
+    "color": "vang",
+    "tier": "cao-cap",
+    "tags": [
+      "Vang nhập khẩu"
+    ],
+    "image": "assets/products/LX123.jpg?v=hd2048"
+  },
+  {
+    "stt": 124,
+    "code": "LX124",
+    "title": "Set vali gỗ xanh dương vang Montero gồm 8 món",
+    "category": "Vali quà Tết",
+    "items": [
+      "Rượu vang Montero",
+      "Bánh Celina",
+      "Táo đỏ",
+      "Tiramisu",
+      "Kẹo Savora",
+      "Cafe Maison",
+      "Cam sấy dẻo phủ SCL Veloria",
+      "Kẹo chocolate"
+    ],
+    "itemCount": 8,
+    "hasBag": false,
+    "price": 1090000,
+    "priceFormatted": "1.090.000đ",
+    "color": "xanh-duong",
+    "tier": "cao-cap",
+    "tags": [
+      "Vang nhập khẩu"
+    ],
+    "image": "assets/products/LX124.jpg?v=hd2048"
+  },
+  {
+    "stt": 125,
+    "code": "LX125",
+    "title": "Hộp VIP Chivas 13 đỏ gồm 7 món",
+    "category": "Hộp quà",
+    "items": [
+      "Chivas 13",
+      "Đông trùng hạ thảo Sâm Ngọc Linh",
+      "Ferrero Rocher",
+      "Hạt điều",
+      "Bánh Richy",
+      "Hạnh nhân rang bơ",
+      "Trà Anh Basilur"
+    ],
+    "itemCount": 7,
+    "hasBag": false,
+    "price": 2600000,
+    "priceFormatted": "2.600.000đ",
+    "color": "do",
+    "tier": "cao-cap",
+    "tags": [
+      "Rượu ngoại VIP",
+      "Sức khỏe cao cấp"
+    ],
+    "image": "assets/products/LX125.jpg?v=hd2048"
+  },
+  {
+    "stt": 126,
+    "code": "LX126",
+    "title": "Vali mika đỏ gồm 9 món",
+    "category": "Vali quà Tết",
+    "items": [
+      "Vang Chile",
+      "Bánh thiếc Bellano",
+      "Nougat",
+      "Kẹo cafe Americano",
+      "Bánh Blance",
+      "Kẹo Savora",
+      "Trà Lamour",
+      "Bánh Ritaz Gold",
+      "Cafe Mallorie"
+    ],
+    "itemCount": 9,
+    "hasBag": false,
+    "price": 1390000,
+    "priceFormatted": "1.390.000đ",
+    "color": "do",
+    "tier": "cao-cap",
+    "tags": [
+      "Vang nhập khẩu"
+    ],
+    "image": "assets/products/LX126.jpg?v=hd2048"
+  },
+  {
+    "stt": 127,
+    "code": "LX127",
+    "title": "Giỏ mica cao cấp đỏ gồm 10 món",
+    "category": "Giỏ quà",
+    "items": [
+      "Rượu vang Úc",
+      "Táo đỏ",
+      "Mít sấy Grove",
+      "Nougat",
+      "Chocolate Picas",
+      "Bánh quy La Perle",
+      "Chocolate Henry",
+      "Trà Lamour",
+      "Bánh Blance",
+      "Đông trùng hạ thảo Sâm Ngọc Linh"
+    ],
+    "itemCount": 10,
+    "hasBag": false,
+    "price": 1190000,
+    "priceFormatted": "1.190.000đ",
+    "color": "do",
+    "tier": "cao-cap",
+    "tags": [
+      "Vang nhập khẩu",
+      "Sức khỏe cao cấp"
+    ],
+    "image": "assets/products/LX127.jpg?v=hd2048"
+  },
+  {
+    "stt": 128,
+    "code": "LX128",
+    "title": "Giỏ mica cao cấp vàng gồm 10 món",
+    "category": "Giỏ quà",
+    "items": [
+      "Rượu vang Úc",
+      "Táo đỏ",
+      "Mít sấy Grove",
+      "Nougat",
+      "Chocolate Picas",
+      "Bánh quy La Perle",
+      "Chocolate Henry",
+      "Trà Lamour",
+      "Bánh Blance",
+      "Đông trùng hạ thảo Sâm Ngọc Linh"
+    ],
+    "itemCount": 10,
+    "hasBag": false,
+    "price": 1190000,
+    "priceFormatted": "1.190.000đ",
+    "color": "vang",
+    "tier": "cao-cap",
+    "tags": [
+      "Vang nhập khẩu",
+      "Sức khỏe cao cấp"
+    ],
+    "image": "assets/products/LX128.jpg?v=hd2048"
   }
 ];

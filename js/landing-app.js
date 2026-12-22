@@ -1,4 +1,4 @@
-// Controller chính cho Landing Page + Minigame tích hợp + Showroom 112 mẫu Hoàng My Tết Đinh Mùi 2027
+// Controller chính cho Landing Page + Minigame tích hợp + Showroom 128 mẫu Hoàng My Tết Đinh Mùi 2027
 (function () {
   const CFG = window.HOANGMY_CONFIG;
   const PRODUCTS = window.HOANGMY_PRODUCTS || [];
@@ -542,7 +542,7 @@
       const shareUrl = window.location.protocol.startsWith("http")
         ? window.location.origin + window.location.pathname
         : "https://hoangmy-tet-2027-game.vercel.app";
-      const shareText = `Chơi Gieo Quẻ Đinh Mùi 2027 cùng Giỏ Quà Tết Hoàng My — 100% có quà (-50k, -30k, -10k, Freeship Hà Nội, Thiệp Tết) & 112 mẫu giỏ quà ảnh thật! ${shareUrl} ${CFG.hashtag}`;
+      const shareText = `Chơi Gieo Quẻ Đinh Mùi 2027 cùng Giỏ Quà Tết Hoàng My — 100% có quà (-50k, -30k, -10k, Freeship Hà Nội, Thiệp Tết) & 128 mẫu giỏ quà ảnh thật! ${shareUrl} ${CFG.hashtag}`;
       copyText(shareText, "Đã copy link & lời mời chia sẻ!");
       claimMission(m.id);
     } else if (m.id === "visit-zalo") {
@@ -706,7 +706,7 @@
       container.innerHTML = `
         <div class="cart-empty-box">
           <div>Chưa có giỏ quà nào trong giỏ hàng.</div>
-          <button type="button" class="mini-btn primary" data-go-showroom="1">Chọn giỏ quà ngay (112 mẫu)</button>
+          <button type="button" class="mini-btn primary" data-go-showroom="1">Chọn giỏ quà ngay (128 mẫu)</button>
         </div>
       `;
       const btn = container.querySelector("[data-go-showroom]");
@@ -764,7 +764,7 @@
     if ($("modal-cart-sub")) {
       $("modal-cart-sub").textContent = totals.itemCount
         ? `${totals.itemCount} sản phẩm · Tự trừ ưu đãi quà trúng`
-        : "Chọn nhiều mẫu thoải mái từ 112 giỏ quà";
+        : "Chọn nhiều mẫu thoải mái từ 128 giỏ quà";
     }
     renderCartItemsContainer($("modal-cart-body"), totals, false);
     if ($("modal-cart-totals")) {
